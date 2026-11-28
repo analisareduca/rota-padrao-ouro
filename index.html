@@ -688,23 +688,11 @@ html,body{background:var(--n1)}
 .aj-m{margin-top:4px}
 .aut{margin:12px 0 4px;padding-left:12px;border-left:2px solid #C4A157;font:500 italic 16.5px/1.45 var(--serif)}
 .aj-s{margin-top:10px;font:400 13px/1.45 var(--sans);color:#0B0B0C}
-.segue{margin:14px 0 6px;padding:14px;border-radius:12px;border:1px solid rgba(196,161,87,.55);background:rgba(250,248,244,.05);text-align:center}
-.segue h3{font-size:23px;margin:6px 0 8px}
-.segue p{font:400 13.5px/1.5 var(--sans);color:#EFE7DA}
-.segue-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}
-.segue-bt a{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.segue.ok p{margin-top:4px}
-.segue-bt a .ck{display:none;width:6px;height:11px;border:solid var(--g);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 9px}
-.segue-bt a.ok .ck{display:inline-block}
-.segue-bt a.ok{border-color:var(--g)}
-/* 28/nov/2026: os @ balançam de leve e soltam um brilho dourado, como botão de página de vendas (sem faixa de luz) */
-.segue-bt a{background:#fff;border-color:rgba(196,161,87,.7);transform-origin:50% 50%;animation:igChama 4s ease-in-out infinite}
-@keyframes igChama{0%,62%,100%{transform:rotate(0) scale(1);box-shadow:0 0 0 0 rgba(196,161,87,0)}66%{transform:rotate(-2.5deg) scale(1.03);box-shadow:0 0 0 3px rgba(196,161,87,.24)}70%{transform:rotate(2.5deg) scale(1.03)}74%{transform:rotate(-2deg) scale(1.03)}78%{transform:rotate(1.5deg) scale(1.02);box-shadow:0 0 0 6px rgba(196,161,87,.12)}84%{transform:rotate(0) scale(1);box-shadow:0 0 0 9px rgba(196,161,87,0)}}
-.segue-bt a.ok{animation:none}
-@media (prefers-reduced-motion:reduce){.segue-bt a{animation:none}}
-#avSeg::after{display:none}   /* o botão de continuar fica só dourado, sem faixa de luz */
-.segue-d{font:400 12.5px/1.4 var(--sans);color:#EFE7DA;margin-top:8px}
-.segue-d:empty{display:none}
+.segue-l{margin:20px 0 2px;text-align:center;font:400 12.5px/1.65 var(--sans);color:#0B0B0C}
+.segue-l::before{content:'';display:block;width:44px;height:1px;background:#C4A157;margin:0 auto 12px}
+.segue-l p{margin:0}
+.segue-l a{color:#0B0B0C;font-weight:500;text-decoration:none;border-bottom:1px solid #C4A157;padding-bottom:1px}
+.segue-l span{display:inline-block;margin:0 9px;color:#C4A157}
 body.momento #hud{opacity:0;transition:opacity .25s}
 .pl-pula{justify-self:center;margin-top:2px}
 #nivel .discreto{min-height:38px;font-size:13px;border-color:rgba(250,248,244,.2)}
@@ -835,8 +823,6 @@ html,body{background:#FAF8F4}
 .jg .eq-nome span{color:#0B0B0C}
 .jg .eq-nome input{border-color:var(--bd);background:#fff;color:#0B0B0C}
 .jg .eq-nome input::placeholder{color:rgba(11,11,12,.45)}
-.segue{background:#FBF6EA;border-color:rgba(196,161,87,.6)}
-.segue p,.segue-d{color:#0B0B0C}
 .ass p,.ass li{color:#0B0B0C}
 .ass li b,.ass .ass-n{color:#1C1A17}
 .nota-box{background:#fff;border-color:var(--bd)}
@@ -1277,6 +1263,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 /* quem chega pelo link de um colega (…?c=CÓDIGO) entra na equipe dele quando criar a conta */
 try{var mC=(location.search+'&'+location.hash).match(/[?&#]c=([A-Za-z0-9]{4,12})/);if(mC)LS.set('rpo3.convite',mC[1].toUpperCase())}catch(e){}
+/* quem vem da página de entrada (…?t=analista ou ?t=assessoria) já escolheu o caminho: vai direto para o crachá e, depois dele, para o caminho escolhido */
+var mT=null;try{mT=((location.search+'&'+location.hash).match(/[?&#]t=(analista|assessoria)(?![\w-])/)||[])[1]||null}catch(e){}
 var T=window.THREE;
 if(!T){$('#carregaT').textContent='Não foi possível carregar o 3D. Confira a internet e abra de novo.';return}
 /* laboratório e personagens realistas (se algum arquivo não carregar, o jogo usa a versão simples) */
@@ -2458,7 +2446,7 @@ function faseFeita(){J.campoDentro=null;J.pausa=true;hud(false);$('#nbAv').class
  $('#fPlano').innerHTML=htmlDias(J.trilha)+'<p class="kx">Boletim '+(a?'do plantão':'do expediente')+'</p>'+es.h
   +(temas(ids).length?'<h3>Pontos cegos '+(a?'do <em>plantão</em>':'do <em>expediente</em>')+'</h3>'+listaTemas(ids)+fraseAutonomia()+'<a class="link" id="bOnde" href="'+LINK_EXPERT+'" target="_blank" rel="noopener">Ver onde estudar cada um</a>':'<h3>'+(a?'Plantão':'Expediente')+' sem <em>pontos cegos</em></h3><p class="jg-s">Você não errou nenhum desafio '+(a?'deste plantão':'deste expediente')+'.</p>'+fraseAutonomia())+fraseProxNivel()
   +htmlProgFase()+htmlNota()+'<div class="dica-box">'+IC_LUZ+'<span><b>Você sabia?</b> Muita gente que joga está fazendo a transição do laboratório para a assessoria científica. O raciocínio que você treina aqui, de investigar antes de decidir, é o mesmo que a assessoria usa todos os dias.</span></div>'+(a?'<button class="sec" type="button" id="bConheceAss">Quero conhecer mais sobre a assessoria científica</button>':'')
-  +'<button class="sec" type="button" id="bMostra">Mostrar meu resultado</button><button class="sec" type="button" id="bDesafia">Desafiar um colega para um duelo</button>';
+  +'<button class="sec" type="button" id="bMostra">Mostrar meu resultado</button><button class="sec" type="button" id="bDesafia">Desafiar um colega para um duelo</button>'+htmlSegue();
  $('#bMostra').onclick=function(){SFX.toque();mostraResultado()};$('#bDesafia').onclick=function(){SFX.toque();desafiaColega($('#bDesafia'))};ligaSegue();ligaNota();
  var bo=$('#bOnde');if(bo)bo.addEventListener('click',function(){reg('modulos','Abriu onde estudar os pontos cegos',true)});var ba=$('#bConheceAss');if(ba)ba.onclick=function(){SFX.toque();abreAssessoria(null,'tFase')};
  equipe();
@@ -2591,11 +2579,13 @@ function quadro(dt,agora){if(CI.on)introQuadro(dt);if(HC.on)historiaQuadro(dt);
   if(J.tela==='jogo')radar()}
  J.quadro=(J.quadro||0)+1;var leve=J.tela!=='jogo'&&J.tela!=='tTitulo'&&J.tela!=='tFase'&&J.tela!=='intro';if(!leve||J.quadro%3===0)R.render(cena,cam)}
 
+/* página de entrada: depois do crachá, abre sozinho o caminho que a pessoa escolheu lá */
+var abrePers0=abrePers;abrePers=function(){abrePers0.apply(this,arguments);try{if(mT&&!abrePers.auto&&conta&&!conta.trilha){abrePers.auto=1;var bb=document.querySelector('#persL .pc[data-t="'+mT+'"]');if(bb)setTimeout(function(){bb.click()},450)}}catch(e){}};
 /* ===== início ===== */
 function inicia(){carrega('cidade');luz('tarde');J.camModo='orbita';J.orbC={x:0,z:20,r:370,h:105,ly:24};J.orb=.6;laco();
  setTimeout(function(){$('#carrega').classList.add('some')},350);
  $$('.prev').forEach(function(e){e.style.display=PREVIA?'':'none'});$('#cadNota').textContent=PREVIA?'Prévia: o cadastro fica só neste aparelho. No jogo publicado, ele vai para a planilha da Analisar Educa.':'Você pode excluir a sua conta quando quiser, na pausa do jogo.';
- var s=LS.get('rpo3.sessao',null);if(s&&contas()[s]){conta=contas()[s];abrePers();if(conta.tk||conta.pend)sincroniza(true)}else if(mC&&!Object.keys(contas()).length){abertura();mostra('tCad1')}else if(LS.get('rpo3.viuIntro',false)||Object.keys(contas()).length)abertura();else introInicia();abriuJogo()}
+ var s=LS.get('rpo3.sessao',null);if(s&&contas()[s]){conta=contas()[s];abrePers();if(conta.tk||conta.pend)sincroniza(true)}else if((mC||mT)&&!Object.keys(contas()).length){abertura();mostra('tCad1')}else if(/[?&#]entrar(?![\w-])/.test(location.search+location.hash)){abertura();abreLogin('',true)}else if(LS.get('rpo3.viuIntro',false)||Object.keys(contas()).length)abertura();else introInicia();abriuJogo()}
 /* ===== progressão: experiência, níveis, habilidades, surpresas, coleções e história ===== */
 /* liberação aos poucos, por plantão: pacientes e sequência desde o 1º; nível, surpresas e liga a partir do 3º; habilidades a partir do 5º.
    Na prévia existe um botão de teste (na pausa) para ver tudo liberado já no primeiro plantão. */
@@ -2639,15 +2629,12 @@ function entraTrilha(t,go){if(!conta){go();return}migraPl();var pr=prog(t),pl=pl
  if(pr.passo&&!pr.feito&&(pr.pl==null?pl===0:pr.pl===pl)){go();return}
  if(pl>=PL_TOT){avisoTrilha(t,'fim',go);return}
  if(!plDef(t,pl)){avisoTrilha(t,'prep',go);return}
- if(pl>=PL_SEGUE&&!conta.segue&&!conta.igVisto){conta.igVisto=Date.now();salvaConta(conta);avisoTrilha(t,'segue',go);return}
  go()}
 function avisoTrilha(t,tipo,go){var pt=ptDe(t),pts=ptsDe(t),c=$('#avisoC'),h='',n=plDe(t)+1;J.pausa=true;
  if(tipo==='prep')h='<p class="kx">'+plNum(t,n-1)+' de '+PL_TOT+'</p><h3>O '+pt+' '+n+' está <em>chegando</em></h3><p class="jg-s">Os casos dos próximos '+pts+' estão sendo preparados. Assim que chegarem, o '+pt+' '+n+' aparece aqui.</p>';
  else if(tipo==='fim')h='<p class="kx">Rota concluída</p><h3>Você completou os <em>'+PL_TOT+' '+pts+'</em></h3><p class="jg-s">A temporada inteira da Rota Padrão Ouro, do primeiro ao último '+pt+'.</p>';
- else if(tipo==='segue')h=htmlSegue(t,true);
- h+='<div class="lista-bt">'+(tipo==='segue'?'<button class="btn" type="button" id="avSeg">Continuar para o '+pt+' '+n+'</button>':'')+'<button class="link" type="button" id="avVolta">Voltar</button></div>';
- c.innerHTML=h;mostra('tAviso');hud(false);$('#tAviso').scrollTop=0;if(tipo==='segue')ligaSegue();
- var b;if((b=$('#avSeg')))b.onclick=function(){SFX.toque();entraTrilha(t,go)};
+ h+='<div class="lista-bt"><button class="link" type="button" id="avVolta">Voltar</button></div>';
+ c.innerHTML=h;mostra('tAviso');hud(false);$('#tAviso').scrollTop=0;
  $('#avVolta').onclick=function(){SFX.toque();abrePers()}}
 function fimTextos(){var t=J.trilha,pl=plDe(t),n=casosDaVez().length,b=$('#bProx'),bo=$('#bOutro'),i=Math.max(0,pl-1),k=i%PL_FASE+1;$('#fD').textContent=n+'/'+n;
  $('#fProg').textContent='Fase '+faseDoPl(i)+' de 18 · '+k+' de '+PL_FASE+' '+ptsDe(t)+' da fase · '+pl+' de '+PL_TOT+' no total';
@@ -3145,18 +3132,14 @@ function htmlProgFase(){if(!conta)return '';var o='',t=J.trilha;
   if(ci>=5)o+='<div class="pf-pr"><span class="pf-lock">'+IC_CAD+'</span><div><p class="kx">Próxima conquista · Rota concluída</p><p class="pf-sil">Selo da Rota</p><p class="jg-s">No fim da temporada, para quem vence o desafio final.</p></div></div>';
   if(ci<5)o+='<div class="pf-pr"><span class="pf-lock">'+IC_CAD+'</span><div><p class="kx">Próxima promoção · '+cargoNome(ci+1,t)+'</p><p class="pf-sil">'+PREMIO[t][ci+1]+'</p><p class="jg-s">No fim do capítulo, para quem resolve 7 de cada 10 casos sem ajuda. Neste '+(t==='analista'?'plantão':'expediente')+': '+au+' de cada 10.</p></div></div>'}
  if(libera('hab')&&HAB.some(function(r){var x=(conta.hab||{})[r[0]];return x&&(x.ok||x.err)}))o+='<h3>Suas <em>habilidades</em></h3>'+htmlHab(true);
- return o+htmlSegue()}
+ return o}
 function autonomia10(){var o=casosDaVez(),e={};(J.errLog||[]).forEach(function(id){if(o.indexOf(id)>=0)e[id]=1});return o.length?Math.round((o.length-Object.keys(e).length)/o.length*10):10}
-/* (28/nov/2026) na passagem para o plantão 5: sugestão de seguir a comunidade no Instagram, sem travar nada.
-   Aparece no boletim do plantão 4 e numa tela única na entrada do plantão 5. */
-function htmlSegue(t,aviso){t=t||J.trilha;if(!conta||conta.segue)return '';if(!aviso&&(J.plAtual||0)!==PL_SEGUE-1)return '';
- var ab=conta.igAbriu||{},ck='<i class="ck"></i>',pt=ptDe(t),pn=pt+' '+(PL_SEGUE+1);
- return '<div class="segue" id="segueBox"><p class="kx">Antes do '+pn+'</p><h3>Siga a gente no <em>Instagram</em></h3><p>Acompanhe a Analisar Educa e a Luma Clara entre um '+pt+' e outro.</p><div class="segue-bt"><a class="sec'+(ab.a?' ok':'')+'" data-ig="a" href="https://www.instagram.com/analisar.educa/" target="_blank" rel="noopener">@analisar.educa'+ck+'</a><a class="sec'+(ab.l?' ok':'')+'" data-ig="l" href="https://www.instagram.com/luma.clara/" target="_blank" rel="noopener">@luma.clara'+ck+'</a></div></div>'}
-function ligaSegue(){if(!$('#segueBox'))return;
- $$('#segueBox [data-ig]').forEach(function(a){a.addEventListener('click',function(){var ab=conta.igAbriu=conta.igAbriu||{},k=a.getAttribute('data-ig');
-  if(!ab[k])reg('instagram','Abriu o perfil '+(k==='a'?'@analisar.educa':'@luma.clara')+' pelo jogo',true);ab[k]=1;a.classList.add('ok');
-  if(ab.a&&ab.l&&!conta.segue){conta.segue=Date.now();SFX.passou(3);setTimeout(function(){var b=$('#segueBox');if(b)b.outerHTML='<div class="segue ok"><p class="kx">Comunidade</p><p>Que bom ter você com a gente! Nos vemos no Instagram e no próximo '+ptDe()+'.</p></div>'},700)}
-  salvaConta(conta)})})}
+/* (28/nov/2026) Instagram: só um link discreto no fim do boletim. O convite completo vai por e-mail depois do 2º plantão
+   (para quem aceitou receber conteúdos). Nada trava e nenhuma tela interrompe o jogo. */
+function htmlSegue(){if(!conta)return '';
+ return '<div class="segue-l" id="segueBox"><p>Mais casos como estes no Instagram</p><p><a data-ig="a" href="https://www.instagram.com/analisar.educa/" target="_blank" rel="noopener">@analisar.educa</a><span aria-hidden="true">·</span><a data-ig="l" href="https://www.instagram.com/luma.clara/" target="_blank" rel="noopener">@luma.clara</a></p></div>'}
+function ligaSegue(){$$('#segueBox [data-ig]').forEach(function(a){a.addEventListener('click',function(){if(!conta)return;var ab=conta.igAbriu=conta.igAbriu||{},k=a.getAttribute('data-ig');
+  if(!ab[k])reg('instagram','Abriu o perfil '+(k==='a'?'@analisar.educa':'@luma.clara')+' pelo jogo',true);ab[k]=1;salvaConta(conta)})})}
 /* desafiar um colega com o caso mais difícil que a pessoa acertou */
 function desafiaColega(bt){reg('desafio','Chamou um colega para um duelo',true);var o=casosDaVez(),ids=J.errLog||[],id=null;for(var i=o.length-1;i>=0;i--)if(ids.indexOf(o[i])<0){id=o[i];break}
  var tt=id&&D[id]?D[id].titulo.replace(/<[^>]+>/g,''):'',txt=(tt?'Duelo na Rota Padrão Ouro: resolvi o caso “'+tt+'” de primeira. Você também consegue?':'Duelo na Rota Padrão Ouro, da Analisar Educa: quero ver quem protege mais pacientes nesta semana. Topa?')+'\n\nDeixei 1 dica de presente para você começar:\n'+linkEquipe();
