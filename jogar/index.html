@@ -2584,7 +2584,7 @@ function faseFeita(){J.campoDentro=null;J.pausa=true;hud(false);$('#nbAv').class
  $('#fK').textContent=nomePl()+' · fim '+(J.trilha==='analista'?'do plantão':'do expediente')+', 18:00';fimTextos();$('.fase .g-t').textContent=J.trilha==='analista'?'Plantão concluído':'Expediente concluído';$('#fP').textContent=J.pac;$('#fPT').textContent=(J.pac===1?'paciente protegido':'pacientes protegidos')+(J.trilha==='analista'?' neste plantão':' neste expediente');$('#fE').textContent=J.erros;$('#fB').style.width='0';
  var ids=J.errLog||[],es=estrelas(J.erros),a=J.trilha==='analista';
  $('#fPlano').innerHTML=htmlDias(J.trilha)+'<p class="kx">Boletim '+(a?'do plantão':'do expediente')+'</p>'+es.h
-  +(temas(ids).length?'<h3>Pontos cegos '+(a?'do <em>plantão</em>':'do <em>expediente</em>')+'</h3>'+listaTemas(ids)+fraseAutonomia():'<h3>'+(a?'Plantão':'Expediente')+' sem <em>pontos cegos</em></h3><p class="jg-s">Você não errou nenhum desafio '+(a?'deste plantão':'deste expediente')+'.</p>'+fraseAutonomia())+fraseProxNivel()
+  +(temas(ids).length?'<h3>Pontos cegos '+(a?'do <em>plantão</em>':'do <em>expediente</em>')+'</h3>'+listaTemas(ids)+'<p class="jg-s">A conduta certa você viu. Saberia explicar o porquê? Na rotina, um ponto cego que fica como está chega ao paciente.</p>'+fraseAutonomia():'<h3>'+(a?'Plantão':'Expediente')+' sem <em>pontos cegos</em></h3><p class="jg-s">Você não errou nenhum desafio '+(a?'deste plantão':'deste expediente')+'.</p>'+fraseAutonomia())+fraseProxNivel()
   +htmlProgFase()+htmlNota()+'<div class="dica-box">'+IC_LUZ+'<span><b>Você sabia?</b> Muita gente que joga está fazendo a transição do laboratório para a assessoria científica. O raciocínio que você treina aqui, de investigar antes de decidir, é o mesmo que a assessoria usa todos os dias.</span></div>'+(a?'<button class="sec" type="button" id="bConheceAss">Quero conhecer mais sobre a assessoria científica</button>':'')
   +'<button class="sec" type="button" id="bMostra">Mostrar meu resultado</button><button class="sec" type="button" id="bDesafia">Desafiar um colega para um duelo</button>'+htmlSegue();
  $('#bMostra').onclick=function(){SFX.toque();mostraResultado()};$('#bDesafia').onclick=function(){SFX.toque();desafiaColega($('#bDesafia'))};ligaSegue();ligaNota();
@@ -3636,22 +3636,22 @@ function fazCard(o){return o.foto?cardCena(o.cenaSpec,Object.assign({cena:o.foto
    (perfil: de frente; caso: de costas, olhando o equipamento); aereo = a cidade chegando na assessoria */
 var HISTORIA={
  analista:[
-  {mundo:'faculdade',veste:'rua',pose:'aula',cam:[[-6.95,1.85,2.4],[-7.1,1.75,1.55],[-7.45,1.4,-3.3],[-7.5,1.35,-3.3]],fov:52,k:'A sua história',t:'Anos de *faculdade*.',s:'Muita teoria, muita prova.'},
-  {mundo:'faculdade',veste:'lab',pose:'pratica',cam:[[1.95,2.0,0.78],[1.85,1.95,0.7],[1.25,0.9,-0.75],[1.25,0.9,-0.75]],fov:50,k:'Na aula prática',t:'Tudo funcionava *como no livro*.',s:'Reagente novo e amostra perfeita.'},
-  {mundo:'faculdade',veste:'rua',pose:'estudo',cam:[[9.3,1.75,1.4],[9.0,1.65,0.9],[7.7,1.05,-1.5],[7.7,1.05,-1.5]],fov:52,k:'Noites de estudo',t:'Dava para encarar *qualquer laudo*.',s:'Até o primeiro plantão.'},
+  {mundo:'faculdade',veste:'rua',pose:'aula',cam:[[-6.95,1.85,2.4],[-7.1,1.75,1.55],[-7.45,1.4,-3.3],[-7.5,1.35,-3.3]],fov:52,k:'A sua história',t:'Anos de *faculdade*.',s:'Técnica manual e muita teoria clínica.'},
+  {mundo:'faculdade',veste:'lab',pose:'pratica',cam:[[1.95,2.0,0.78],[1.85,1.95,0.7],[1.25,0.9,-0.75],[1.25,0.9,-0.75]],fov:50,k:'Na aula prática',t:'Tudo funcionava *como no livro*.',s:'Pipeta na mão, reagente novo e amostra perfeita.'},
+  {mundo:'faculdade',veste:'rua',pose:'estudo',cam:[[9.3,1.75,1.4],[9.0,1.65,0.9],[7.7,1.05,-1.5],[7.7,1.05,-1.5]],fov:52,k:'Noites de estudo',t:'O equipamento, só *na foto*.',s:'Ninguém ensinou como ele mede, calibra e erra.'},
   {mundo:'inicio',veste:'lab',tour:0,k:'O primeiro plantão',t:'Primeiro dia no *laboratório*.',s:'Os equipamentos da foto, agora apitando na sua frente.'},
   {eq:'bio',k:'Logo cedo',t:'O controle saiu do *limite*.',s:'E a fila de tubos só crescia.'},
-  {av:'caso',setor:'bio',k:'Ninguém tinha te contado',t:'Potássio 7,8, e o paciente *estava bem*.',s:'Amostra, reagente ou equipamento?\nNinguém ensinou a desconfiar.'},
+  {av:'caso',setor:'bio',k:'Ninguém tinha te contado',t:'Potássio 7,8, e o paciente *estava bem*.',s:'Amostra, reagente ou equipamento?\nNinguém ensinou a investigar.'},
   {av:'perfil',setor:'bio',k:'O peso da decisão',t:'Liberar com medo ou *segurar com medo*.',s:'E ninguém com tempo para explicar.'},
-  {av:'perfil',setor:'ini',amplo:1,fim:1,k:'Rota Padrão Ouro',t:'Aqui você treina o que a faculdade *não ensina*.',s:'Investigar antes de liberar e resolver na bancada.\nAqui, o erro vira treino.'}],
+  {av:'perfil',setor:'ini',amplo:1,fim:1,k:'Rota Padrão Ouro',t:'Aqui você testa os seus *conhecimentos*.',s:'Simulando de forma real a rotina da bancada.\nO erro mostra o que ainda falta aprender.'}],
  assessoria:[
-  {mundo:'labM',veste:'lab',av:'caso',setor:'bio',k:'A sua história',t:'Você começou na *bancada*.',s:'Era você quem todo mundo chamava quando algo dava errado.'},
-  {mundo:'inicio',veste:'rua',aereo:1,k:'O convite',t:'Até que veio a vaga numa *empresa de diagnóstico*.',s:'Assessoria científica, crachá novo e carro da empresa.'},
-  {mundo:'escritorio',veste:'rua',esc:'entrada',k:'O primeiro dia',t:'Um setor novo e uma *carteira de clientes*.',s:''},
-  {mundo:'escritorio',esc:'fone',fone:1,k:'O primeiro chamado',t:'“O controle de glicose está fora *há três dias*.”',s:'E o laboratório esperando a sua resposta.'},
-  {mundo:'labP',veste:'lab',av:'caso',setor:'bio',k:'Ninguém tinha te ensinado',t:'Você sabia operar. Não sabia *investigar*.',s:'Manual e treinamento do equipamento, você recebeu.\nUm método de investigação, não.'},
-  {av:'perfil',setor:'bio',k:'A tentação',t:'Mandar recalibrar e *torcer*.',s:'E quem paga a conta é o paciente.'},
-  {mundo:'inicio',veste:'rua',subida:1,fim:1,k:'Rota Padrão Ouro',t:'Aqui você aprende a investigar *antes de responder*.',s:'Sua primeira conta é o Laboratório Vitta.'}]};
+  {mundo:'labM',veste:'lab',av:'caso',setor:'bio',k:'A sua história',t:'Na bancada, você *resolvia*.',s:'Conhecia cada equipamento do seu laboratório.\nEra quem todo mundo chamava.'},
+  {mundo:'inicio',veste:'rua',aereo:1,k:'O convite',t:'Até que veio a vaga na *assessoria científica*.',s:'Crachá da Aurivia, carro da empresa\ne uma carteira de clientes.'},
+  {mundo:'escritorio',veste:'rua',esc:'entrada',k:'O primeiro dia',t:'Agora o laboratório é *dos outros*.',s:'Equipamentos que você nunca operou,\nmetodologias que você só viu na bula.'},
+  {mundo:'escritorio',esc:'fone',fone:1,k:'O primeiro chamado',t:'“O controle está fora *há três dias*.”',s:'Do outro lado da linha, um laboratório esperando.\nE você sem ver a amostra nem o equipamento.'},
+  {mundo:'labP',veste:'lab',av:'caso',setor:'bio',k:'Ninguém tinha te ensinado',t:'O treinamento foi do *equipamento*.',s:'Ensinou a operar.\nNão ensinou a dar suporte.'},
+  {av:'perfil',setor:'bio',k:'A tentação',t:'Cada chamado, uma *insegurança*.',s:'Mandar recalibrar e torcer.\nE quem paga a conta é o paciente.'},
+  {mundo:'inicio',veste:'rua',subida:1,fim:1,k:'Rota Padrão Ouro',t:'Aqui você testa o seu *suporte*.',s:'Simulando de forma real os chamados de vários laboratórios.\nSua primeira conta é o Laboratório Vitta.'}]};
 /* toda vez que a pessoa entra no prédio da empresa: ela chega pelo corredor e entra no setor */
 var ENTRADA_ESC=[{esc:'entrada',k:'Aurivia Diagnósticos',t:'',s:'',min:3.4}];
 /* noite entre os plantões (prévia): fim do expediente, a noite em casa com o gancho do dia seguinte, o despertador e a volta ao trabalho */
