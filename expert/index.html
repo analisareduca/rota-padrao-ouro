@@ -616,7 +616,7 @@ $('sQuer').addEventListener('change',function(){$('simMail').style.display=this.
 var API='https://script.google.com/macros/s/AKfycbx_AjubTX_oTmWlU4FnQbWMIc67lS-gXa0B_xMkGQGPyPQYJ13tB1PleR_y2w4GaQrTGA/exec';
 function avisa(o){var b=JSON.stringify(o);try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,keepalive:true,credentials:'omit'}).catch(function(){});return}catch(e){}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:'text/plain;charset=utf-8'}))}catch(e){}}
 /* ao tocar em "Quero esta condição", o servidor registra a simulação (aba Simulações) e o e-mail, se a pessoa pediu */
-$('sBt').addEventListener('click',function(){var c=calc();if(!c||PREVIA||API.indexOf('http')!==0)return;var em=$('sQuer').checked?$('simMail').value:'';avisa({acao:'simula',m:m,e:c.e,n:c.n,email:em})});
+$('sBt').addEventListener('click',function(){var c=calc();if(!c||PREVIA||API.indexOf('http')!==0)return;var em=$('sQuer').checked?$('simMail').value:'';avisa({acao:'simula',m:m,e:c.e,n:c.n,email:em,i:q.get('i')||'',k:q.get('k')||''})});
 
 
 /* para quem é: destaca o caminho da pessoa */

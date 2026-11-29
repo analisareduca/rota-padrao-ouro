@@ -53,8 +53,11 @@ var API='https://script.google.com/macros/s/AKfycbx_AjubTX_oTmWlU4FnQbWMIc67lS-g
 function diz(t,s){tit.innerHTML=t;txt.textContent=s;bt.hidden=true}
 function avisa(o){var b=JSON.stringify(o);try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,keepalive:true,credentials:'omit'}).catch(function(){});return}catch(e){}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:'text/plain;charset=utf-8'}))}catch(e){}}
 /* convite do e-mail: conta o clique (lead quente na Central) e abre o WhatsApp da Luma, sempre no mesmo número */
-if(a==='ir'){var t=(p.get('t')||'').slice(0,700),g=(p.get('g')||'').replace(/[^a-z]/g,'').slice(0,6),u='https://wa.me/5531993632041'+(t?'?text='+encodeURIComponent(t):'');
- tit.innerHTML='Abrindo o <em>WhatsApp</em>';txt.textContent='Você vai falar direto com a Luma. Se o WhatsApp não abrir sozinho, toque no botão.';bt.textContent='Abrir o WhatsApp';
+if(a==='ir'){var t=(p.get('t')||'').slice(0,700),g=(p.get('g')||'').replace(/[^a-z]/g,'').slice(0,6),d=p.get('d')||'',u='https://wa.me/5531993632041'+(t?'?text='+encodeURIComponent(t):'');
+ var mm=(p.get('m')||'').replace(/[^a-z]/g,'').slice(0,12),hh=(p.get('h')||'').slice(0,60);
+ if(d==='p'){u='/expert/?m='+mm+(hh?'&h='+encodeURIComponent(hh):'')+(i&&k?'&i='+encodeURIComponent(i)+'&k='+encodeURIComponent(k):'');tit.innerHTML='Abrindo o <em>Expert 360°</em>';txt.textContent='Se a página não abrir sozinha, toque no botão.';bt.textContent='Abrir a página'}
+ else if(d==='c'){u='https://pay.hub.la/4M6usypFJv8jA0FSMiHO';tit.innerHTML='Abrindo a <em>matrícula</em>';txt.textContent='Pagamento seguro. Se a página não abrir sozinha, toque no botão.';bt.textContent='Abrir o pagamento'}
+ else{tit.innerHTML='Abrindo o <em>WhatsApp</em>';txt.textContent='Se o WhatsApp não abrir sozinho, toque no botão.';bt.textContent='Abrir o WhatsApp'}
  bt.addEventListener('click',function(){location.href=u});
  if(i&&k&&i!=='EXEMPLO')avisa({acao:'clique',i:i,k:k,g:g});
  setTimeout(function(){location.replace(u)},450);return}
