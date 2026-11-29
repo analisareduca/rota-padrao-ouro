@@ -33,6 +33,7 @@
     if (bt) bt.onclick = function () { pedido.prompt(); pedido.userChoice.then(function (r) { if (r && r.outcome === 'accepted') ls('rpo_app', '1'); else ls('rpo_adiado', String(Date.now())); fecha(); pedido = null; }); };
   }
   window.addEventListener('appinstalled', function () { ls('rpo_app', '1'); var d = document.getElementById('rpoApp'); if (d) d.remove(); });
-  var visitas = +ls('rpo_visitas') || 0;
-  setTimeout(mostra, visitas >= 2 ? 25000 : 240000);
+  /* convite para instalar desligado a pedido da Luma (29/nov/2026): o app vai para as lojas depois */
+  var CONVIDA = false, visitas = +ls('rpo_visitas') || 0;
+  if (CONVIDA) setTimeout(mostra, visitas >= 2 ? 25000 : 240000);
 })();

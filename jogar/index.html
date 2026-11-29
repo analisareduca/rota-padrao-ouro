@@ -501,6 +501,7 @@ html,body{background:var(--n1)}
 .fone-av,.pc-ic,.av-c,.dica-l{background:var(--n1)}
 .fb{border-top:0;position:relative;overflow:hidden;padding-top:18px}
 .fb::before{content:none}
+.fb-mkt{margin:12px 0 4px;text-align:center}.fb-mkt button{display:block;width:100%;border:1px solid #C4A157;background:transparent;color:inherit;border-radius:8px;padding:11px 12px;font:500 14.5px var(--sans);cursor:pointer}.fb-mkt small{display:block;margin-top:6px;font-size:11.5px;line-height:1.4;opacity:.75}.fb-mkt p{font-size:14px;margin:0}.mkt-perde{display:block;margin-top:3px;font-size:11.5px;opacity:.75;font-weight:400}
 .fb-x{font:400 12.5px/1.45 var(--sans);color:#0B0B0C}
 .fb-x b{font-weight:600}
 .chefe-b{background:var(--pq);border:1px solid rgba(196,161,87,.5)}
@@ -1142,7 +1143,7 @@ body.no-note #hud .missao{opacity:0}
   <fieldset class="grupo"><legend>Trabalha com assessoria científica?</legend><div class="chips" data-campo="ass"></div></fieldset>
   <label class="campo"><span>Estado</span><select id="iUf" name="address-level1" autocomplete="address-level1"></select></label>
   <label class="manter"><input type="checkbox" id="iLgpd"><span>Li e concordo com a <a class="lk-priv" href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
-  <label class="manter"><input type="checkbox" id="iMkt"><span>Quero receber meu boletim de pontos cegos, conteúdos, novidades e ofertas da Analisar Educa por e-mail e WhatsApp</span></label>
+  <label class="manter"><input type="checkbox" id="iMkt"><span><b>Quero receber meu boletim de pontos cegos</b> e os conteúdos da Analisar Educa (inclui novidades e condições especiais) por e-mail e WhatsApp<small class="mkt-perde">Sem o boletim, você não vê os seus pontos cegos da semana.</small></span></label>
   <p class="erro" id="e2"></p>
   <button class="btn" type="submit">Criar conta e jogar</button>
   <p class="nota ce" id="cadNota"></p>
@@ -2026,7 +2027,14 @@ $('#fCad2').addEventListener('submit',function(e){e.preventDefault();var er=$('#
   if(r&&r.existe){er.innerHTML='Esse e-mail já tem conta na Rota. <button type="button" class="link" id="e2Ir">Receber o código para entrar</button>';$('#e2Ir').onclick=function(){abreLogin(c.email);pedeCodigo(c.email)};return}
   if(r&&r.erro==='dados'){er.textContent='Confira o nome completo e o e-mail.';return}
   c.pend=true;fimCadastro(c,manter)};
- api('cadastro',dadosCadastro(c)).then(fim,function(){fim(null)})});
+ /* criação rápida (29/nov/2026): espera o servidor no máximo 1,5 s; se ele demorar, a pessoa já segue para escolher como jogar
+    e a resposta do servidor é aplicada quando chegar (sem mandar o cadastro duas vezes) */
+ var pronto=false,tm=setTimeout(function(){if(pronto)return;pronto=true;bt.disabled=false;bt.textContent=tx;c.pend=true;SRV.env=true;fimCadastro(c,manter)},1200);
+ var tarde=function(r){SRV.env=false;
+  if(r&&r.ok){c.id=r.id;c.tk=r.tk;if(r.codigo)c.codigo=r.codigo;c.rev=r.rev||1;SRV.padNome=r.pad||'';delete c.pend;salvaLocal(c);SRV.sujo=true;syncAgenda(800);return}
+  if(r&&r.existe){delete c.pend;salvaLocal(c);toast('Sua conta','<b>Esse e-mail já tem conta na Rota</b>','Para salvar o seu progresso, entre com o código que enviamos para o seu e-mail.',6000);return}
+  syncAgenda(30000)};
+ api('cadastro',dadosCadastro(c)).then(function(r){if(pronto)return tarde(r);pronto=true;clearTimeout(tm);fim(r)},function(){if(pronto)return tarde(null);pronto=true;clearTimeout(tm);fim(null)})});
 function fimCadastro(c,manter){conta=c;salvaConta(conta);reg('cadastro','Criou a conta');boasVindas();LS.set('rpo3.ultimo',conta.email);if(manter)LS.set('rpo3.sessao',conta.email);novo=null;SFX.certo();abrePers();syncAgenda(1200)}
 var COD={mail:'',ate:0,tm:0,env:false};
 function pedeCodigo(m,reenvio){var er=reenvio?$('#e5'):$('#e3'),bt=reenvio?$('#cReenvia'):$('#fLogin button[type=submit]');m=String(m||'').trim().toLowerCase();
@@ -2518,8 +2526,8 @@ function confirma(){var d=DS.d,c=$('#desC'),ok=DS.esc===d.certa;$('#dOpts').clas
  $('.opt[data-o="'+DS.esc+'"]',c).classList.add('errada');if(J.desvio<5&&!J.extra&&ajudaOferece())return;revelaCerta()}
 function revelaCerta(){var d=DS.d,c=$('#desC');$('.opt[data-o="'+d.certa+'"]',c).classList.add('certa');
  var falta=5-J.desvio,fr=falta>0&&falta<=2?FRASE_PERTO[falta]:(J.erros%3===2?FRASE_T[J.trilha]:FRASES[(J.erros-1)%FRASES.length]);
- $('#dFb').innerHTML='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[DS.perm.indexOf(d.certa)]+'</p><p class="fb-o">'+d.opcoes[d.certa]+'</p><p class="fb-n">Nesta, '+(d.prot===1?'1 paciente ficaria':d.prot+' pacientes ficariam')+' sem proteção.</p>'+(falta>0?'<p class="fb-v">Você está a '+falta+(falta===1?' erro':' erros')+' de se tornar '+FASE[J.trilha].vilao+'.</p>':'')+(TEMA[DS.id]?'<p class="fb-x">Ponto cego: <b>'+TEMA[DS.id][1]+'</b></p>':'')+habCaiu()+'<p class="fb-f">“'+fr+'”</p></div>'+htmlExpl(DS.id,DS.d);
- ligaExpl(DS.id,DS.d);var bt=$('#dOk');bt.textContent='Continuar';bt.disabled=false;bt.onclick=function(){if(J.desvio>=5){desviado(function(){abreDesafio(DS.id)});return}mostra(null);proximo()};
+ $('#dFb').innerHTML='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[DS.perm.indexOf(d.certa)]+'</p><p class="fb-o">'+d.opcoes[d.certa]+'</p><p class="fb-n">Nesta, '+(d.prot===1?'1 paciente ficaria':d.prot+' pacientes ficariam')+' sem proteção.</p>'+(falta>0?'<p class="fb-v">Você está a '+falta+(falta===1?' erro':' erros')+' de se tornar '+FASE[J.trilha].vilao+'.</p>':'')+(TEMA[DS.id]?'<p class="fb-x">Ponto cego: <b>'+TEMA[DS.id][1]+'</b></p>'+mktConvite():'')+habCaiu()+'<p class="fb-f">“'+fr+'”</p></div>'+htmlExpl(DS.id,DS.d);
+ ligaExpl(DS.id,DS.d);ligaMkt();var bt=$('#dOk');bt.textContent='Continuar';bt.disabled=false;bt.onclick=function(){if(J.desvio>=5){desviado(function(){abreDesafio(DS.id)});return}mostra(null);proximo()};
  setTimeout(function(){$('#dFb').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
 function proximo(){J.passo++;salva();var precisa=J.erros>0&&Math.floor(J.erros/3)>J.lumaFeitas;
  var segue=function(){if(precisa){J.lumaFeitas=Math.floor(J.erros/3);ligaLuma(function(){rodaPasso()})}else rodaPasso()};
@@ -3127,6 +3135,12 @@ var HAB_LIM=[0,2,5,9,14];
 function habNv(ok){var n=1;for(var i=1;i<HAB_LIM.length;i++)if(ok>=HAB_LIM[i])n=i+1;return n}
 function habReg(k,ok){if(!conta||!k)return;var h=conta.hab=conta.hab||{},x=h[k]=h[k]||{ok:0,err:0},antes=habNv(x.ok);if(ok)x.ok++;else{x.err++;x.ok=Math.max(0,x.ok-1)}salvaConta(conta);
  if(ok&&habNv(x.ok)>antes&&libera('hab')){var r=HAB.filter(function(q){return q[0]===k})[0];if(r)toast('Habilidade','<b>'+r[1]+'</b> subiu para o nível '+habNv(x.ok),'',3800)}}
+/* segunda chance do boletim (29/nov/2026): quem não marcou no cadastro vê, junto do ponto cego, um convite de um toque (no máximo 3 vezes) */
+function mktConvite(){if(!conta||conta.mkt||EMTESTE)return'';var n=+(LS.get('rpo3.mktVisto',0))||0;if(n>=3)return'';LS.set('rpo3.mktVisto',n+1);
+ return '<div class="fb-mkt" id="fbMkt"><button type="button" id="fbMktBt">Quero receber o boletim dos meus pontos cegos</button><small>Por e-mail e WhatsApp, com conteúdos, novidades e condições especiais da Analisar Educa. Você pode sair quando quiser.</small></div>'}
+function ligaMkt(){var b=$('#fbMktBt');if(!b)return;b.onclick=function(){if(!conta)return;conta.mkt=true;salvaLocal(conta);LS.set('rpo3.mktVisto',9);
+ if(conta.tk)api('aceita',{tk:conta.tk}).catch(function(){});reg('aceitou_boletim','Pediu o boletim de pontos cegos no jogo');
+ $('#fbMkt').innerHTML='<p>Pronto! O seu boletim de pontos cegos chega no seu e-mail.</p>'}}
 function pontoCego(){var h=(conta&&conta.hab)||{},pior=null;HAB.forEach(function(r){var x=h[r[0]];if(x&&x.err>0&&(!pior||x.err>pior.x.err||(x.err===pior.x.err&&x.ok<pior.x.ok)))pior={r:r,x:x}});return pior}
 function htmlHab(curto){var h=(conta&&conta.hab)||{},pc=pontoCego(),out='<ul class="hab-l">';
  HAB.forEach(function(r){var x=h[r[0]]||{ok:0,err:0},n=habNv(x.ok),a=HAB_LIM[n-1],b=HAB_LIM[n],p=b?Math.max(3,Math.min(100,(x.ok-a)/(b-a)*100)):100,cego=pc&&pc.r[0]===r[0];
