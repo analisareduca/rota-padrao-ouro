@@ -264,6 +264,8 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 .dp li{counter-increment:dp;position:relative;padding:14px 0 14px 50px;border-bottom:1px solid rgba(250,248,244,.07);color:var(--mf)}
 .dp li b{color:var(--ow);font-weight:500}
 .dp li::before{content:counter(dp);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;border:1px solid var(--dr);color:var(--dr);font-family:var(--cor);font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.obj{margin-top:16px;padding-left:14px;border-left:2px solid var(--dr);font-size:15.5px;color:var(--mf)}
+.obj b{color:var(--ow);font-weight:500}
 </style>
 </head>
 <body>
@@ -278,6 +280,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <h1 id="hTit">Do botão <em>ao raciocínio.</em></h1>
   <svg class="curva" viewBox="0 0 520 150" aria-hidden="true"><line class="eixo" x1="30" y1="128" x2="510" y2="128"/><line class="eixo" x1="30" y1="12" x2="30" y2="128"/><text x="36" y="22">ABS</text><text x="452" y="146">TEMPO</text><path class="ln" d="M30 120 C 80 120, 110 118, 150 104 S 230 40, 300 30 S 420 24, 500 22"/><circle class="pt" cx="500" cy="22" r="3.2"/></svg>
   <p class="sub" id="hSub">Apertar o botão, o equipamento faz. Entender o porquê é o que faz você resolver antes de o problema chegar ao paciente, e ser a pessoa que todos procuram quando o resultado não fecha.</p>
+  <p class="obj" id="hObj"></p>
   <p class="aut">Com <b>Luma Clara</b> · 14 anos em análises clínicas e 7 em assessoria científica</p>
   <div class="cego" id="hCego" hidden>Seu ponto cego mais recente: <b id="hHab"></b>. Ele é trabalhado no <b id="hMod"></b> do Expert.</div>
   <div class="cta">
@@ -538,17 +541,19 @@ var ZAP='5531993632041', BASE=2997;
 var q=new URLSearchParams(location.search), m=(q.get('m')||location.hash.slice(1)||'').toLowerCase(), h=q.get('h')||(m==='cego'&&!q.get('m')?'Controle de qualidade':'');
 var HAB={'Interferentes pré-analíticos':4,'Interferências analíticas':6,'Controle de qualidade':4,'Calibração e reagentes':4,'Validação e verificação':5,'Automação e equipamentos':2,'Investigação de falhas':6,'Decisão baseada em evidências':4};
 var M={
- cego:{cap:'Seu ponto cego apareceu de novo',tit:'Na Rota foi um caso. <em>Na bancada, é um paciente.</em>',sub:'O mesmo ponto cego apareceu mais de uma vez nos seus plantões. Pode acontecer com qualquer pessoa. O que muda tudo é o que você faz depois de perceber.',origem:'pela Rota Padrão Ouro',fim:'Esse ponto cego <em>vai continuar ali</em> enquanto ninguém olhar para ele.',fimTxt:'Na rotina, ele aparece num resultado de paciente. Quanto antes você entender o porquê, menos vezes ele se repete.'},
- vilao:{cap:'O vilão venceu de novo',tit:'Não é falta de esforço. <em>É falta de método.</em>',sub:'Você tentou, e o vilão ganhou de novo. Na rotina real, o vilão é o resultado que parece certo e não está. Método é o que faz você enxergar antes.',origem:'pela Rota Padrão Ouro'},
- assessoria:{cap:'Você escolheu a assessoria',tit:'Atender vários laboratórios pede <em>mais do que saber resolver o seu.</em>',sub:'Na assessoria, cada chamado vem de um equipamento, de uma metodologia e de uma equipe diferentes. Quem tem raciocínio estruturado chega com segurança. Quem não tem, chega torcendo.',origem:'pela Rota Padrão Ouro',c:2},
- lab:{cap:'Você ficou no laboratório',tit:'Ficar também é <em>crescer.</em>',sub:'Ficar no laboratório não é ficar parado. É resolver mais sozinho, abrir chamado só em último caso e ser a pessoa que a equipe procura quando o resultado não fecha.',origem:'pela Rota Padrão Ouro',c:1},
- fim:{cap:'Você chegou ao fim da Rota',tit:'O jogo testou você. <em>Agora é hora de aprender de verdade.</em>',sub:'A Rota mostrou onde você acerta e onde ainda tem ponto cego. O padrão ouro não vem de um jogo: vem de entender o porquê de cada decisão.',origem:'pela Rota Padrão Ouro'},
- linkedin:{cap:'Cargo novo na assessoria',tit:'Parabéns pelo cargo novo. <em>Os primeiros meses definem o resto.</em>',sub:'O treinamento da empresa ensina o equipamento. O que ninguém ensina é como pensar quando o chamado não se parece com nada do manual. É isso que faz você ganhar a confiança dos clientes logo no começo.',origem:'pelo LinkedIn',c:3},
- naoaluno:{cap:'Elo Científico',tit:'Seu currículo está na Elo. <em>Agora, o que faz ele ser escolhido.</em>',sub:'As empresas parceiras procuram quem já pensa como assessoria científica. O Expert prepara você para isso, e os alunos recebem as vagas compatíveis com o próprio perfil.',origem:'pela Elo Científico'},
- quiz:{cap:'Seu diagnóstico',tit:'Seu resultado mostrou <em>onde está a sua próxima evolução.</em>',sub:'O diagnóstico apontou o caminho. O Expert é onde você transforma isso em raciocínio, autonomia e posicionamento.',origem:'pelo Diagnóstico Padrão Ouro'}
+ '':{origem:'pela página do Expert',ob:'<b>Para quem quer ficar no laboratório, entrar na assessoria ou evoluir nela.</b> O raciocínio é o mesmo, e é ele que abre as portas.'},
+ cego:{cap:'Seu ponto cego apareceu de novo',tit:'Na Rota foi um caso. <em>Na bancada, é um paciente.</em>',sub:'O mesmo ponto cego apareceu mais de uma vez nos seus plantões. Isso não diz que você é um profissional ruim. Diz exatamente onde está a sua próxima evolução.',ob:'<b>“Mas eu já sei fazer.”</b> Saber fazer é o começo. Entender o porquê é o que impede o mesmo erro de voltar amanhã.',origem:'pela Rota Padrão Ouro',fim:'Esse ponto cego <em>vai continuar ali</em> enquanto ninguém olhar para ele.',fimTxt:'Na rotina, ele aparece num resultado de paciente. Quanto antes você entender o porquê, menos vezes ele se repete.'},
+ vilao:{cap:'O vilão venceu de novo',tit:'Não é falta de esforço. <em>É falta de método.</em>',sub:'Você tentou, e o vilão venceu de novo. Na bancada, o vilão é o resultado que parece certo e não está. Quem tem método enxerga antes. Quem não tem, descobre depois.',ob:'<b>Ninguém nasce sabendo investigar.</b> Método se aprende, e é exatamente isso que o Expert ensina, passo a passo.',origem:'pela Rota Padrão Ouro'},
+ assessoria:{cap:'Você escolheu a assessoria',tit:'Na assessoria, cada chamado <em>é uma prova diferente.</em>',sub:'Outro equipamento, outra metodologia, outra equipe esperando uma resposta. Quem tem raciocínio estruturado chega com segurança. Quem não tem, chega torcendo.',ob:'<b>Nunca trabalhou na assessoria?</b> Participantes que entraram sem experiência contam que já foram chamados para entrevista.',origem:'pela Rota Padrão Ouro',c:2},
+ lab:{cap:'Você ficou no laboratório',tit:'Ficar também é <em>crescer.</em>',sub:'Ficar no laboratório não é ficar parado. É resolver mais sozinho, abrir chamado só em último caso e ser a pessoa que a equipe procura quando o resultado não fecha.',ob:'<b>O Expert não é só para quem quer sair do laboratório.</b> É para quem quer pensar como assessoria científica sem sair dele.',origem:'pela Rota Padrão Ouro',c:1},
+ fim:{cap:'Você chegou ao fim da Rota',tit:'A Rota acabou. <em>A rotina continua amanhã.</em>',sub:'A Rota mostrou onde você acerta e onde ainda tem ponto cego. Amanhã, os casos chegam de novo, com pacientes de verdade. O que muda tudo é entender o porquê de cada decisão.',ob:'<b>O Expert não repete o jogo.</b> Ele ensina o raciocínio por trás de cada decisão, com aulas ao vivo e casos reais.',origem:'pela Rota Padrão Ouro'},
+ linkedin:{cap:'Cargo novo na assessoria',tit:'Parabéns pelo cargo novo. <em>Os primeiros meses definem o resto.</em>',sub:'É nesse começo que os clientes decidem se confiam em você. E a confiança vem quando você resolve o chamado que não se parece com nada do manual.',ob:'<b>Já recebeu o treinamento da empresa?</b> Ele ensina o equipamento. O Expert ensina o que fazer quando o problema não está no manual.',origem:'pelo LinkedIn',c:3},
+ naoaluno:{cap:'Elo Científico',tit:'Seu currículo está na Elo. <em>Agora, o que faz ele ser escolhido.</em>',sub:'As empresas parceiras procuram quem já pensa como assessoria científica. O Expert prepara você para isso, e os alunos recebem as vagas compatíveis com o próprio perfil.',ob:'<b>Sem experiência de bancada?</b> Participantes que começaram do zero contam que já foram chamados para entrevista.',origem:'pela Elo Científico'},
+ quiz:{cap:'Seu diagnóstico',tit:'Agora você sabe onde está. <em>Falta o caminho até onde quer chegar.</em>',sub:'O diagnóstico mostrou a sua próxima evolução. O Expert transforma isso em raciocínio, autonomia e posicionamento, com acompanhamento durante 1 ano.',ob:'<b>Resultado abaixo do que esperava?</b> O Expert começa pelo fundamento e acompanha o seu ritmo.',origem:'pelo Diagnóstico Padrão Ouro'}
 };
-var X=M[m]||{origem:'pela página do Expert'};
+var X=M[m]||{origem:'pela página do Expert',ob:M[''].ob};
 function $(i){return document.getElementById(i)}
+if(X.ob)$('hObj').innerHTML=X.ob;else $('hObj').hidden=true;
 if(X.cap){$('hCap').textContent=X.cap;$('hTit').innerHTML=X.tit;$('hSub').textContent=X.sub}
 if(X.c){var c=$('c'+X.c);c.style.borderColor='rgba(196,161,87,.55)';c.parentNode.insertBefore(c,c.parentNode.firstChild)}
 if(h&&HAB[h]){$('hHab').textContent=h;$('hMod').textContent='Módulo 0'+HAB[h];$('hCego').hidden=false}
@@ -576,14 +581,16 @@ var DEP=[
 var PREVIA=!!document.getElementById('pv');
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function dep(d){return '<blockquote>'+esc(d.t)+'</blockquote><p class="quem"><b>'+esc(d.q)+'</b></p><p class="res">'+esc(d.r)+'</p>'}
-var abre=DEP[0],resto=DEP.slice(1);
+var AB={cego:0,vilao:10,assessoria:6,lab:3,fim:12,linkedin:1,naoaluno:9,quiz:5}[m];if(AB===undefined)AB=0;var abre=DEP[AB];
 var ORD={cego:[17,4,10,1,3],vilao:[10,17,4,18,3],assessoria:[7,6,2,1,8],lab:[3,4,10,14,18],fim:[12,7,11,5,1],linkedin:[2,8,1,12,9],naoaluno:[5,9,11,6,16],quiz:[12,5,6,13,16],'':[1,5,3,6,2]};
-var meus=(ORD[m]||ORD['']).map(function(i){return DEP[i]}),outros=[];
+var OFD={lab:4,cego:3,vilao:4,assessoria:7,linkedin:2,naoaluno:5,quiz:6,fim:13}[m];if(OFD===undefined)OFD=18;
+var usa=[AB,OFD],li=[];(ORD[m]||ORD['']).concat(DEP.map(function(d,i){return i}).filter(function(i){return m&&DEP[i].k.indexOf(m)>=0}),[18,13,16,11,14,15,8,7],ORD['']).forEach(function(i){if(li.length<5&&usa.indexOf(i)<0&&li.indexOf(i)<0)li.push(i)});
+var meus=li.map(function(i){return DEP[i]}),outros=[];
 /* os resultados que mais conversam com o momento aparecem primeiro */
 var GORD={lab:[2,1],cego:[1,2],vilao:[1,2],assessoria:[6,2],linkedin:[2,1],naoaluno:[3,5,4],quiz:[3,4],fim:[6,4]}[m];
 if(GORD){var gw=document.querySelector('.ganhos'),gs=[].slice.call(gw.children);GORD.slice().reverse().forEach(function(n){gw.insertBefore(gs[n-1],gw.firstChild)});[].forEach.call(gw.children,function(g,i){g.querySelector('.gi').textContent='0'+(i+1)})}
 $('depAbre').innerHTML=dep(abre);
-var OFD={lab:3,cego:4,vilao:4,assessoria:6,linkedin:1,naoaluno:5,quiz:5,fim:12}[m];$('depOf').innerHTML=dep(DEP[OFD===undefined?18:OFD]);
+$('depOf').innerHTML=dep(DEP[OFD]);
 $('depLista').innerHTML=meus.concat(outros).map(function(d){return '<div class="card dep">'+dep(d)+'</div>'}).join('');
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function zap(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
