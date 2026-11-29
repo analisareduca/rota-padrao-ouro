@@ -1959,7 +1959,7 @@ function podeAdotar(){return J.tela!=='jogo'&&!J.cineOn&&!HC.on}
 function adota(){var x=SRV.adotar;SRV.adotar=null;if(!x||!conta)return;var c;try{c=JSON.parse(x)}catch(e){return}if((c.xp||0)<=(conta.xp||0))return;c.tk=conta.tk;c.email=conta.email;c.id=conta.id||c.id;c.rev=conta.rev;conta=c;salvaLocal(c);if(J.tela==='tPers')abrePers()}
 function tokenInvalido(c){delete c.tk;salvaLocal(c);if(c===conta){LS.del('rpo3.sessao');toast('Sua conta','<b>Entre de novo para salvar o progresso</b>','Peça um código no seu e-mail: é rápido e não precisa de senha.',6000)}}
 /* jornada: cada acontecimento vai para a aba Eventos da planilha */
-function ev(tipo,det){if(!conta||EMTESTE)return;var pl=J.trilha&&J.plAtual!=null?J.plAtual+1:'';SRV.ev.push([Date.now(),tipo,String(det==null?'':det).slice(0,tipo==='nota_rota'?620:200),J.trilha||conta.trilha||'',pl]);if(SRV.ev.length>300)SRV.ev.splice(0,SRV.ev.length-300);syncAgenda(SRV.ev.length>=30?1500:null)}
+function ev(tipo,det){if(!conta||EMTESTE)return;if(window.rpoPush)try{rpoPush.ev(tipo)}catch(e){}var pl=J.trilha&&J.plAtual!=null?J.plAtual+1:'';SRV.ev.push([Date.now(),tipo,String(det==null?'':det).slice(0,tipo==='nota_rota'?620:200),J.trilha||conta.trilha||'',pl]);if(SRV.ev.length>300)SRV.ev.splice(0,SRV.ev.length-300);syncAgenda(SRV.ev.length>=30?1500:null)}
 function habNome(id){var k=HAB_DE[id]||'',r=null;for(var i=0;i<HAB.length;i++)if(HAB[i][0]===k)r=HAB[i];if(r)return r[1];var t=TEMA[id];return t?t[1]:''}
 /* ao fechar ou trocar de aplicativo, manda o que faltou */
 function despedida(){if(!conta||!conta.tk||!SRV.on)return;try{
@@ -3889,5 +3889,5 @@ try{Promise.all(['600 40px Jost','500 40px Jost','600 40px "Cormorant Garamond"'
 setTimeout(vai,2500);
 })();
 </script>
-<script src="/app/instalar.js" defer></script></body>
+<script src="/app/instalar.js" defer></script><script src="/app/push.js" defer></script></body>
 </html>

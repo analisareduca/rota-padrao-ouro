@@ -78,12 +78,12 @@ function responde(i,sil){
   var msg=(certo?'Acertei o caso do dia da Rota Padrão Ouro: "'+c.t+'". Duvido você acertar: ':'Esse caso do dia me pegou: "'+c.t+'". Quero ver você acertar: ')+url+'\n\nE se quiser um caso novo todo dia, entra no grupo Analisar Casos: https://chat.whatsapp.com/Bzz24oohALHImDEZTjvF2g';
   document.getElementById('desafia').href='https://wa.me/?text='+encodeURIComponent(msg);
   document.getElementById('res').classList.add('on');document.getElementById('volta').classList.add('on');
-  if(!sil){ls('rpo_caso_'+H,String(i));if(dias.indexOf(H)<0){dias.push(H);dias=dias.slice(-60);ls('rpo_dias',JSON.stringify(dias))}mostraSeq();setTimeout(function(){document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'})},150)}
+  if(!sil){ls('rpo_caso_'+H,String(i));if(dias.indexOf(H)<0){dias.push(H);dias=dias.slice(-60);ls('rpo_dias',JSON.stringify(dias))}mostraSeq();setTimeout(function(){document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'})},150);if(certo&&window.rpoPush)setTimeout(function(){rpoPush.oferta('caso')},2600)}
 }
 if(feito!==null&&feito!==undefined&&feito!=='')responde(+feito,true);
 /* volta amanhã: horário escolhido + lembrete diário no calendário */
 var hs=['7h','12h','18h','21h'],esc=ls('rpo_hora')||'';var ch=document.getElementById('chips');
-hs.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip'+(h===esc?' on':'');b.textContent=h;b.onclick=function(){esc=h;ls('rpo_hora',h);ch.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)})};ch.appendChild(b)});
+hs.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip'+(h===esc?' on':'');b.textContent=h;b.onclick=function(){esc=h;ls('rpo_hora',h);if(window.rpoPush)rpoPush.hora();ch.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)})};ch.appendChild(b)});
 document.getElementById('cal').onclick=function(){
   var h=parseInt(esc||'18',10),d=new Date(Date.now()+864e5-3*3600e3),y=d.toISOString().slice(0,10).replace(/-/g,''),hh=('0'+h).slice(-2);
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Analisar Educa//Rota Padrao Ouro//PT','BEGIN:VEVENT','UID:rpo-caso-'+Date.now()+'@analisareduca','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
@@ -93,4 +93,4 @@ document.getElementById('cal').onclick=function(){
   document.getElementById('calOk').hidden=false;ls('rpo_cal','1');
 };
 })();
-</script><script src="/app/instalar.js" defer></script></body></html>
+</script><script src="/app/instalar.js" defer></script><script src="/app/push.js" defer></script></body></html>
