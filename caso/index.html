@@ -40,7 +40,7 @@ h1{font-family:var(--cor);font-weight:600;font-size:34px;line-height:1.1;margin-
 <p class="q">O que você faria?</p>
 <div id="ops"></div>
 <div class="res" id="res"><h2 id="rTit"></h2><p id="rTxt"></p>
-<a class="bt" href="/jogar/">Investigar as pistas no plantão completo</a>
+<a class="bt" id="plantao" href="/jogar/">Investigar as pistas no plantão completo</a>
 <a class="bt2" id="desafia" href="#" target="_blank" rel="noopener">Desafiar um colega no WhatsApp</a>
 <p class="peq" style="text-align:center;margin-top:12px">Quer um caso novo todo dia? <a href="https://chat.whatsapp.com/Bzz24oohALHImDEZTjvF2g" target="_blank" rel="noopener" style="color:inherit;font-weight:500">Entrar no grupo Analisar Casos</a></p></div>
 <div class="volta" id="volta"><h3>Que horas você volta <em>amanhã?</em></h3><p class="peq">Um caso novo chega todo dia. Escolha o seu horário:</p>
@@ -77,6 +77,8 @@ function responde(i,sil){
   var url='https://rotapadraoouro.analisareduca.lumaclara.com.br/caso/';
   var msg=(certo?'Acertei o caso do dia da Rota Padrão Ouro: "'+c.t+'". Duvido você acertar: ':'Esse caso do dia me pegou: "'+c.t+'". Quero ver você acertar: ')+url+'\n\nE se quiser um caso novo todo dia, entra no grupo Analisar Casos: https://chat.whatsapp.com/Bzz24oohALHImDEZTjvF2g';
   document.getElementById('desafia').href='https://wa.me/?text='+encodeURIComponent(msg);
+  /* um caminho principal só: acertou = desafiar um colega; errou = investigar no plantão completo */
+  var dz=document.getElementById('desafia'),pl=document.getElementById('plantao');dz.className=certo?'bt':'bt2';pl.className=certo?'bt2':'bt';if(certo)pl.parentNode.insertBefore(dz,pl);else dz.parentNode.insertBefore(pl,dz);
   document.getElementById('res').classList.add('on');document.getElementById('volta').classList.add('on');
   if(!sil){ls('rpo_caso_'+H,String(i));if(dias.indexOf(H)<0){dias.push(H);dias=dias.slice(-60);ls('rpo_dias',JSON.stringify(dias))}mostraSeq();setTimeout(function(){document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'})},150);if(certo&&window.rpoPush)setTimeout(function(){rpoPush.oferta('caso')},2600)}
 }

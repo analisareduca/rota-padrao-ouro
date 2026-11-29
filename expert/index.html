@@ -596,7 +596,9 @@ function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})
 function zap(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
 var OI='Olá, Luma! Vim '+X.origem+' e me interessei pelo Expert em Assessoria Científica 360°.';
 document.querySelectorAll('.zap').forEach(function(a){a.href=zap(OI+' Queria tirar uma dúvida antes de entrar.');a.target='_blank';a.rel='noopener'});
-document.querySelectorAll('.chk').forEach(function(a){a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.chk').forEach(function(a){a.target='_blank';a.rel='noopener';
+ /* origem da venda (29/nov/2026): a Hubla recebe de onde a pessoa veio */
+ var o=(q.get('o')||'').replace(/[^a-z]/g,'').slice(0,12);a.href+= '?utm_source=rota&utm_medium='+(o||'pagina')+'&utm_campaign='+encodeURIComponent(m||'direto')+'&utm_content='+a.getAttribute('data-k')});
 /* simulador */
 var sE=$('sE'),sP=$('sP'),sRes=$('sRes'),sel='';
 for(var i=1;i<=12;i++){var o=document.createElement('option');o.value=i;o.textContent=i+'x';if(i===10)o.selected=true;sP.appendChild(o)}
