@@ -540,6 +540,8 @@ var q=new URLSearchParams(location.search), m=(q.get('m')||location.hash.slice(1
 var HAB={'Interferentes pré-analíticos':4,'Interferências analíticas':6,'Controle de qualidade':4,'Calibração e reagentes':4,'Validação e verificação':5,'Automação e equipamentos':2,'Investigação de falhas':6,'Decisão baseada em evidências':4};
 var M={
  '':{origem:'pela página do Expert',ob:'<b>Para quem quer ficar no laboratório, entrar na assessoria ou evoluir nela.</b> O raciocínio é o mesmo, e é ele que abre as portas.'},
+ bol:{cap:'Seu boletim da semana',tit:'Seu boletim mostrou <em>um caminho.</em>',sub:'Os temas que mais custaram pacientes nesta semana não são acaso: mostram exatamente o que estudar agora. É assim que se cresce na rotina, um tema de cada vez.',ob:'<b>“Foi só uma semana ruim.”</b> Pode ser. Mas o tema que custa pacientes no jogo costuma ser o mesmo que gera dúvida na bancada.',origem:'pelo boletim da Rota Padrão Ouro'},
+ top:{cap:'Liga Excelência',tit:'Você chegou ao topo. <em>O próximo degrau não está no jogo.</em>',sub:'Chegar à Liga Excelência mostra que você tem base. Na rotina de verdade, o que separa quem se destaca é entender o porquê de cada decisão, e é isso que o Expert desenvolve.',ob:'<b>“Se eu já fui bem no jogo, preciso do Expert?”</b> O jogo testa decisões. O Expert ensina o raciocínio por trás delas, com casos reais e aulas ao vivo.',origem:'pela Liga Excelência da Rota Padrão Ouro'},
  cego:{cap:'Seu ponto cego apareceu de novo',tit:'Na Rota foi um caso. <em>Na bancada, é um paciente.</em>',sub:'O mesmo ponto cego apareceu mais de uma vez nos seus plantões. Isso não diz que você é um profissional ruim. Diz exatamente onde está a sua próxima evolução.',ob:'<b>“Mas eu já sei fazer.”</b> Saber fazer é o começo. Entender o porquê é o que impede o mesmo erro de voltar amanhã.',origem:'pela Rota Padrão Ouro',fim:'Esse ponto cego <em>vai continuar ali</em> enquanto ninguém olhar para ele.',fimTxt:'Na rotina, ele aparece num resultado de paciente. Quanto antes você entender o porquê, menos vezes ele se repete.'},
  vilao:{cap:'O vilão venceu de novo',tit:'Não é falta de esforço. <em>É falta de método.</em>',sub:'Você tentou, e o vilão venceu de novo. Na bancada, o vilão é o resultado que parece certo e não está. Quem tem método enxerga antes. Quem não tem, descobre depois.',ob:'<b>Ninguém nasce sabendo investigar.</b> Método se aprende, e é exatamente isso que o Expert ensina, passo a passo.',origem:'pela Rota Padrão Ouro'},
  assessoria:{cap:'Você escolheu a assessoria',tit:'Na assessoria, cada chamado <em>é uma prova diferente.</em>',sub:'Outro equipamento, outra metodologia, outra equipe esperando uma resposta. Quem tem raciocínio estruturado chega com segurança. Quem não tem, chega torcendo.',ob:'<b>Nunca trabalhou na assessoria?</b> Participantes que entraram sem experiência contam que já foram chamados para entrevista.',origem:'pela Rota Padrão Ouro',c:2},
@@ -579,13 +581,13 @@ var DEP=[
 var PREVIA=!!document.getElementById('pv');
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function dep(d){return '<blockquote>'+esc(d.t)+'</blockquote><p class="quem"><b>'+esc(d.q)+'</b></p><p class="res">'+esc(d.r)+'</p>'}
-var AB={cego:0,vilao:10,assessoria:6,lab:3,fim:12,linkedin:1,naoaluno:9,quiz:5}[m];if(AB===undefined)AB=0;var abre=DEP[AB];
-var ORD={cego:[17,4,10,1,3],vilao:[10,17,4,18,3],assessoria:[7,6,2,1,8],lab:[3,4,10,14,18],fim:[12,7,11,5,1],linkedin:[2,8,1,12,9],naoaluno:[5,9,11,6,16],quiz:[12,5,6,13,16],'':[1,5,3,6,2]};
-var OFD={lab:4,cego:3,vilao:4,assessoria:7,linkedin:2,naoaluno:5,quiz:6,fim:13}[m];if(OFD===undefined)OFD=18;
+var AB={bol:17,top:12,cego:0,vilao:10,assessoria:6,lab:3,fim:12,linkedin:1,naoaluno:9,quiz:5}[m];if(AB===undefined)AB=0;var abre=DEP[AB];
+var ORD={bol:[10,3,4,18,13],top:[1,7,13,2,8],cego:[17,4,10,1,3],vilao:[10,17,4,18,3],assessoria:[7,6,2,1,8],lab:[3,4,10,14,18],fim:[12,7,11,5,1],linkedin:[2,8,1,12,9],naoaluno:[5,9,11,6,16],quiz:[12,5,6,13,16],'':[1,5,3,6,2]};
+var OFD={bol:4,top:11,lab:4,cego:3,vilao:4,assessoria:7,linkedin:2,naoaluno:5,quiz:6,fim:13}[m];if(OFD===undefined)OFD=18;
 var usa=[AB,OFD],li=[];(ORD[m]||ORD['']).concat(DEP.map(function(d,i){return i}).filter(function(i){return m&&DEP[i].k.indexOf(m)>=0}),[18,13,16,11,14,15,8,7],ORD['']).forEach(function(i){if(li.length<5&&usa.indexOf(i)<0&&li.indexOf(i)<0)li.push(i)});
 var meus=li.map(function(i){return DEP[i]}),outros=[];
 /* os resultados que mais conversam com o momento aparecem primeiro */
-var GORD={lab:[2,1],cego:[1,2],vilao:[1,2],assessoria:[6,2],linkedin:[2,1],naoaluno:[3,5,4],quiz:[3,4],fim:[6,4]}[m];
+var GORD={bol:[1,2],top:[3,4],lab:[2,1],cego:[1,2],vilao:[1,2],assessoria:[6,2],linkedin:[2,1],naoaluno:[3,5,4],quiz:[3,4],fim:[6,4]}[m];
 if(GORD){var gw=document.querySelector('.ganhos'),gs=[].slice.call(gw.children);GORD.slice().reverse().forEach(function(n){gw.insertBefore(gs[n-1],gw.firstChild)});[].forEach.call(gw.children,function(g,i){g.querySelector('.gi').textContent='0'+(i+1)})}
 $('depAbre').innerHTML=dep(abre);
 $('depOf').innerHTML=dep(DEP[OFD]);
@@ -631,6 +633,7 @@ var FQ={
   ['Quais são as formas de pagamento?','12x de R$ 249,75 no cartão ou R$ 2.697 à vista no PIX. Se preferir dar uma entrada no PIX e o restante no cartão, use o simulador ou fale com a equipe do Expert pelo WhatsApp.'],
   ['E se eu não gostar?','Você tem 7 dias de garantia. Pediu dentro do prazo, recebe 100% do valor de volta.'],
   ['Posso tirar dúvidas antes de entrar?','Pode. Toque em "Tirar dúvidas pelo WhatsApp" e fale com a equipe do Expert.']],
+ top:[['Fui bem no jogo. O Expert vai ser fácil demais para mim?','Não. O jogo testa decisões em situações curtas. O Expert vai além: o porquê de cada conduta, protocolos, validação e casos reais complexos, com aulas ao vivo para levar os seus próprios casos.'],['Em quanto tempo eu vejo diferença na rotina?','Os participantes relatam mais segurança para investigar ainda nos primeiros meses, porque as aulas ao vivo trabalham os casos reais de cada um.']],
  lab:[['Eu não quero sair do laboratório. Ainda assim vale?','Vale, e muito. Você aprende a pensar como assessoria científica dentro do laboratório: investiga a causa, resolve mais sozinho e abre chamado só em último caso, sabendo exatamente o que pedir. É isso que faz você ser lembrado na hora de uma vaga de responsável técnico ou de supervisão.'],['Vou conseguir aplicar no equipamento que uso hoje?','Sim. O Expert ensina o raciocínio que vale para qualquer analisador. Você leva os casos do seu equipamento para as aulas ao vivo.']],
  cego:[['Errar no jogo quer dizer que sou um profissional ruim?','Não. Todo profissional tem pontos cegos, e perceber o seu é o primeiro passo. A diferença está em trabalhar esse ponto antes que ele apareça num resultado de paciente.'],['Em quanto tempo eu vejo diferença na rotina?','Os participantes relatam mais segurança para investigar ainda nos primeiros meses, porque as aulas ao vivo trabalham os casos reais de cada um.']],
  vilao:[['Errar no jogo quer dizer que sou um profissional ruim?','Não. O vilão representa os erros que todo mundo comete no automático. O Expert ensina o método para enxergá-los antes que cheguem ao paciente.'],['Em quanto tempo eu vejo diferença na rotina?','Os participantes relatam mais segurança para investigar ainda nos primeiros meses, porque as aulas ao vivo trabalham os casos reais de cada um.']],
@@ -640,7 +643,7 @@ var FQ={
  quiz:[['Meu resultado no diagnóstico foi baixo. Por onde começo?','Pelo começo mesmo: o Expert parte dos fundamentos e vai até a decisão, e as aulas ao vivo ajudam você a tirar as dúvidas do seu ritmo.'],['Não tenho experiência de bancada. Consigo acompanhar?','Consegue. Participantes sem experiência contam que conseguiram entender e já foram chamados para entrevista.']],
  fim:[['Terminei a Rota. O Expert repete o que eu vi no jogo?','Não. A Rota testou você em situações da rotina. O Expert ensina o porquê de cada decisão, com aulas, casos reais e acompanhamento por 1 ano.'],['Em quanto tempo eu vejo diferença na rotina?','Os participantes relatam mais segurança para investigar ainda nos primeiros meses.']]
 };
-var fl=(FQ[m]||[]).concat(FQ.base);
+var fl=(FQ[m]||(m==='bol'?FQ.cego:[])).concat(FQ.base);
 $('faq').innerHTML=fl.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('');
 /* jornada: o fio dourado acompanha a rolagem */
 var jor=$('jor'),jps=jor.querySelectorAll('.jp');
