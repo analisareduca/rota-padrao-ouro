@@ -69,9 +69,17 @@ mostraSeq();
 var feito=ls('rpo_caso_'+H);
 var box=document.getElementById('ops');
 c.o.forEach(function(t,i){var b=document.createElement('button');b.className='op';b.type='button';b.innerHTML='<b>'+L[i]+'</b>';b.appendChild(document.createTextNode(t));b.onclick=function(){responde(i)};box.appendChild(b)});
+/* som de acerto (comemoração) e de erro (decepção), 29/nov/2026 */
+var AC=null;function somResposta(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var a=AC;if(a.state==='suspended')a.resume();
+ var t0=a.currentTime+.02,n=function(f0,f1,d,tp,v,q,vib){var t=t0+q,o=a.createOscillator(),g=a.createGain();o.type=tp;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+d);
+  if(vib){var l=a.createOscillator(),lg=a.createGain();l.frequency.value=5.5;lg.gain.value=f0*vib;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+d+.05)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)};
+ if(ok){[523,659,784,1047].forEach(function(f,i){n(f,f,.32,'triangle',.08,i*.085)});n(1568,1568,.5,'sine',.035,.34);n(2093,2093,.45,'sine',.025,.42)}
+ else{[[392,388,0],[370,366,.33],[349,345,.66]].forEach(function(x){n(x[0],x[1],.32,'triangle',.09,x[2])});n(330,318,.85,'triangle',.09,.99,.012)}}catch(e){}}
 function responde(i,sil){
   var bs=box.querySelectorAll('.op');bs.forEach(function(b,j){b.disabled=true;if(j===c.c)b.classList.add('ok');else if(j===i)b.classList.add('sel');else b.classList.add('apaga')});
   var certo=i===c.c;
+  if(!sil)somResposta(certo);
   document.getElementById('rTit').innerHTML=certo?'Decisão <em>certa.</em>':'Não foi <em>desta vez.</em>';
   document.getElementById('rTxt').textContent=certo?'Você protegeu o paciente. No plantão completo, os casos ficam mais difíceis e as pistas fazem diferença.':'A conduta certa está marcada. Volte amanhã: cada caso é um tema que a rotina cobra.';
   var url='https://rotapadraoouro.analisareduca.lumaclara.com.br/caso/';
