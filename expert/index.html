@@ -246,6 +246,24 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 /* quem conduz */
 .lm{display:flex;gap:18px;align-items:center}
 .lm img{width:112px;height:112px;border-radius:50%;flex:0 0 112px}
+.aut{margin-top:16px;font-size:14px;color:var(--mf);letter-spacing:.02em}
+.aut b{color:var(--dr);font-weight:500}
+.lk{display:inline-block;margin-top:4px;color:var(--mf);font-size:15px;text-decoration:underline;text-decoration-color:rgba(196,161,87,.55);text-underline-offset:4px;text-align:center}
+.lk:hover{color:var(--dr)}
+.soc{display:inline-block;margin:18px auto 0;font-size:14px;color:var(--ow);border:1px solid rgba(196,161,87,.35);border-radius:999px;padding:7px 16px}
+.soc b{color:var(--dr);font-weight:500}
+.pix{display:inline-block;margin-top:14px;font-size:15px;color:var(--dr);border:1px solid rgba(196,161,87,.6);border-radius:999px;padding:7px 16px;font-weight:500}
+.ofDep{margin:26px auto 0;max-width:460px;text-align:left;border-top:1px solid rgba(250,248,244,.08);padding-top:20px}
+.ofDep blockquote{font-size:19px}
+.ofGar{display:flex;gap:12px;align-items:center;justify-content:center;margin:18px auto 0;max-width:420px;text-align:left;font-size:14px;color:var(--mf)}
+.ofGar .selo{flex:0 0 52px;height:52px}
+.ofGar .selo b{font-size:22px}
+.ofGar .selo span{font-size:7px;letter-spacing:.14em}
+.ofGar strong{color:var(--ow);font-weight:500}
+.dp{list-style:none;counter-reset:dp;margin-top:22px}
+.dp li{counter-increment:dp;position:relative;padding:14px 0 14px 50px;border-bottom:1px solid rgba(250,248,244,.07);color:var(--mf)}
+.dp li b{color:var(--ow);font-weight:500}
+.dp li::before{content:counter(dp);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;border:1px solid var(--dr);color:var(--dr);font-family:var(--cor);font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -260,10 +278,11 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <h1 id="hTit">Do botão <em>ao raciocínio.</em></h1>
   <svg class="curva" viewBox="0 0 520 150" aria-hidden="true"><line class="eixo" x1="30" y1="128" x2="510" y2="128"/><line class="eixo" x1="30" y1="12" x2="30" y2="128"/><text x="36" y="22">ABS</text><text x="452" y="146">TEMPO</text><path class="ln" d="M30 120 C 80 120, 110 118, 150 104 S 230 40, 300 30 S 420 24, 500 22"/><circle class="pt" cx="500" cy="22" r="3.2"/></svg>
   <p class="sub" id="hSub">Apertar o botão, o equipamento faz. Entender o porquê é o que faz você resolver antes de o problema chegar ao paciente, e ser a pessoa que todos procuram quando o resultado não fecha.</p>
+  <p class="aut">Com <b>Luma Clara</b> · 14 anos em análises clínicas e 7 em assessoria científica</p>
   <div class="cego" id="hCego" hidden>Seu ponto cego mais recente: <b id="hHab"></b>. Ele é trabalhado no <b id="hMod"></b> do Expert.</div>
   <div class="cta">
     <a class="bt ouro" href="#oferta">Quero entrar no Expert 360°</a>
-    <a class="bt vid zap" href="#">Tirar dúvidas pelo WhatsApp</a>
+    <a class="lk zap" href="#">Prefere tirar uma dúvida antes? Fale pelo WhatsApp</a>
   </div>
 </div></section>
 
@@ -276,7 +295,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <p style="margin-top:22px">A faculdade ensinou a teoria. O treinamento do equipamento ensinou os botões. Quase ninguém ensina o raciocínio que liga as duas coisas, e é exatamente ele que separa quem resolve de quem fica esperando alguém resolver.</p>
 </div></section>
 
-<!-- 3. pode acontecer -->
+<!-- 3. pode acontecer + custo de esperar -->
 <section><div class="w">
   <span class="cap">Pode acontecer</span>
   <h2>Na rotina, um ponto cego <em>não avisa que está ali.</em></h2>
@@ -284,23 +303,16 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <ul class="pode">
     <li>o controle passou, mas o interferente da amostra continuou lá;</li>
     <li>o resultado estranho foi repetido até "dar certo", sem investigar a causa;</li>
-    <li>a calibração foi refeita quando o problema estava no reagente, na água ou na cubeta;</li>
-    <li>o chamado foi aberto sem saber o que dizer, e o laboratório ficou parado esperando.</li>
+    <li>a calibração foi refeita quando o problema estava no reagente, na água ou na cubeta.</li>
   </ul>
   <p class="q">Por trás de cada tubo existe <em>uma pessoa esperando uma decisão médica.</em></p>
-  <p style="margin-top:16px">Um ponto cego que fica como está não some sozinho. Ele se repete, todos os dias, em resultados de pacientes de verdade. Perceber isso não é motivo para culpa. É o primeiro passo para se tornar quem pega o erro antes de ele sair.</p>
-</div></section>
-
-<!-- 4. custo de esperar -->
-<section><div class="w">
-  <span class="cap">O custo de esperar</span>
-  <h2>Enquanto você espera, <em>a rotina não espera.</em></h2>
-  <p>Cada mês adiando é mais um mês resolvendo no improviso. E a carreira também sente: quem depende do botão fica onde está, em qualquer um dos três caminhos.</p>
+  <p style="margin-top:16px">E a carreira também sente. Quem depende do botão fica onde está, em qualquer um dos três caminhos:</p>
   <div class="grid g3">
     <div class="card" id="c1"><span class="nm">Ficar no laboratório</span><p>Sem entender o porquê, você abre chamado para tudo, espera alguém de fora resolver e não é lembrado quando surge a vaga de responsável técnico ou de supervisão.</p></div>
     <div class="card" id="c2"><span class="nm">Migrar para a assessoria</span><p>A assessoria contrata quem já pensa como assessoria. Sem método, o currículo até chega, mas a entrevista técnica fica pelo caminho.</p></div>
     <div class="card" id="c3"><span class="nm">Evoluir na assessoria</span><p>Vários laboratórios, equipamentos e metodologias. Sem raciocínio estruturado, cada chamado vira insegurança, o cliente percebe e o crescimento trava.</p></div>
   </div>
+  <p style="margin-top:18px">Perceber isso não é motivo para culpa. É o primeiro passo para se tornar quem pega o erro antes de ele sair.</p>
 </div></section>
 
 <!-- 5. a virada: antes e depois -->
@@ -337,6 +349,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <span class="cap">O que os participantes contam</span>
   <h2>A mudança aparece <em>na rotina.</em></h2>
   <p>Na pesquisa de satisfação do Expert, os participantes relataram o que já mudou no dia a dia, muitos ainda nos primeiros meses:</p>
+  <p><span class="soc"><b>57 profissionais</b> já estão no Expert</span></p>
   <div class="ganhos">
     <div class="gn rv"><span class="gi">01</span><p><b>Mais segurança para investigar</b> resultados duvidosos, sem o "eu acho".</p></div>
     <div class="gn rv"><span class="gi">02</span><p><b>Problemas resolvidos sem abrir chamado</b>, e chamados parados finalmente destravados.</p></div>
@@ -356,8 +369,9 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <h2>Um ano inteiro <em>evoluindo com acompanhamento.</em></h2>
   <p>Você não estuda sozinho e não fica com dúvida guardada. Toda semana tem aula ao vivo, e entre uma aula e outra tem uma comunidade inteira caminhando junto com você.</p>
   <div class="it">
-    <div class="iti"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 16h28M13 5v7M27 5v7M13 23h4M23 23h4M13 28h4"/></svg><div><b>Aulas ao vivo toda semana, durante 1 ano</b><span>Leve os seus casos reais, tire dúvidas na hora e veja o raciocínio sendo construído na sua frente.</span></div></div>
+    <div class="iti"><svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 16h28M13 5v7M27 5v7M13 23h4M23 23h4M13 28h4"/></svg><div><b>Aulas ao vivo toda semana, durante 1 ano</b><span>Às 20h, alternando: numa semana na terça, na outra na quinta. Leve os seus casos reais, tire dúvidas na hora e veja o raciocínio sendo construído na sua frente.</span></div></div>
     <div class="iti"><svg viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="21" rx="3"/><path d="M17 14l8 4.5-8 4.5z"/><path d="M12 34h16"/></svg><div><b>Aulas gravadas com 1 ano de acesso</b><span>Os 7 módulos e as gravações das aulas ao vivo, para rever no seu ritmo quantas vezes precisar.</span></div></div>
+    <div class="iti"><svg viewBox="0 0 40 40"><path d="M6 8h10a4 4 0 014 4v22a3 3 0 00-3-3H6z"/><path d="M34 8H24a4 4 0 00-4 4v22a3 3 0 013-3h11z"/><path d="M10 15h6M10 20h6M24 15h6M24 20h6"/></svg><div><b>Biblioteca do Expert em Assessoria Científica 360°</b><span>Materiais de consulta, e-books e outros conteúdos de apoio para ter à mão na bancada e nos atendimentos.</span></div></div>
     <div class="iti"><svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M4 33c1-6 5-9 10-9s9 3 10 9M23 33c.5-4 3-7 7-7 3.5 0 6 2.5 6.5 6"/></svg><div><b>Comunidade com todos os participantes</b><span>Laboratório, assessoria e indústria no mesmo grupo: networking, troca de casos e alguém para recorrer quando o chamado aperta.</span></div></div>
     <div class="iti"><svg viewBox="0 0 40 40"><path d="M6 9h28v17H17l-7 6v-6H6z"/><path d="M12 15h16M12 20h10"/></svg><div><b>Suporte para as suas dúvidas</b><span>Durante todo o programa, sem ficar travado esperando a próxima aula.</span></div></div>
     <div class="iti"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="2"/><path d="M20 20l10-9"/></svg><div><b>Currículo na Elo Científico e radar de vagas</b><span>Seu currículo entra na Elo, agência com empresas parceiras do mercado, que indica profissionais. E o radar de vagas da Elo envia para o seu e-mail, sempre atualizadas, as vagas para atuar em laboratório e para trabalhar na assessoria científica.</span></div></div>
@@ -406,58 +420,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
   <div class="lm"><img src="data:image/jpeg;base64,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" alt="Luma Clara" width="120" height="120"><div><p class="nmL">Luma <em>Clara</em></p><p class="marca">Biomédica · fundadora da Analisar Educa</p></div></div>
   <span class="fio"></span>
   <p>14 anos em análises clínicas e 7 anos em assessoria científica. Do lado do laboratório, viveu o resultado duvidoso e o chamado sem resposta. Do lado da assessoria, atendeu laboratórios com equipamentos e metodologias diferentes. O Expert reúne o raciocínio que ela gostaria de ter aprendido antes, ensinado com a didática que os participantes mais elogiam.</p>
-</div></section>
-
-<!-- 10b. tudo o que você recebe -->
-<section><div class="w c">
-  <span class="cap">Recapitulando</span>
-  <h2>Tudo o que entra <em>com você no Expert.</em></h2>
-  <ul class="rec" style="text-align:left;max-width:560px;margin:20px auto 0">
-    <li><b>7 módulos</b> do fundamento à decisão</li>
-    <li><b>Aulas ao vivo toda semana</b>, durante 1 ano</li>
-    <li><b>1 ano de acesso</b> às aulas gravadas</li>
-    <li><b>Comunidade</b> com todos os participantes</li>
-    <li><b>Suporte</b> para as suas dúvidas</li>
-    <li><b>Currículo na Elo Científico</b> e <b>radar de vagas</b> no seu e-mail</li>
-    <li><b>Garantia de 7 dias</b></li>
-  </ul>
-</div></section>
-
-<!-- 8. oferta -->
-<section id="oferta"><div class="w c">
-  <span class="cap">Sua entrada no Expert 360°</span>
-  <h2>Seu próximo ano começa <em>hoje.</em></h2>
-  <p style="max-width:560px;margin:0 auto">Um ano de aulas ao vivo toda semana, comunidade, suporte e o currículo na Elo Científico. Tudo isso por menos de R$ 9 por dia.</p>
-  <div class="oferta">
-    <p class="pre">No cartão</p>
-    <p class="v">12x <small>de</small> R$ 249,75</p>
-    <p class="ou">sem juros · ou <b>R$ 2.697 à vista no PIX</b></p>
-    <div class="bts">
-      <a class="bt ouro chk" data-k="cartao" href="https://pay.hub.la/4M6usypFJv8jA0FSMiHO"><span class="dup">Quero em 12x sem juros<small>12x de R$ 249,75 no cartão</small></span></a>
-      <a class="bt vid chk" data-k="pix" href="https://pay.hub.la/DvfCyD1fjz6znmX6h7vh"><span class="dup">Quero à vista no PIX<small>R$ 2.697</small></span></a>
-    </div>
-    <p class="seg">Pagamento seguro · acesso liberado após a confirmação do pagamento</p>
-    <button class="simlk" type="button" id="simAbre">Prefere dar uma entrada no PIX e o restante no cartão? Simule aqui</button>
-    <div class="sim" id="sim">
-      <label for="sE">Quanto você quer dar de entrada no PIX?</label>
-      <input id="sE" inputmode="numeric" placeholder="Ex.: 800" autocomplete="off">
-      <label for="sP">Em quantas vezes no cartão?</label>
-      <select id="sP"></select>
-      <div class="res" id="sRes"></div>
-      <a class="bt ouro" id="sBt" href="#" target="_blank" rel="noopener" style="width:100%">Quero esta condição</a>
-      <p class="aviso">Essa condição é finalizada pelo WhatsApp com a equipe do Expert. Base de cálculo: R$ 2.997.</p>
-      <label class="opt"><input type="checkbox" id="sQuer"> Quer receber essa simulação por e-mail?</label>
-      <input id="simMail" type="email" placeholder="Seu e-mail" autocomplete="email">
-    </div>
-  </div>
-</div></section>
-
-<!-- 9. garantia -->
-<section><div class="w">
-  <div class="card gar">
-    <div class="selo"><b>7</b><span>dias</span></div>
-    <div><h3>Garantia <em>incondicional</em></h3><p>Entre, assista, participe. Se em até 7 dias você sentir que o Expert não é para você, devolvemos 100% do valor. Sem perguntas.</p></div>
-  </div>
+  <p style="margin-top:14px">É ela quem conduz as aulas ao vivo e acompanha as dúvidas da comunidade. Você aprende com quem já esteve dos dois lados do chamado.</p>
 </div></section>
 
 <!-- 12. imagine -->
@@ -472,9 +435,74 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
     <li>A equipe, o cliente e o mercado passam a procurar você.</li>
   </ul>
   <p id="fTxt" style="margin-top:22px">Os mesmos casos vão continuar chegando, com ou sem o Expert. A diferença é quem você vai ser quando eles chegarem.</p>
-  <div class="cta" style="margin:28px auto 0">
-    <a class="bt ouro" href="#oferta">Quero entrar no Expert 360°</a>
-    <a class="bt vid zap" href="#">Tirar dúvidas pelo WhatsApp</a>
+</div></section>
+
+<!-- 10b. tudo o que você recebe -->
+<section><div class="w c">
+  <span class="cap">Recapitulando</span>
+  <h2>Tudo o que entra <em>com você no Expert.</em></h2>
+  <ul class="rec" style="text-align:left;max-width:560px;margin:20px auto 0">
+    <li><b>7 módulos</b> do fundamento à decisão</li>
+    <li><b>Aulas ao vivo toda semana</b>, durante 1 ano (terça ou quinta, às 20h)</li>
+    <li><b>1 ano de acesso</b> às aulas gravadas</li>
+    <li><b>Comunidade</b> com todos os participantes</li>
+    <li><b>Suporte</b> para as suas dúvidas</li>
+    <li><b>Biblioteca do Expert</b> com materiais de consulta e e-books</li>
+    <li><b>Currículo na Elo Científico</b> e <b>radar de vagas</b> no seu e-mail</li>
+    <li><b>Garantia de 7 dias</b></li>
+  </ul>
+</div></section>
+
+<!-- 8. oferta -->
+<section id="oferta"><div class="w c">
+  <span class="cap">Sua entrada no Expert 360°</span>
+  <h2>Seu próximo ano começa <em>hoje.</em></h2>
+  <p style="max-width:560px;margin:0 auto">Um ano de aulas ao vivo, comunidade, suporte, biblioteca e o currículo na Elo Científico, por menos de R$ 9 por dia. Menos do que o custo de continuar resolvendo no improviso.</p>
+  <p class="c"><span class="soc"><b>57 profissionais</b> já estão no Expert. A próxima matrícula pode ser a sua.</span></p>
+  <div class="oferta">
+    <p class="pre">Investimento</p>
+    <p class="v">12x <small>de</small> R$ 249,75</p>
+    <p class="ou">no cartão de crédito</p>
+    <p><span class="pix">ou R$ 2.697 à vista no PIX</span></p>
+    <div class="bts">
+      <a class="bt ouro chk" data-k="cartao" href="https://pay.hub.la/4M6usypFJv8jA0FSMiHO"><span class="dup">Quero parcelar no cartão<small>12x de R$ 249,75 no cartão</small></span></a>
+      <a class="bt vid chk" data-k="pix" href="https://pay.hub.la/DvfCyD1fjz6znmX6h7vh"><span class="dup">Quero à vista no PIX<small>R$ 2.697</small></span></a>
+    </div>
+    <div class="ofGar"><div class="selo"><b>7</b><span>dias</span></div><p><strong>Risco zero por 7 dias.</strong> Entrou e sentiu que não é para você? Devolvemos 100% do valor.</p></div>
+    <p class="seg">Pagamento seguro · acesso liberado após a confirmação do pagamento</p>
+    <button class="simlk" type="button" id="simAbre">Prefere dar uma entrada no PIX e o restante no cartão? Simule aqui</button>
+    <div class="sim" id="sim">
+      <label for="sE">Quanto você quer dar de entrada no PIX?</label>
+      <input id="sE" inputmode="numeric" placeholder="Ex.: 800" autocomplete="off">
+      <label for="sP">Em quantas vezes no cartão?</label>
+      <select id="sP"></select>
+      <div class="res" id="sRes"></div>
+      <a class="bt ouro" id="sBt" href="#" target="_blank" rel="noopener" style="width:100%">Quero esta condição</a>
+      <p class="aviso">Essa condição é finalizada pelo WhatsApp com a equipe do Expert.</p>
+      <label class="opt"><input type="checkbox" id="sQuer"> Quer receber essa simulação por e-mail?</label>
+      <input id="simMail" type="email" placeholder="Seu e-mail" autocomplete="email">
+    </div>
+    <div class="dep ofDep" id="depOf"></div>
+  </div>
+</div></section>
+
+<!-- 8b. depois do pagamento -->
+<section><div class="w">
+  <span class="cap">Depois que você entra</span>
+  <h2>O que acontece <em>logo depois do pagamento.</em></h2>
+  <ol class="dp">
+    <li><b>Pagamento confirmado.</b> Sua matrícula é registrada na hora.</li>
+    <li><b>Acesso no seu e-mail.</b> Você recebe as instruções para entrar na plataforma.</li>
+    <li><b>Já no primeiro dia,</b> você assiste às aulas de desenvolvimento de protocolo na automação bioquímica e abre a Biblioteca do Expert.</li>
+    <li><b>Comunidade e aula ao vivo.</b> Você entra no grupo com todos os participantes e já participa da próxima aula ao vivo.</li>
+  </ol>
+</div></section>
+
+<!-- 9. garantia -->
+<section><div class="w">
+  <div class="card gar">
+    <div class="selo"><b>7</b><span>dias</span></div>
+    <div><h3>Garantia <em>incondicional</em></h3><p>Entre, assista, participe. Se em até 7 dias você sentir que o Expert não é para você, devolvemos 100% do valor. Sem perguntas.</p></div>
   </div>
 </div></section>
 
@@ -489,7 +517,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 <section><div class="w c">
   <h2>A decisão que muda <em>como você trabalha.</em></h2>
   <span class="fio" style="margin:22px auto"></span>
-  <p>12x de R$ 249,75 sem juros, ou R$ 2.697 à vista no PIX, com 7 dias de garantia.</p>
+  <p>12x de R$ 249,75 no cartão, ou R$ 2.697 à vista no PIX, com 7 dias de garantia. 57 profissionais já deram esse passo.</p>
   <div class="cta" style="margin:28px auto 0">
     <a class="bt ouro" href="#oferta">Quero entrar no Expert 360°</a>
     <a class="bt vid zap" href="#">Tirar dúvidas pelo WhatsApp</a>
@@ -555,6 +583,7 @@ var meus=(ORD[m]||ORD['']).map(function(i){return DEP[i]}),outros=[];
 var GORD={lab:[2,1],cego:[1,2],vilao:[1,2],assessoria:[6,2],linkedin:[2,1],naoaluno:[3,5,4],quiz:[3,4],fim:[6,4]}[m];
 if(GORD){var gw=document.querySelector('.ganhos'),gs=[].slice.call(gw.children);GORD.slice().reverse().forEach(function(n){gw.insertBefore(gs[n-1],gw.firstChild)});[].forEach.call(gw.children,function(g,i){g.querySelector('.gi').textContent='0'+(i+1)})}
 $('depAbre').innerHTML=dep(abre);
+var OFD={lab:3,cego:4,vilao:4,assessoria:6,linkedin:1,naoaluno:5,quiz:5,fim:12}[m];$('depOf').innerHTML=dep(DEP[OFD===undefined?18:OFD]);
 $('depLista').innerHTML=meus.concat(outros).map(function(d){return '<div class="card dep">'+dep(d)+'</div>'}).join('');
 function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function zap(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
@@ -571,7 +600,7 @@ function calc(){
  if(!e){sRes.innerHTML='<div class="l"><span>Digite o valor da entrada para ver as parcelas.</span></div>';$('sBt').style.opacity=.5;$('sBt').href='#oferta';return null}
  $('sBt').style.opacity=1;
  $('sBt').href=zap(OI+' Fiz uma simulação na página e quero esta condição: '+brl(e)+' de entrada no PIX e o restante em '+n+'x de '+brl(p)+' no cartão.');
- sRes.innerHTML='<div class="l"><span>Entrada no PIX</span><b>'+brl(e)+'</b></div><div class="l"><span>Restante no cartão</span><b>'+n+'x de '+brl(p)+'</b></div><div class="l t"><span>Total</span><b>'+brl(BASE)+'</b></div>';
+ sRes.innerHTML='<div class="l"><span>Entrada no PIX</span><b>'+brl(e)+'</b></div><div class="l"><span>Restante no cartão</span><b>'+n+'x de '+brl(p)+'</b></div>';
  return {e:e,n:n,p:p};
 }
 sE.addEventListener('input',calc);sP.addEventListener('change',calc);calc();
@@ -588,12 +617,13 @@ var PQ={lab:'lab',cego:'lab',vilao:'lab',assessoria:'migrar',linkedin:'ass',naoa
 if(PQ){var pc=document.querySelector('.pqc[data-p="'+PQ+'"]');pc.classList.add('eu');pc.parentNode.insertBefore(pc,pc.parentNode.firstChild)}
 /* perguntas frequentes conforme o momento */
 var FQ={
- base:[['Como funcionam as aulas?','São 7 módulos gravados e aulas ao vivo toda semana, durante 1 ano, para tirar dúvidas e discutir casos reais. As aulas ao vivo ficam gravadas, então você não perde nada se não puder ir em algum dia.'],
+ base:[['Como funcionam as aulas?','São 7 módulos gravados e aulas ao vivo toda semana, durante 1 ano, às 20h, alternando: numa semana na terça, na outra na quinta. Nelas você tira dúvidas e discute casos reais. As aulas ao vivo ficam gravadas, então você não perde nada se não puder ir em algum dia.'],
+  ['O que tem na Biblioteca do Expert?','Materiais de consulta, e-books e outros conteúdos de apoio para usar na bancada e nos atendimentos. Ela faz parte do Expert, sem custo a mais.'],
   ['O que já está disponível quando eu entro?','Você entra e já assiste às aulas gravadas de desenvolvimento de protocolo na automação bioquímica, que adiantamos por serem a maior dor de quem trabalha com esses equipamentos. As aulas ao vivo semanais e a comunidade também começam para você na hora.'],
-  ['Quanto tempo de acesso eu tenho?','1 ano de acesso às aulas gravadas, às aulas ao vivo semanais e à comunidade com todos os participantes.'],
+  ['Quanto tempo de acesso eu tenho?','1 ano de acesso às aulas gravadas, às aulas ao vivo semanais, à comunidade com todos os participantes e à Biblioteca do Expert.'],
   ['É sobre algum equipamento ou fabricante?','Não. O raciocínio vale para qualquer equipamento, reagente ou metodologia. Os exemplos vêm de vários sistemas do mercado.'],
   ['O Expert garante emprego?','Não, e desconfie de quem garante. O Expert prepara você tecnicamente, ajuda no posicionamento, cadastra seu currículo na Elo Científico e envia as vagas do radar para o seu e-mail.'],
-  ['Quais são as formas de pagamento?','12x de R$ 249,75 sem juros no cartão ou R$ 2.697 à vista no PIX. Se preferir dar uma entrada no PIX e o restante no cartão, use o simulador ou fale com a equipe do Expert pelo WhatsApp.'],
+  ['Quais são as formas de pagamento?','12x de R$ 249,75 no cartão ou R$ 2.697 à vista no PIX. Se preferir dar uma entrada no PIX e o restante no cartão, use o simulador ou fale com a equipe do Expert pelo WhatsApp.'],
   ['E se eu não gostar?','Você tem 7 dias de garantia. Pediu dentro do prazo, recebe 100% do valor de volta.'],
   ['Posso tirar dúvidas antes de entrar?','Pode. Toque em "Tirar dúvidas pelo WhatsApp" e fale com a equipe do Expert.']],
  lab:[['Eu não quero sair do laboratório. Ainda assim vale?','Vale, e muito. Você aprende a pensar como assessoria científica dentro do laboratório: investiga a causa, resolve mais sozinho e abre chamado só em último caso, sabendo exatamente o que pedir. É isso que faz você ser lembrado na hora de uma vaga de responsável técnico ou de supervisão.'],['Vou conseguir aplicar no equipamento que uso hoje?','Sim. O Expert ensina o raciocínio que vale para qualquer analisador. Você leva os casos do seu equipamento para as aulas ao vivo.']],
