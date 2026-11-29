@@ -30,6 +30,7 @@
 body.vin #vinheta{opacity:1}
 .du-caso{margin:12px 0}.du-placar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.du-placar div{border:1px solid rgba(196,161,87,.35);border-radius:12px;padding:10px;text-align:center}.du-placar div.ok{background:rgba(196,161,87,.14);border-color:#C4A157}.du-placar span{display:block;font-size:12px;opacity:.75}.du-placar b{font-size:15px}.meta-eq{margin:8px 0}.meta-bar{display:block;height:6px;border-radius:6px;background:rgba(196,161,87,.18);overflow:hidden;margin-top:6px}.meta-bar i{display:block;height:100%;background:linear-gradient(90deg,#D0B06C,#C4A157,#B38F46)}
 #tPers.auto-ent{opacity:0}
+#fone.sobre{z-index:60}
 </style>
 <style>
 :root{
@@ -2613,7 +2614,7 @@ function faseFeita(){J.campoDentro=null;J.pausa=true;hud(false);$('#nbAv').class
  var bo=$('#bOnde');if(bo)bo.addEventListener('click',function(){reg('modulos','Abriu onde estudar os pontos cegos',true)});var ba=$('#bConheceAss');if(ba)ba.onclick=function(){SFX.toque();abreAssessoria(null,'tFase')};
  equipe();$('#bStoPl').textContent='Postar meu '+(J.trilha==='analista'?'plantão':'expediente')+' nos Stories';$('#bStoPl').onclick=function(){SFX.toque();storiesPlantao()};
  $('#bOutro').textContent='Jogar como '+FASE[outro].nomeP.toLowerCase();$('#bOutro').onclick=function(){SFX.toque();comeca(outro)};$('#bInicio').onclick=function(){irTitulo()};
- SFX.passou();mostra('tFase');J.tmSms=setTimeout(function(){sms(J.plAtual?'Amanhã eu volto.':'Isso foi só o primeiro dia.')},900);J.tmFim=setTimeout(function(){$('#fB').style.width=Math.max(3,Math.round((Math.max(0,plDe(J.trilha)-1)%PL_FASE+1)/PL_FASE*100))+'%'},300);
+ /* trocar de caminho só pela proposta do RH */$('#bOutro').style.display='none';SFX.passou();mostra('tFase');clearTimeout(J.tmDu);J.tmDu=setTimeout(conviteDuelo,1800);J.tmSms=setTimeout(function(){sms(J.plAtual?'Amanhã eu volto.':'Isso foi só o primeiro dia.')},900);J.tmFim=setTimeout(function(){$('#fB').style.width=Math.max(3,Math.round((Math.max(0,plDe(J.trilha)-1)%PL_FASE+1)/PL_FASE*100))+'%'},300);
  if(J.marcoDias){var md=J.marcoDias;J.marcoDias=0;setTimeout(function(){toast('Dias seguidos','<b>'+md+' dias seguidos de '+ptDe()+'</b>','Volte amanhã para chegar a '+(md+1)+'.',5200)},1500)}
  if(REAL&&J.trilha==='analista'){var pa=parAv(avEscolhido('analista'));if(pa&&!(pa in AVA))carregaAv(pa,function(){})}}
 
@@ -3461,6 +3462,11 @@ function ligaNota(){var box=$('#notaBox');if(!box)return;var es=-1,b=$('#bNota')
 function presente(bv){var anon=!bv||bv==='quem te convidou',jp=J.pausa;J.pausa=true;SFX.certo();
  fone('<div class="fone-top"><span class="fone-av">'+(anon?'✓':esc(bv.charAt(0)))+'</span><div><p class="kx">Presente</p><p class="fone-n">'+(anon?'Boas-vindas à equipe':esc(bv)+' deixou um presente')+'</p></div></div><p class="fone-m"><b>'+(anon?'Você ganhou 1 dica de presente.':esc(bv)+' deixou 1 dica de presente para você.')+'</b></p><p class="fone-m fone-s">'+(anon?'Ela veio com o convite.':'Você já faz parte da equipe de '+esc(bv)+': os pacientes que vocês protegem somam juntos no ranking de equipes.')+' Use a dica num caso difícil.</p><div class="fone-bt"><button class="btn" type="button" id="prOk">Começar</button></div>');
  $('#prOk').onclick=function(){SFX.toque();fechaFone();J.pausa=jp}}
+/* convite para duelo (29/nov/2026): quem está engajado (a cada 3 plantões ou expedientes concluídos) recebe o convite para desafiar colegas */
+function conviteDuelo(){if(!conta||J.tela!=='tFase'||J.foneOn)return;var n=(conta.cnt&&conta.cnt.plantao)||0,m=Math.floor(n/3);if(n<3||(conta.duMar||0)>=m)return;conta.duMar=m;salvaConta(conta);
+ var pl=J.trilha==='assessoria'?'expedientes':'plantões',pc=meusPac();SFX.certo();
+ fone('<div class="fone-top"><span class="fone-av">⚔</span><div><p class="kx">Rota Padrão Ouro</p><p class="fone-n">Você está em alta</p></div></div><p class="fone-m"><b>'+n+' '+pl+' concluídos'+(pc?' e '+milhar(pc)+' pacientes protegidos':'')+'.</b> Pouca gente chega até aqui.</p><p class="fone-m fone-s">Desafie colegas para um duelo: eles jogam o mesmo caso que você resolveu de primeira, e o placar aparece lado a lado. Quem aceita entra na sua equipe.</p><div class="fone-bt"><button class="btn" type="button" id="duConv">Desafiar colegas</button><button class="sec" type="button" id="duAgora">Agora não</button></div>');
+ $('#fone').classList.add('sobre');$('#duConv').onclick=function(){SFX.toque();$('#fone').classList.remove('sobre');fechaFone();reg('duelo_convite','Aceitou o convite para desafiar colegas',true);desafiaColega($('#bDesafia'))};$('#duAgora').onclick=function(){SFX.toque();$('#fone').classList.remove('sobre');fechaFone()}}
 /* ===== duelo e pedido de ajuda (29/nov/2026): o colega joga o mesmo caso e vê o placar lado a lado ===== */
 var DU=null;
 function dueloPendente(){var x=LS.get('rpo3.duelo',null);if(!x||!x.id||!D[x.id]||!conta)return null;if(x.c===codigoDe(conta)){LS.del('rpo3.duelo');return null}if(Date.now()-(x.t||0)>14*864e5){LS.del('rpo3.duelo');return null}return x}
