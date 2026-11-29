@@ -20,7 +20,7 @@
     + '#rpoApp .no{display:block;width:100%;margin-top:6px;border:0;background:none;font:400 14px Jost,Arial,sans-serif;color:#0B0B0C;padding:6px;cursor:pointer}'
     + '#rpoApp ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.55}#rpoApp ol span{display:inline-block;border:1px solid #E3CC97;border-radius:6px;padding:0 6px;margin:0 2px}';
   function mostra() {
-    if (document.getElementById('rpoApp') || (!pedido && !safari)) return;
+    if (document.getElementById('rpoApp') || document.getElementById('rpoPush') || (!pedido && !safari)) return;
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     var d = document.createElement('div'); d.id = 'rpoApp';
     d.innerHTML = '<div class="h"><img src="/app/icone-192.png" alt=""><div><b>Rota <em>Padrão Ouro</em></b><p>Instale o app e volte ao plantão com um toque, direto da tela do celular.</p></div></div>'

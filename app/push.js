@@ -27,7 +27,7 @@
   }
   function liga() {
     comOS(function (o) {
-      var c = conta(); if (c && c.id) o.login(String(c.id));
+      var c = conta(); if (c && c.id) o.login(String(c.id)); else if (o.User.externalId) o.logout();
       var h = ls('rpo_hora'); o.User.addTags({ hora: h ? String(parseInt(h, 10)) : '12' });
       avisaServidor(ativo());
     });
@@ -38,12 +38,15 @@
       return o.init({ appId: APP, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' }, notifyButton: { enable: false },
         welcomeNotification: { disable: true }, promptOptions: { autoPrompt: false, slidedown: { prompts: [] } } }).then(function () {
         OS = o; fila.splice(0).forEach(function (f) { try { f(o); } catch (e) { } });
+        mostraAvisoCaso();
         o.User.PushSubscription.addEventListener('change', function () { liga(); });
         if (ativo()) liga();
       });
     });
     var s = document.createElement('script'); s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; s.defer = true; document.head.appendChild(s);
   }
+  /* jogo: quem já terminou um plantão vê o convite 45 s depois de abrir, se o convite de instalar não estiver na tela */
+  if (pode && ls('rpo_push_quer') === '1' && /^\/jogar\//.test(location.pathname)) (function tenta(n) { setTimeout(function () { var J = window.__rpo && __rpo.J; if (J && J.tela === 'jogo' && n < 30) return tenta(n + 1); if (!(J && J.tela === 'jogo')) oferta('jogo'); }, n ? 20000 : 45000); })(0);   // nunca no meio de um plantão
   var css = '#rpoPush{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483001;background:#FAF8F4;color:#0B0B0C;border:1px solid #E3CC97;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:16px 16px 14px;font-family:Jost,"Helvetica Neue",Arial,sans-serif;transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:460px;margin:0 auto}'
     + '#rpoPush.on{transform:none}#rpoPush .h{display:flex;gap:12px;align-items:center}#rpoPush img{width:54px;height:54px;border-radius:12px;flex:0 0 54px}'
     + '#rpoPush b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:21px;line-height:1.15}#rpoPush b em{color:#C4A157}'
@@ -65,8 +68,12 @@
     d.querySelector('.no').onclick = function () { ls('rpo_push_adiado', String(Date.now())); fecha(); };
     d.querySelector('.bt').onclick = function () {
       fecha();
-      comOS(function (o) { o.Notifications.requestPermission().then(function () { if (ativo()) { ls('rpo_push', 'sim'); liga(); } else ls('rpo_push_adiado', String(Date.now())); }); });
+      comOS(function (o) { o.Notifications.requestPermission().then(function () { if (ativo()) { ls('rpo_push', 'sim'); ls('rpo_push_quer', '0'); liga(); mostraAvisoCaso(); } else ls('rpo_push_adiado', String(Date.now())); }); });
     };
+  }
+  function mostraAvisoCaso() {
+    var v = document.getElementById('volta'); if (!v || !ativo()) return;
+    v.innerHTML = '<h3>Até <em>amanhã</em></h3><p class="peq">O caso novo chega no seu celular na hora do almoço, só se você ainda não tiver jogado.</p>';
   }
   /* acontecimentos do jogo: plantão começou / terminou */
   function ev(tipo) {
@@ -74,7 +81,7 @@
     if (tipo === 'plantao_inicio') comOS(function (o) { if (ativo()) o.User.addTags({ metade: '1', metade_ts: String(Math.floor(Date.now() / 1000)) }); });
     else if (tipo === 'plantao_fim') {
       comOS(function (o) { if (ativo()) o.User.addTags({ metade: '0' }); });
-      setTimeout(function () { oferta('jogo'); }, 2500);
+      ls('rpo_push_quer', '1');   // o convite aparece na próxima visita, sem atrapalhar o fim do plantão
     }
   }
   window.rpoPush = { oferta: oferta, ev: ev, hora: function () { if (ativo()) comOS(function (o) { var h = ls('rpo_hora'); o.User.addTags({ hora: h ? String(parseInt(h, 10)) : '12' }); }); } };
