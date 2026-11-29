@@ -1284,7 +1284,7 @@ function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.i
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 /* quem chega pelo link de um colega (…?c=CÓDIGO) entra na equipe dele quando criar a conta */
-try{var mC=(location.search+'&'+location.hash).match(/[?&#]c=([A-Za-z0-9]{4,12})/);if(mC)LS.set('rpo3.convite',mC[1].toUpperCase())}catch(e){}
+try{var mC=(location.search+'&'+location.hash).match(/[?&#]c=([A-Za-z0-9]{4,12})/);if(mC){LS.set('rpo3.convite',mC[1].toUpperCase());window.RPO_CONV=mC[1].toUpperCase()}}catch(e){}
 /* quem vem da página de entrada (…?t=analista ou ?t=assessoria) já escolheu o caminho: vai direto para o crachá e, depois dele, para o caminho escolhido */
 var mT=null;try{mT=((location.search+'&'+location.hash).match(/[?&#]t=(analista|assessoria)(?![\w-])/)||[])[1]||null}catch(e){}
 var T=window.THREE;
@@ -1952,6 +1952,7 @@ function sincroniza(forca){if(!conta||SRV.env)return Promise.resolve(false);
   if(r.rev)c.rev=r.rev;if(r.codigo)c.codigo=r.codigo;
   if(r.conflito&&r.estado)SRV.adotar=r.estado;
   if(r.rk||r.liga||r.eq||r.time)SRV.dados={rk:r.rk||null,eq:r.eq||[],liga:r.liga||null,pad:r.pad||'',time:r.time||null};
+  if(r.ab!=null&&c===conta){var ab=+r.ab||0,vi=+c.abVisto||0;SRV.ab=ab;if(ab>vi){c.abVisto=ab;var nv=ab-vi;toast('Seu convite',nv===1?'<b>1 colega abriu o seu convite</b>':'<b>'+nv+' colegas abriram o seu convite</b>','Quando entrar na sua equipe, você ganha 1 dica extra e 2 pistas reveladas.',5200)}}
   salvaLocal(c);
   if(SRV.adotar&&c===conta&&podeAdotar())adota();
   if(c===conta&&J.tela==='jogo')rankPainel();
@@ -1980,7 +1981,7 @@ function despedida(){if(!conta||!conta.tk||!SRV.on)return;try{
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')despedida()});
 window.addEventListener('pagehide',despedida);
 /* quem abre o jogo (mesmo sem conta) conta no funil da semana, sem dado pessoal: só um número aleatório deste aparelho */
-function abriuJogo(){var ap=LS.get('rpo3.ap',null);if(!ap){ap=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);LS.set('rpo3.ap',ap)}if(!SRV.on)return;try{api('eventos',{ap:ap,tk:(conta&&conta.tk)||'',ev:[[Date.now(),'abriu','ap:'+ap+' · '+origemDe()+' · '+uaCurto(),'','']]}).catch(function(){})}catch(e){}}
+function abriuJogo(){var ap=LS.get('rpo3.ap',null);if(!ap){ap=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);LS.set('rpo3.ap',ap)}if(!SRV.on)return;/* 29/nov/2026: quem abre o convite de um colega conta para quem convidou (1 vez por aparelho) */var cv='',kc=window.RPO_CONV;if(kc&&kc!==(conta&&conta.codigo)&&!LS.get('rpo3.convAb.'+kc,0)){cv=' · conv:'+kc;LS.set('rpo3.convAb.'+kc,1)}try{api('eventos',{ap:ap,tk:(conta&&conta.tk)||'',ev:[[Date.now(),'abriu','ap:'+ap+' · '+origemDe()+' · '+uaCurto()+cv,'','']]}).catch(function(){})}catch(e){}}
 /* crachá: primeiro nome e último sobrenome (28/nov/2026). "da", "de", "dos" ficam de fora; "Filho", "Júnior" e "Neto" ficam junto */
 var NM_PART=/^(da|de|do|das|dos|e|d'|di|du|del|della|van|von)$/i,NM_AGN=/^(filho|filha|júnior|junior|jr\.?|neto|neta|sobrinho|sobrinha|segundo|terceiro)$/i;
 function nmCap(w){return String(w).toLowerCase().split(/([-'’])/).map(function(x){return x.length>1||/[a-zà-ÿ]/i.test(x)?x.charAt(0).toUpperCase()+x.slice(1):x}).join('')}
@@ -2669,7 +2670,7 @@ function eqOl(L){if(!L.length)return '';var eu=-1,fim=Math.min(L.length,5),m=[],
  return '<ol class="rank-l eqs">'+m.join('')+'</ol>'}
 function htmlEquipes(){var T=timeAtual(),o=eqLista(T),R=o.R,h='';
  if(T){var pd=/^Equipe \S+$/.test(T.nome);
-  h+='<div class="eq-card"><p class="kx">Sua equipe</p><h3>'+esc(T.nome)+'</h3><p class="jg-s">'+(T.n<2?'Por enquanto, a equipe é só você. Quando um colega entrar pelo seu convite, a sua equipe entra no ranking.':T.n+' pessoas · '+T.p+(T.p===1?' paciente protegido':' pacientes protegidos')+(R.aberto&&T.pos?' · '+ord(T.pos)+' lugar':''))+'</p>'
+  h+='<div class="eq-card"><p class="kx">Sua equipe</p><h3>'+esc(T.nome)+'</h3><p class="jg-s">'+(T.n<2?'Por enquanto, a equipe é só você. Quando um colega entrar pelo seu convite, a sua equipe entra no ranking.':T.n+' pessoas · '+T.p+(T.p===1?' paciente protegido':' pacientes protegidos')+(R.aberto&&T.pos?' · '+ord(T.pos)+' lugar':''))+'</p>'+(SRV.ab?'<p class="jg-s"><b>'+(SRV.ab===1?'1 colega já abriu':SRV.ab+' colegas já abriram')+' o seu convite.</b></p>':'')
    +(T.fund?'<button class="link" type="button" data-eqabre="1">'+(pd?'Dar um nome à equipe':'Trocar o nome da equipe')+'</button><div class="eq-nm" hidden><label class="eq-nome"><span>Nome da equipe</span><input data-eqn="1" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="'+(pd?'':esc(T.nome))+'" placeholder="Ex.: Bancada Forte"></label><p class="eq-reg">De 3 a 24 caracteres: letras, números e espaços.</p><p class="erro" data-eqerro="1"></p><button class="btn" type="button" data-eqok="1">Salvar o nome</button></div>':'')+'</div>'}
  if(!R.aberto)h+='<div class="rk-espera"><p class="kx">Ranking de equipes</p><h3>As equipes estão se <em>formando</em></h3><p class="jg-s">O ranking de equipes abre quando '+(R.min||3)+' equipes tiverem pelo menos 2 pessoas.'+(R.n?(R.n===1?' Já existe 1.':' Já são '+R.n+'.'):'')+' Chame colegas para a sua.</p></div>';
  else h+=eqOl(o.L);
