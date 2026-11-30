@@ -771,7 +771,7 @@ body.momento #hud{opacity:0;transition:opacity .25s}
 .cap-l{font:500 10px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mf);margin-top:4px}
 .cap-n{font:600 30px/1.15 var(--serif);margin-top:8px}
 .cap-img{width:min(58%,230px);margin:18px auto 0;border-radius:12px;border:1px solid rgba(196,161,87,.5);display:block;aspect-ratio:9/16;background:#141210}
-.cap-bt{display:grid;gap:10px;margin-top:18px;cursor:default}
+.cap-bt{display:grid;gap:10px;margin-top:18px;cursor:default}.cap-por{font-size:14px;line-height:1.5;text-align:center;margin:8px auto 0;max-width:320px}.cap-pas{margin:16px auto 0;padding-left:20px;max-width:320px;font-size:13.5px;line-height:1.5;text-align:left}.cap-pas li{margin:0 0 6px}.cap-pas b{font-weight:500}
 .cap .sec,.caso .sec{color:var(--ow);border-color:rgba(250,248,244,.16);background:rgba(250,248,244,.035)}
 .cap .sec:active,.caso .sec:active,.caso .sec:hover{border-color:var(--g)}
 .cap-cor{font-size:12.5px;line-height:1.5;color:var(--mf);margin-top:10px;text-align:center}
@@ -3756,7 +3756,7 @@ function specPerfil(x,o){var L=[],y,pw=o.pn.split(' '),ul=pw.pop();
  y+=(nc-1)*65+126-Math.min(36,ex/2);L.push({k:'misto',t:'Qual é o *seu* perfil?',y:y,tam:72,max:940,lh:80,a:4.3});
  y+=56;L.push({k:'cta',t:'Jogue a Rota Padrão Ouro',y:y,a:4.7,d:.7});
  y+=112+62;L.push({k:'link',t:'TOQUE NO LINK',y:y,a:5.3,d:.6,sobe:10});
- L.push({k:'logo',y:1704,a:5.7,d:.8,sobe:0});return L}
+ L.push({k:'txt',t:'@analisar.educa',y:1608,f:'500 32px Jost',c:'#1C1A17',sp:3,a:5.7});L.push({k:'logo',y:1704,a:5.7,d:.8,sobe:0});return L}
 /* cartão do Caso da semana: mostra o resultado, nunca a resposta */
 function specCaso(x,o){var L=[],y,nt=nMisto(o.t,92,900,false);
  L.push({k:'txt',t:('Rota Padrão Ouro · caso da semana '+o.n).toUpperCase(),y:286,f:'500 26px Jost',c:'rgba(28,26,23,.86)',sp:8.8,a:.35});
@@ -3768,7 +3768,7 @@ function specCaso(x,o){var L=[],y,nt=nMisto(o.t,92,900,false);
  y+=54+150;L.push({k:'misto',t:'Você *resolve?*',y:y,tam:72,max:940,lh:80,a:3.6});
  y+=56;L.push({k:'cta',t:'Jogue a Rota Padrão Ouro',y:y,a:4.0,d:.7});
  y+=112+62;L.push({k:'link',t:'TOQUE NO LINK',y:y,a:4.6,d:.6,sobe:10});
- L.push({k:'logo',y:1704,a:5.0,d:.8,sobe:0});return L}
+ L.push({k:'txt',t:'@analisar.educa',y:1608,f:'500 32px Jost',c:'#1C1A17',sp:3,a:5.0});L.push({k:'logo',y:1704,a:5.0,d:.8,sobe:0});return L}
 /* imagem do resultado do plantão */
 function specRes(x,o){var L=[];
  L.push({k:'txt',t:'ROTA PADRÃO OURO',y:286,f:'500 26px Jost',c:'rgba(28,26,23,.86)',sp:8.8,a:.3});
@@ -3780,7 +3780,7 @@ function specRes(x,o){var L=[];
  L.push({k:'misto',t:'Você protege *mais?*',y:1256,tam:72,max:940,lh:80,a:3});
  L.push({k:'cta',t:'Jogue a Rota Padrão Ouro',y:1312,a:3.4,d:.7});
  L.push({k:'link',t:'TOQUE NO LINK',y:1486,a:3.9,d:.6,sobe:10});
- L.push({k:'logo',y:1704,a:4.3,d:.8,sobe:0});return L}
+ L.push({k:'txt',t:'@analisar.educa',y:1608,f:'500 32px Jost',c:'#1C1A17',sp:3,a:4.3});L.push({k:'logo',y:1704,a:4.3,d:.8,sobe:0});return L}
 function cardPerfil(o){return cardOuro(specPerfil,o).then(function(c){c.draw(0,true);return c.cv})}
 function cardCaso(o){return cardOuro(specCaso,o).then(function(c){c.draw(0,true);return c.cv})}
 /* ===== Stories com a cena do jogo (proposta de 22/nov/2026) =====
@@ -3959,7 +3959,7 @@ function specPerfilCena(x,o){var L=[],pw=o.pn.split(' '),ul=pw.pop();
  L.push({k:'misto',t:o.q||'Qual é o *seu* perfil?',y:1372,tam:64,max:940,lh:72,a:3.3});
  L.push({k:'cta',t:'Joga comigo? É grátis',y:1406,a:3.7,d:.7});
  L.push({k:'link',t:'TOQUE NO LINK',y:1576,a:4.3,d:.6,sobe:10});
- L.push({k:'logo',y:1740,a:4.7,d:.8,sobe:0});return L}
+ L.push({k:'txt',t:'@analisar.educa',y:1644,f:'500 32px Jost',c:'#1C1A17',sp:3,a:4.7});L.push({k:'logo',y:1740,a:4.7,d:.8,sobe:0});return L}
 /* plantão concluído (29/nov/2026): o resumo de cada plantão para o Stories, no estilo de atividade concluída */
 function specPlantaoCena(x,o){var L=[];
   L.push({k:'capsula',t:o.k.toUpperCase(),y:262,a:.25,d:.7,sobe:12});
@@ -3970,7 +3970,7 @@ function specPlantaoCena(x,o){var L=[];
   L.push({k:'misto',t:'Você protege *mais?*',y:1372,tam:64,max:940,lh:72,a:3.3});
   L.push({k:'cta',t:'Joga comigo? É grátis',y:1406,a:3.7,d:.7});
   L.push({k:'link',t:'TOQUE NO LINK',y:1576,a:4.3,d:.6,sobe:10});
-  L.push({k:'logo',y:1740,a:4.7,d:.8,sobe:0});return L}
+  L.push({k:'txt',t:'@analisar.educa',y:1644,f:'500 32px Jost',c:'#1C1A17',sp:3,a:4.7});L.push({k:'logo',y:1740,a:4.7,d:.8,sobe:0});return L}
 function specPlantao(x,o){var L=[];
   L.push({k:'txt',t:o.k.toUpperCase(),y:286,f:'500 26px Jost',c:'rgba(28,26,23,.86)',sp:8.8,a:.35});
   L.push({k:'txt',t:o.lab.toUpperCase(),y:384,f:'500 30px Jost',c:'#1C1A17',sp:5.4,a:.6});
@@ -3980,14 +3980,14 @@ function specPlantao(x,o){var L=[];
   L.push({k:'misto',t:'Você protege *mais?*',y:1060,tam:72,max:940,lh:80,a:3});
   L.push({k:'cta',t:'Joga comigo? É grátis',y:1116,a:3.4,d:.7});
   L.push({k:'link',t:'TOQUE NO LINK',y:1290,a:3.9,d:.6,sobe:10});
-  L.push({k:'logo',y:1704,a:4.3,d:.8,sobe:0});return L}
+  L.push({k:'txt',t:'@analisar.educa',y:1608,f:'500 32px Jost',c:'#1C1A17',sp:3,a:4.3});L.push({k:'logo',y:1704,a:4.3,d:.8,sobe:0});return L}
 function storiesPlantao(){var a=J.trilha==='analista',n=Math.max(1,plDe(J.trilha)),tot=casosDaVez().length||5,ok=Math.max(0,tot-(J.erros||0)),dias=(conta&&conta.dias&&conta.dias.n)||1;
  var d={k:(n===1?(a?'Meu primeiro plantão':'Meu primeiro expediente'):'Rota Padrão Ouro')+' · '+(a?'laboratório':'assessoria científica'),lab:labStories(),t1:a?'Plantão':'Expediente',t2:String(n),
   st:[[J.pac||0,(J.pac===1?'paciente protegido':'pacientes protegidos')],[ok+'/'+tot,'decisões certas'],[dias,dias===1?'dia de jogo':'dias seguidos']]};
  reg('stories_plantao','Abriu o cartão do '+(a?'plantão ':'expediente ')+n+' para o Stories',true);
- $('#shC').innerHTML='<p class="kx">'+(a?'Plantão':'Expediente')+' '+n+' concluído</p><h3>Mostre para os <em>colegas</em></h3><img class="cap-img" id="plImg" alt="Seu '+(a?'plantão':'expediente')+' para o Stories"><div class="cap-bt"><button class="btn" type="button" id="plPosta">Postar nos Stories</button><button class="link" type="button" id="shVolta">Voltar</button></div><p class="cap-cor" id="plCor" hidden>'+TXT_CORRENTE+'</p>';
+ $('#shC').innerHTML='<p class="kx">'+(a?'Plantão':'Expediente')+' '+n+' concluído</p><h3>Poste nos seus <em>Stories</em></h3><p class="cap-por">Cada colega que entrar pelo seu link soma pacientes protegidos para a sua equipe.</p><img class="cap-img" id="plImg" alt="Seu '+(a?'plantão':'expediente')+' para o Stories"><ol class="cap-pas"><li>Toque em <b>Postar nos Stories</b>.</li><li>No Instagram, adicione o <b>adesivo de link</b>: o seu link já vai estar copiado.</li><li>Coloque o adesivo na seta, abaixo de “Toque no link”.</li></ol><div class="cap-bt"><button class="btn" type="button" id="plPosta">Postar nos Stories</button><button class="link" type="button" id="shVolta">Voltar</button></div><p class="cap-cor" id="plCor" hidden>'+TXT_CORRENTE+'</p>';
  mostra('tShare');$('#tShare').scrollTop=0;$('#shVolta').onclick=function(){SFX.toque();storiesPara();mostra('tFase')};
- storiesInicia({spec:specPlantao,dados:d,cenaSpec:specPlantaoCena,cenaModo:'perfil',cenaDados:d,alvo:$('#plImg'),bt:$('#plPosta'),el:$('#plCor')})}
+ storiesInicia({spec:specPlantao,dados:d,nome:'meu-'+(a?'plantao-':'expediente-')+n,reg:'Postou o '+(a?'plantão ':'expediente ')+n+' nos Stories',cenaSpec:specPlantaoCena,cenaModo:'perfil',cenaDados:d,alvo:$('#plImg'),bt:$('#plPosta'),el:$('#plCor')})}
 /* caso da semana: mostra o resultado, nunca a resposta */
 function specCasoCena(x,o){var L=[],nt=nMisto(o.t,88,900,false),y;
  L.push({k:'capsula',t:('Rota Padrão Ouro · caso da semana '+o.n).toUpperCase(),y:262,a:.25,d:.7,sobe:12});
@@ -3998,7 +3998,7 @@ function specCasoCena(x,o){var L=[],nt=nMisto(o.t,88,900,false),y;
  y+=104;L.push({k:'misto',t:'Você *resolve?*',y:y,tam:64,max:940,lh:72,a:3.1});
  L.push({k:'cta',t:'Joga comigo? É grátis',y:y+34,a:3.5,d:.7});
  L.push({k:'link',t:'TOQUE NO LINK',y:y+204,a:4.1,d:.6,sobe:10});
- L.push({k:'logo',y:1740,a:4.5,d:.8,sobe:0});return L}
+ L.push({k:'txt',t:'@analisar.educa',y:1644,f:'500 32px Jost',c:'#1C1A17',sp:3,a:4.5});L.push({k:'logo',y:1740,a:4.5,d:.8,sobe:0});return L}
 
 /* na tela: o cartão roda em movimento e, ao mesmo tempo, vira vídeo; o botão libera quando o vídeo fica pronto */
 var STO=null;
@@ -4022,7 +4022,7 @@ function storiesPosta(S){var o=S.o;reg('stories',o.reg+(S.blob?' · vídeo':' ·
  if(S.blob){var fv=arq(S.blob,'mp4','video/mp4');if(pode(fv)){navigator.share({files:[fv]}).then(function(){storiesAviso(S,false,true)}).catch(falha);return}}
  var fi=S.png?arq(S.png,'png','image/png'):null;if(pode(fi)){navigator.share({files:[fi]}).then(function(){storiesAviso(S,false,false)}).catch(falha);return}
  storiesImg(S);storiesAviso(S,true,false)}
-function txtLink(){return 'O link da Rota foi copiado. No Stories, adicione o adesivo de link, cole o link e coloque o adesivo logo abaixo do botão “Jogue a Rota Padrão Ouro”.'}
+function txtLink(){return 'O seu link de convite foi copiado. No Stories, toque no adesivo de link, cole o link e coloque o adesivo no espaço da seta, logo abaixo de “Toque no link”.'}
 function txtCorrente(v){return txtLink()+' Para entrar na corrente da Analisar Educa, toque em “Adicione o seu” nos Stories do @analisar.educa e escolha '+(v?'este vídeo.':'esta imagem.')}
 /* postar: a imagem vai para o Stories e o link fica copiado para o adesivo de link */
 function postaStories(cv,nome,regTxt,el,fim){fim=fim||TXT_CORRENTE;reg('stories',regTxt,true);try{navigator.clipboard.writeText(linkEquipe()).catch(function(){})}catch(e){}
