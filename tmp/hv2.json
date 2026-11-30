@@ -1,1 +1,0 @@
-[["  envia_(exemplo ? '[EXEMPLO]' : CFG.emailAvisos, (reemb ? 'Reembolso · ' : (rotaV", "  if (!rotaV && !exemplo) return;   // 30/nov/2026: a Luma só quer o aviso das vendas que vieram da Rota Padrão Ouro\n  envia_(exemplo ? '[EXEMPLO]' : CFG.emailAvisos, (reemb ? 'Reembolso · ' : (rotaV"]]
