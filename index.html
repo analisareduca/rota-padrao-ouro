@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://rotapadraoouro.analisareduca.lumaclara.com.br/og-jaleco.png">
 <meta name="description" content="Situações reais da rotina de laboratório, no seu ritmo. Grátis, no celular.">
-<link rel="icon" sizes="32x32" type="image/png" href="/favicon-32.png"><link rel="icon" sizes="192x192" type="image/png" href="/favicon.png">
+<link rel="icon" sizes="192x192" type="image/png" href="/favicon.png">
 <link rel="shortcut icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="theme-color" content="#FAF8F4">
@@ -35,11 +35,10 @@ if(/[?&#]c=[A-Za-z0-9]{4,12}/.test(q+'&'+location.hash)||(s&&s!=='null')){locati
 html{-webkit-text-size-adjust:100%}
 body{background:var(--off);color:var(--texto);font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .lp{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px 12px}
-.logo{display:flex;align-items:center;gap:9px;margin-bottom:clamp(28px,6vh,48px)}
-.logo svg{width:36px;height:36px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;margin-bottom:clamp(28px,6vh,48px)}
+.logo svg{width:26px;height:21px;flex:none}
 .logo b{font:600 21px/1 'Cormorant Garamond',Georgia,serif}
-.logo i{font:500 16.8px/1 'Jost',sans-serif;font-style:normal;letter-spacing:.25em;margin-right:-.25em;color:var(--ouro)}
-.logo .ln{display:inline-flex;align-items:baseline;gap:.22em;white-space:nowrap}
+.logo i{font:500 13.5px/1 'Jost',sans-serif;font-style:normal;letter-spacing:.25em;color:var(--ouro);margin-left:2px}
 .selo{font:500 12px/1 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase}
 .fio{width:56px;height:1px;background:var(--ouro);margin:14px 0 20px}
 h1{font:600 clamp(31px,8.6vw,44px)/1.06 'Cormorant Garamond',Georgia,serif;letter-spacing:-.005em}
@@ -79,16 +78,32 @@ h1 em{font-style:italic;color:var(--ouro)}
 .como{margin-top:clamp(14px,2.6vh,20px)}
 .como li{padding:9px 0;font-size:16px}
 @media (max-height:680px){.cena{max-height:20vh;margin-top:14px}.como{margin-top:10px}.como li{padding:7px 0;font-size:15.5px}.logo{margin-bottom:18px}.cta{margin-top:12px}}
+.demo{position:relative;display:block;margin:clamp(14px,2.6vh,22px) auto 0;width:min(100%,calc(min(38vh,380px)*.75));border-radius:18px;overflow:hidden;border:1px solid rgba(196,161,87,.55);box-shadow:0 22px 40px -24px rgba(28,26,23,.6);background:#1C1A17;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.dimg{position:relative;aspect-ratio:3/4}
+.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:dsl 21s infinite;transform-origin:50% 45%}
+.demo img:nth-child(1){animation-delay:0s}.demo img:nth-child(2){animation-delay:3.5s}.demo img:nth-child(3){animation-delay:7s}.demo img:nth-child(4){animation-delay:10.5s}.demo img:nth-child(5){animation-delay:14s}.demo img:nth-child(6){animation-delay:17.5s}
+@keyframes dsl{0%{opacity:0;transform:scale(1.06)}2.5%{opacity:1}16.7%{opacity:1}19.2%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.dcap{position:relative;height:64px;background:#1C1A17;border-top:1px solid rgba(196,161,87,.45)}
+.dcap p{position:absolute;left:12px;right:12px;top:50%;margin:0;transform:translateY(-58%);font:600 clamp(17px,4.6vw,20px)/1.15 'Cormorant Garamond',Georgia,serif;color:#FAF8F4;text-align:center;opacity:0;animation:dcp 21s infinite}
+.dcap p em{font-style:italic;color:#E3CC97}
+.dcap p:nth-child(1){animation-delay:0s}.dcap p:nth-child(2){animation-delay:3.5s}.dcap p:nth-child(3){animation-delay:7s}.dcap p:nth-child(4){animation-delay:10.5s}.dcap p:nth-child(5){animation-delay:14s}.dcap p:nth-child(6){animation-delay:17.5s}
+@keyframes dcp{0%{opacity:0}3.3%{opacity:1}15%{opacity:1}16.3%{opacity:0}100%{opacity:0}}
+.dpt{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:6px}
+.dpt i{width:18px;height:3px;border-radius:2px;background:rgba(250,248,244,.25);overflow:hidden;position:relative}
+.dpt i::after{content:'';position:absolute;inset:0;background:#C4A157;transform:scaleX(0);transform-origin:left;animation:dpb 21s infinite linear}
+.dpt i:nth-child(1)::after{animation-delay:0s}.dpt i:nth-child(2)::after{animation-delay:3.5s}.dpt i:nth-child(3)::after{animation-delay:7s}.dpt i:nth-child(4)::after{animation-delay:10.5s}.dpt i:nth-child(5)::after{animation-delay:14s}.dpt i:nth-child(6)::after{animation-delay:17.5s}
+@keyframes dpb{0%{transform:scaleX(0)}16.67%{transform:scaleX(1)}16.68%{transform:scaleX(0)}100%{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.demo img,.dcap p{animation:none}.demo img:first-child,.dcap p:first-child{opacity:1}}
+.ht{position:relative;min-height:calc(2.05em*1.06)}@media (max-width:359px){.ht{min-height:calc(3.1em*1.06)}}@media (max-width:379px){.selo{font-size:11px;letter-spacing:.13em}}.ht .hfix{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ht .hs{position:absolute;left:0;right:0;top:0;opacity:0;animation:dh 21s infinite}.ht .hs:nth-child(2){animation-delay:0s}.ht .hs:nth-child(3){animation-delay:3.5s}.ht .hs:nth-child(4){animation-delay:7s}.ht .hs:nth-child(5){animation-delay:10.5s}.ht .hs:nth-child(6){animation-delay:14s}.ht .hs:nth-child(7){animation-delay:17.5s}@keyframes dh{0%{opacity:0;transform:translateY(8px)}2.6%{opacity:1;transform:none}15.2%{opacity:1;transform:none}16.6%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}.cta{animation:ctp 21s infinite}@keyframes ctp{0%,84%,100%{transform:none;box-shadow:0 12px 26px -16px rgba(179,143,70,.9)}88%{transform:scale(1.035);box-shadow:0 0 0 6px rgba(196,161,87,.28),0 14px 30px -14px rgba(179,143,70,1)}92%{transform:none;box-shadow:0 12px 26px -16px rgba(179,143,70,.9)}96%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(196,161,87,.2),0 14px 30px -14px rgba(179,143,70,1)}}.dcap{height:18px}.dpt{bottom:7px}@media (prefers-reduced-motion:reduce){.ht .hs{display:none}.ht .hfix{position:static;width:auto;height:auto;clip:auto;white-space:normal}.cta{animation:none}}
 </style>
 <link rel="manifest" href="/app/manifest.webmanifest"><meta name="theme-color" content="#1C1A17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rota Padrão Ouro"><link rel="apple-touch-icon" sizes="180x180" href="/app/apple-touch-icon.png"></head>
 <body>
 <main class="lp">
- <div class="logo" aria-label="Analisar Educa"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M29 100 L60 14 L91 100" stroke="#0B0B0C" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="6"/><polygon fill="#C4A157" points="14,67.5 38.11,67.5 81.89,68.7 110,68.7 110,71.3 81.89,71.3 38.11,72.5 14,72.5"/></svg><span class="ln"><b>Analisar</b><i>EDUCA</i></span></div>
- <p class="selo">Rota Padrão Ouro</p>
+ <div class="logo" aria-label="Analisar Educa"><svg viewBox="2 12 120 96" fill="none" aria-hidden="true"><path d="M60 20 L32 100" stroke="#0B0B0C" stroke-width="5" stroke-linecap="round"/><path d="M60 20 L88 100" stroke="#0B0B0C" stroke-width="5" stroke-linecap="round"/><path d="M14 70 H110" stroke="#C4A157" stroke-width="5" stroke-linecap="round"/></svg><b>Analisar</b><i>EDUCA</i></div>
+ <p class="selo">Rota Padrão Ouro · simulador grátis</p>
  <div class="fio"></div>
- <h1>Teste seus conhecimentos em situações <em>reais</em> de laboratório.</h1>
- <div class="cena"><img src="rota_cena.jpg" alt="Cena do jogo: o laboratório em 3D, com a equipe trabalhando"><span>Cena real do jogo</span></div>
- <ul class="como"><li><i></i><span>Casos reais de laboratório e de assessoria científica</span></li><li><i></i><span>Você investiga, decide e protege pacientes</span></li><li><i></i><span>Equipe com colegas, ranking e carreira</span></li></ul><a class="cta" href="/jogar/#comecar">Começar meu primeiro plantão <span aria-hidden="true">→</span></a>
+ <h1 class="ht"><span class="hfix">Teste seus conhecimentos em situações <em>reais</em> de laboratório.</span><span class="hs" aria-hidden="true">Chegou um caso real. <em>Você acertaria?</em></span><span class="hs" aria-hidden="true">Você assume o plantão, <em>dentro do laboratório</em>.</span><span class="hs" aria-hidden="true">Dois erros e você vira <em>Apertador de Botão</em>.</span><span class="hs" aria-hidden="true">Decisão certa: <em>pacientes protegidos</em>.</span><span class="hs" aria-hidden="true">Foi bem? <em>O RH liga</em> com uma vaga na assessoria.</span><span class="hs" aria-hidden="true">Até onde você <em>sobe no ranking</em>?</span></h1>
+ <a class="demo" href="/jogar/#comecar" aria-label="Veja como o jogo funciona e comece o seu primeiro plantão"><div class="dimg"><img src="demo/d1.jpg" alt=""><img src="demo/d2.jpg" alt=""><img src="demo/d3.jpg" alt=""><img src="demo/d4.jpg" alt=""><img src="demo/d5.jpg" alt=""><img src="demo/d6.jpg" alt=""></div><div class="dcap"><div class="dpt"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></a>
+ <a class="cta" href="/jogar/#comecar">Começar meu primeiro plantão <span aria-hidden="true">→</span></a>
  <p class="conf">Grátis · no celular · 1 minuto para começar</p>
  <p class="ja">Já joga? <a href="/jogar/#entrar">Entrar</a></p>
 </main>
