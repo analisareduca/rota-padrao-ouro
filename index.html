@@ -131,6 +131,8 @@ try{var pre=JSON.parse(localStorage.getItem('rpo3.pre')||'null'),vis=+(localStor
  if(pre){vv.innerHTML='Que bom que você voltou. <em>Seu plantão está esperando:</em> falta só o seu crachá.';vv.hidden=false;document.body.classList.add('vt');cta.firstChild.nodeValue='Continuar meu plantão '}
  else if(vis>0){vv.innerHTML='Que bom que você voltou. <em>Seu primeiro caso</em> continua sem resposta.';vv.hidden=false;document.body.classList.add('vt')}
  localStorage.setItem('rpo3.lpv',String(vis+1))}catch(e){}
+/* 29/nov/2026: prova social só quando já são 30 ou mais pessoas jogando (número real, do servidor) */
+if(API.indexOf('script.google.com')>0){try{fetch(API+'?acao=contagem',{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var n=+(j&&j.n)||0,c=document.querySelector('.conf');if(n>=30&&c)c.textContent=n+' profissionais já estão jogando · grátis · no celular'}).catch(function(){})}catch(e){}}
 /* o botão fica dourado no toque antes de abrir o jogo */
 [].forEach.call(document.querySelectorAll('.op'),function(a){a.addEventListener('touchstart',function(){a.classList.add('toque')},{passive:true})});
 /* enquanto a pessoa lê, o jogo já vai carregando por trás */
