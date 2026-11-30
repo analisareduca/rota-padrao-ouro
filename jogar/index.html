@@ -3499,7 +3499,7 @@ function dueloFim(){var x=DU.x,d=DU.d,ok=DU.esc===d.certa,nm=esc(pnome(x.n)||'Se
 var mostra0=mostra;mostra=function(id){if((id==='tPers'||id==='tTitulo')&&!DU){var x=dueloPendente();if(x){duelo(x,id);return}}mostra0(id)};
 /* ===== primeiro caso antes do cadastro (29/nov/2026): quem chega novo joga 1 caso real (o mesmo da animação da página de entrada) e só depois cria o crachá.
    Quem joga e sai sem se cadastrar, ao voltar no mesmo aparelho, vê que o plantão ainda está esperando. ===== */
-var PRE_ID='a2',PC=null;
+var PRE_ID='a27',PC=null;
 function preMarca(t){try{var ap=LS.get('rpo3.ap','');if(SRV.on&&ap)api('eventos',{ap:ap,tk:'',ev:[[Date.now(),'abriu','pre:'+t+' · ap:'+ap+' · '+origemDe(),'','']]}).catch(function(){})}catch(e){}}
 function prePode(){return !conta&&!Object.keys(contas()).length&&!!D[PRE_ID]&&!LS.get('rpo3.duelo',null)&&!window.RPO_CONV}
 function preCaso(volta){var d=D[PRE_ID],c=$('#casoC'),h='',voltou=LS.get('rpo3.preViu',0);PC={d:d,esc:-1,fim:0};LS.set('rpo3.preViu',1);

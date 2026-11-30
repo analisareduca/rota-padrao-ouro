@@ -129,7 +129,7 @@ if(API.indexOf('script.google.com')>0){marca('lp:pagina');var foi=0;[].forEach.c
 /* 29/nov/2026: quem já esteve aqui e não criou o crachá vê que o plantão está esperando */
 try{var pre=JSON.parse(localStorage.getItem('rpo3.pre')||'null'),vis=+(localStorage.getItem('rpo3.lpv')||0),vv=document.getElementById('volta'),cta=document.querySelector('a.cta');
  if(pre){vv.innerHTML='Que bom que você voltou. <em>Seu plantão está esperando:</em> falta só o seu crachá.';vv.hidden=false;document.body.classList.add('vt');cta.firstChild.nodeValue='Continuar meu plantão '}
- else if(vis>0){vv.innerHTML='Que bom que você voltou. <em>O caso do Seu Antônio</em> continua sem resposta.';vv.hidden=false;document.body.classList.add('vt')}
+ else if(vis>0){vv.innerHTML='Que bom que você voltou. <em>O caso do Seu Benedito</em> continua sem resposta.';vv.hidden=false;document.body.classList.add('vt')}
  localStorage.setItem('rpo3.lpv',String(vis+1))}catch(e){}
 /* o botão fica dourado no toque antes de abrir o jogo */
 [].forEach.call(document.querySelectorAll('.op'),function(a){a.addEventListener('touchstart',function(){a.classList.add('toque')},{passive:true})});
