@@ -34,6 +34,7 @@ body.vin #vinheta{opacity:1}
 .selo-al{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#1C1A17;color:#C4A157;border:1px solid #C4A157;font:600 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}.selo-al[hidden]{display:none}
 .rk-al{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#1C1A17;color:#C4A157;font:600 9px/1.4 var(--sans);letter-spacing:.08em;font-style:normal;vertical-align:middle}
 .cons{position:fixed;left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom));z-index:80;max-width:460px;margin:0 auto;background:#FAF8F4;border:1px solid rgba(196,161,87,.65);border-radius:12px;padding:14px 16px 12px;box-shadow:0 24px 48px -24px rgba(28,26,23,.7);opacity:0;transform:translateY(14px);transition:opacity .22s,transform .22s;pointer-events:none}.cons.on{opacity:1;transform:none;pointer-events:auto}.cons .kx{color:#0B0B0C}.cons.ok{border-top:3px solid #C4A157}.cons.er{border-top:3px solid #1C1A17}.cons-t{font:400 15.5px/1.45 var(--sans);color:#0B0B0C;margin:6px 0 10px}.cons-b{display:block;margin-left:auto;background:#1C1A17;color:#C4A157;border:1px solid #C4A157;border-radius:8px;font:500 14px/1 var(--sans);padding:10px 16px}body.cons-on #tDes,body.cons-on #tCaso,body.cons-on #tRot{opacity:.0;transition:opacity .2s}
+.fb-c{margin:12px 0 4px;padding:12px 14px;border:1px solid rgba(196,161,87,.55);border-radius:12px;background:#FAF8F4}.fb-c .kx{margin:0 0 4px;color:#0B0B0C}.fb-c p:last-child{margin:0;font:400 15px/1.45 var(--sans);color:#0B0B0C}
 </style>
 <style>
 :root{
@@ -3512,10 +3513,10 @@ function preCaso(volta){var d=D[PRE_ID],c=$('#casoC'),h='',voltou=LS.get('rpo3.p
  $('#pcEnt').onclick=function(e){e.preventDefault();abreLogin('',true)};
  $$('.pis[data-i]',c).forEach(function(b){b.onclick=function(){if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');var p=d.pistas[+b.getAttribute('data-i')];$('#pcRev').insertAdjacentHTML('beforeend','<div class="rv"><b>'+p[0]+'</b>'+p[1]+matHTML(p[2])+'</div>');matVer($('#pcRev').lastElementChild);SFX.toque()}});
  $$('#pcOpts .opt').forEach(function(b){b.onclick=function(){if(PC.fim)return;$$('#pcOpts .opt').forEach(function(y){y.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');PC.esc=+b.getAttribute('data-o');$('#pcOk').disabled=false;SFX.toque()}});
- $('#pcOk').onclick=function(){if(PC.fim){PC=null;mostra('tCad1');return}if(PC.esc<0)return;var ct=consDe(PRE_ID,PC.esc);if(ct&&!PC.cons){PC.cons=1;consMostra(ct,PC.esc===PC.d.certa,preFim)}else preFim()}}
+ $('#pcOk').onclick=function(){if(PC.fim){PC=null;mostra('tCad1');return}if(PC.esc<0)return;preFim()}}
 function preFim(){var d=PC.d,ok=PC.esc===d.certa,n=d.prot||1,pac=n===1?'1 paciente':n+' pacientes';PC.fim=1;$('#pcOpts').classList.add('trava');$$('#pcOpts .opt')[d.certa].classList.add('certa');if(!ok)$$('#pcOpts .opt')[PC.esc].classList.add('errada');
  LS.set('rpo3.pre',{id:PRE_ID,ok:ok?1:0,esc:PC.esc,n:n,t:Date.now()});try{sessionStorage.setItem('rpo3.preRet','1')}catch(e){}preMarca(ok?'acertou':'errou');if(ok)SFX.passou(3);else SFX.erro();
- var fb='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[d.certa]+'</p><p class="fb-o">'+d.opcoes[d.certa]+'</p>'+(ok?'<p class="fb-n"><b>Você protegeu '+pac+'.</b></p><p class="fb-n">Este é o primeiro caso do seu plantão. Crie o seu crachá e ele já entra resolvido, com os pacientes que você protegeu.</p>':'<p class="fb-n">Nesta, '+(n===1?'1 paciente ficaria':n+' pacientes ficariam')+' sem proteção.</p><p class="fb-v">É neste tipo de caso que o Apertador de Botão erra.</p><p class="fb-n">Este é o primeiro caso do seu plantão. Crie o seu crachá e ele volta para você, agora com ajuda da assessoria científica.</p>')+'</div>';
+ var cq=consDe(PRE_ID,PC.esc),fb='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[d.certa]+'</p><p class="fb-o">'+d.opcoes[d.certa]+'</p>'+(cq?'<div class="fb-c"><p class="kx">O que aconteceu</p><p>'+esc(cq)+'</p></div>':'')+(ok?'<p class="fb-n"><b>Você protegeu '+pac+'.</b></p><p class="fb-n">Este é o primeiro caso do seu plantão. Crie o seu crachá e ele já entra resolvido, com os pacientes que você protegeu.</p>':'<p class="fb-n">Nesta, '+(n===1?'1 paciente ficaria':n+' pacientes ficariam')+' sem proteção.</p><p class="fb-v">É neste tipo de caso que o Apertador de Botão erra.</p><p class="fb-n">Este é o primeiro caso do seu plantão. Crie o seu crachá e ele volta para você, agora com ajuda da assessoria científica.</p>')+'</div>';
  $('#pcFb').innerHTML=fb;var bt=$('#pcOk');bt.textContent=ok?'Criar meu crachá e continuar':'Criar meu crachá e começar o plantão';$('#pcJa').style.display='none';setTimeout(function(){$('#pcFb').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
 /* quem jogou o caso e saiu: ao voltar no mesmo aparelho, o plantão está esperando (1 vez por visita) */
 function preRetorno(){var p=LS.get('rpo3.pre',null),c=$('#casoC'),ok=p&&p.ok,n=(p&&p.n)||1,pac=n===1?'1 paciente':n+' pacientes';try{sessionStorage.setItem('rpo3.preRet','1')}catch(e){}
@@ -3527,7 +3528,7 @@ function preCracha(){try{var p=LS.get('rpo3.pre',null),e=$('#cmP'),k=$('#cadK');
 (function(){var m=mostra;mostra=function(id){if(id==='tCad1')setTimeout(preCracha,0);if(id==='tCad1'&&!PC&&prePode()){var p=LS.get('rpo3.pre',null);if(!p){preCaso();return}if(!preRetJa()){preRetorno();return}}m(id)}})();
 /* o caso resolvido antes do cadastro é o 1º do primeiro plantão do laboratório: entra já decidido (acerto) ou volta para nova tentativa (erro), sem repetir */
 (function(){var a=abreDesafio;abreDesafio=function(id){var pc=conta&&conta.preCaso;if(!pc||pc.usado||pc.id!==id||J.extra||J.trilha!=='analista'){a(id);return}pc.usado=1;salvaConta(conta);a(id);
- if(pc.ok&&DS&&DS.id===id){DS.esc=DS.d.certa;var b=$('#desC .opt[data-o="'+DS.d.certa+'"]');if(b)b.setAttribute('aria-pressed','true');try{DS.abertas=(DS.d.chaveP||[]).slice()}catch(e){}DS.consOk=1;confirma();setTimeout(function(){try{toast('Seu primeiro caso','Já entrou no plantão','Você resolveu antes de criar o crachá.')}catch(e){}},3400)}
+ if(pc.ok&&DS&&DS.id===id){DS.esc=DS.d.certa;var b=$('#desC .opt[data-o="'+DS.d.certa+'"]');if(b)b.setAttribute('aria-pressed','true');try{DS.abertas=(DS.d.chaveP||[]).slice()}catch(e){}DS.semCena=1;confirma();setTimeout(function(){try{toast('Seu primeiro caso','Já entrou no plantão','Você resolveu antes de criar o crachá.')}catch(e){}},3400)}
  else{var t=$('#desC .des-top');if(t)t.insertAdjacentHTML('afterend','<p class="jg-s" style="margin:6px 0 0">Você já viu este caso. Agora ele vale no seu plantão, e a assessoria científica pode ajudar.</p>')}}})();
 /* fim do 1º plantão (29/nov/2026): selo e a posição no ranking, uma vitória logo no começo */
 (function(){var f=faseFeita;faseFeita=function(){f.apply(this,arguments);try{if(!conta||J.extra||conta.selo1||(conta.plantoes||0)!==1)return;conta.selo1=1;salvaConta(conta);var a=J.trilha==='analista',kA=kArea(),g=rankLista(placarRank(),listaArea(),'p'),ab=rankAberto(kA);
@@ -3541,10 +3542,32 @@ function consMostra(t,ok,cb){var e=$('#consC');if(!e){e=document.createElement('
  e.className='cons '+(ok?'ok':'er');e.innerHTML='<p class="kx">O que aconteceu</p><p class="cons-t">'+esc(t)+'</p><button type="button" class="cons-b">Continuar</button>';
  document.body.classList.add('cons-on');try{ok?SFX.toque():SFX.erro()}catch(x){}requestAnimationFrame(function(){e.classList.add('on')});var foi=0,fecha=function(){if(foi)return;foi=1;e.classList.remove('on');document.body.classList.remove('cons-on');setTimeout(function(){if(cb)cb()},220)};
  setTimeout(function(){e.onclick=fecha;var b=e.querySelector('.cons-b');if(b)b.focus()},400)}
-(function(){var c0=confirma;confirma=function(){if(!DS||DS.consOk||DS.esc<0)return c0.apply(this,arguments);var t=consDe(DS.id,DS.esc);DS.consOk=1;if(!t)return c0.apply(this,arguments);var o=$('#dOpts');if(o)o.classList.add('trava');consMostra(t,DS.esc===DS.d.certa,function(){c0()})}})();
-(function(){var r0=rtAbre;rtAbre=function(id,volta,cb){r0(id,volta,cb);var b=$('#rtOk'),h=b&&b.onclick,feito=0;if(!h)return;b.onclick=function(){var c=$('#rtC');if(feito||c.classList.contains('feito'))return h.apply(this,arguments);var sel=c.querySelector('.opt[aria-pressed="true"]');if(!sel)return h.apply(this,arguments);var q=+sel.getAttribute('data-o'),t=consDe(id,q);if(!t)return h.apply(this,arguments);feito=1;consMostra(t,q===ROT[id].certa,function(){h.call(b)})}}})();
-(function(){var a0=ajudaUsa;ajudaUsa=function(){if(DS)DS.consOk=0;return a0.apply(this,arguments)}})();
-(function(){var f0=dueloFim;dueloFim=function(){var t=DU&&DU.x?consDe(DU.x.id,DU.esc):'';if(!t||DU.consOk)return f0();DU.consOk=1;consMostra(t,DU.esc===DU.d.certa,function(){f0()})}})();
+/* 30/nov/2026: a consequência vem DEPOIS da resposta certa, como uma mini-história em cena do próprio jogo:
+   1ª cena no laboratório (ou no escritório), com o avatar; 2ª cena conforme o que aconteceu (hospital visto de cima, telefone, página de tempo).
+   Só o que aconteceu, nunca o porquê. Sem o 3D (aparelho fraco), aparece o cartão. */
+function consFrases(t){var m=String(t).split(/(?<=[.!?:])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/);var a=m.shift().trim(),b=m.join(' ').trim();return [a,b]}
+function consTempo(t){return /dia seguinte/i.test(t)?'No dia seguinte':/semana seguinte|na semana|uma semana|em uma semana/i.test(t)?'Na semana seguinte':/dois dias|três dias|\d+ dias|dias depois/i.test(t)?'Dias depois':/m[eê]s/i.test(t)?'Semanas depois':/noite|madrugada/i.test(t)?'À noite':/tarde/i.test(t)?'À tarde':/auditoria/i.test(t)?'Na auditoria':/hora|horas/i.test(t)?'Horas depois':'Pouco depois'}
+function consLista(t,ok){var f=consFrases(t),L=[],a=J.trilha==='analista';
+ L.push({av:1,amplo:1,clima:ok?'luz':'memoria',min:3.8,k:'O que aconteceu',t:ok?'A decisão *certa*.':'A sua *escolha*.',s:f[0]});
+ if(f[1]){var r=f[1],k=consTempo(r);
+  if(/pronto-socorro|emerg[eê]ncia|internad|UTI|hospital|transfus|fototerapia|cirurgia/i.test(r))L.push({mundo:'cidade',luz:'tarde',aereo:'central',semAv:1,clima:ok?'luz':'memoria',min:3.6,k:k+' · Hospital Central',t:'',s:r});
+  else if(/ligou|ligar|liga|telefone|avisad|recado|reclamou|agradeceu/i.test(r))L.push({av:1,fone:1,clima:ok?'luz':'memoria',min:3.6,k:k,t:'',s:r});
+  else L.push({tx:1,clima:ok?'luz':'memoria',min:3.2,k:k,t:'',s:r})}
+ return L}
+function consCena(id,i,ok,cb){var t=consDe(id,i);if(!t||J.extra){cb();return}
+ if(!REAL||!J.mundo||!jogador||(typeof HC!=='undefined'&&HC.on)){consMostra(t,ok,cb);return}
+ mostra(null);try{historiaCine(J.trilha,cb,{lista:consLista(t,ok),curta:1})}catch(e){consMostra(t,ok,cb)}}
+/* acerto: depois do "Laudo protegido" / "Chamado resolvido" */
+(function(){var r0=rtAoAcertar;rtAoAcertar=function(id,cb){if(DS&&DS.id===id&&!DS.semCena&&!J.extra){DS.semCena=1;consCena(id,DS.d.certa,true,function(){r0(id,cb)})}else r0(id,cb)}})();
+/* acerto com ajuda: depois do "Resolvido com ajuda" */
+(function(){var a0=ajudaFim;ajudaFim=function(ok){if(!ok||!DS||DS.semCena)return a0(ok);var g0=grande,id=DS.id,ce=DS.d.certa;DS.semCena=1;grande=function(t,s,ms,fim,e){grande=g0;return g0(t,s,ms,function(){consCena(id,ce,true,function(){if(fim)fim()})},e)};try{return a0(ok)}finally{grande=g0}}})();
+/* erro: a resposta certa aparece primeiro; ao tocar em Continuar, a história da escolha que a pessoa fez */
+(function(){var c0=confirma;confirma=function(){if(DS&&DS.esc0==null&&DS.esc>=0)DS.esc0=DS.esc;return c0.apply(this,arguments)}})();
+(function(){var v0=revelaCerta;revelaCerta=function(){v0.apply(this,arguments);var b=$('#dOk'),h=b&&b.onclick;if(!h||!DS||DS.semCena)return;var id=DS.id,i=DS.esc0!=null?DS.esc0:DS.esc;b.onclick=function(){if(DS.semCena)return h.call(b);DS.semCena=1;consCena(id,i,false,function(){h.call(b)})}}})();
+/* rotina: depois do resultado, ao tocar em Continuar */
+(function(){var r0=rtAbre;rtAbre=function(id,volta,cb){r0(id,volta,cb);var b=$('#rtOk'),h=b&&b.onclick,i=-1,vista=0;if(!h)return;b.onclick=function(){var c=$('#rtC');if(!c.classList.contains('feito')){var sel=c.querySelector('.opt[aria-pressed="true"]');if(sel)i=+sel.getAttribute('data-o');return h.apply(this,arguments)}if(vista||i<0||!consDe(id,i))return h.apply(this,arguments);vista=1;var self=this;consCena(id,i,i===ROT[id].certa,function(){h.call(self)})}}})();
+/* duelo: a consequência entra no resultado, depois da resposta certa */
+(function(){var f0=dueloFim;dueloFim=function(){var r=f0.apply(this,arguments);try{var t=consDe(DU.x.id,DU.esc),fb=$('#duFb .fb')||$('#duFb');if(t&&fb)fb.insertAdjacentHTML('beforeend','<div class="fb-c"><p class="kx">O que aconteceu</p><p>'+esc(t)+'</p></div>')}catch(e){}return r}})();
 /* depois do cadastro: o acerto do primeiro caso vira experiência (1 vez) */
 (function(){var a=abrePers;abrePers=function(){var r=a.apply(this,arguments);try{var p=LS.get('rpo3.pre',null);if(conta&&p&&!conta.preFeito){conta.preFeito=1;conta.preCaso={id:p.id,ok:p.ok,esc:p.esc};reg('primeiro_caso','Primeiro caso antes do cadastro: '+(p.ok?'acertou':'errou'),true);salvaConta(conta);LS.del('rpo3.pre')}}catch(e){}return r}})();
 
