@@ -1139,7 +1139,7 @@ body.no-note #hud .missao{opacity:0}
   <label class="manter"><input type="checkbox" id="iManter" checked><span>Manter conectado neste aparelho</span></label>
   <p class="erro" id="e1"></p>
   <button class="btn" type="submit">Continuar</button>
-  <button class="link" type="button" data-ir="tLogin">Já tenho conta</button>
+  <button class="link" type="button" data-ir="tLogin">Já joguei antes: continuar de onde parei</button>
  </form>
 </section>
 
@@ -2050,7 +2050,7 @@ $('#fCad2').addEventListener('submit',function(e){e.preventDefault();var er=$('#
  bt.disabled=true;var tx=bt.textContent;bt.textContent='Criando a sua conta…';
  var fim=function(r){bt.disabled=false;bt.textContent=tx;
   if(r&&r.ok){c.id=r.id;c.tk=r.tk;if(r.codigo)c.codigo=r.codigo;c.rev=r.rev||1;SRV.padNome=r.pad||'';fimCadastro(c,manter);return}
-  if(r&&r.existe){er.innerHTML='Esse e-mail já tem conta na Rota. <button type="button" class="link" id="e2Ir">Receber o código para entrar</button>';$('#e2Ir').onclick=function(){abreLogin(c.email);pedeCodigo(c.email)};return}
+  if(r&&r.existe){er.innerHTML='Esse e-mail já tem conta na Rota. <button type="button" class="link" id="e2Ir">Continuar de onde parei</button>';$('#e2Ir').onclick=function(){abreLogin(c.email)};return}
   if(r&&r.erro==='dados'){er.textContent='Confira o nome completo e o e-mail.';return}
   c.pend=true;fimCadastro(c,manter)};
  /* criação rápida (29/nov/2026): espera o servidor no máximo 1,5 s; se ele demorar, a pessoa já segue para escolher como jogar
@@ -2076,6 +2076,7 @@ function abreCodigo(masc,prev){$('#codTxt').innerHTML='Enviamos um código de 6 
 function reenvioTxt(){clearTimeout(COD.tm);var b=$('#cReenvia'),f=Math.ceil((COD.ate-Date.now())/1000);if(f>0){b.disabled=true;b.textContent='Reenviar o código em '+f+' s';COD.tm=setTimeout(reenvioTxt,1000)}else{b.disabled=false;b.textContent='Reenviar o código'}}
 $('#fLogin').addEventListener('submit',function(e){e.preventDefault();var z=$('#lZap').value.replace(/\D/g,'');if(z.length>=8)entraZap($('#lMail').value,z);else pedeCodigo($('#lMail').value)});
 $('#lCodigo').addEventListener('click',function(){SFX.toque();pedeCodigo($('#lMail').value)});
+(function(){var q=new URLSearchParams(location.search),e=q.get('e'),k=q.get('k');if(!e||!k)return;try{history.replaceState(null,'',location.pathname+location.hash)}catch(x){}setTimeout(function(){if(conta&&conta.id===e)return;api('magico',{id:e,k:k,ua:uaCurto()}).then(function(r){if(r&&r.ok&&r.email){COD.mail=r.email;var lm=$('#lManter');if(lm)lm.checked=true;entrouComCodigo(r)}},function(){})},1500)})();
 function entraZap(m,z){var er=$('#e3'),bt=$('#fLogin button[type=submit]');m=String(m||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Confira o e-mail.';return}bt.disabled=true;er.textContent='';
  api('entraZap',{email:m,zap:z,ua:uaCurto()}).then(function(r){bt.disabled=false;
   if(r&&r.ok){COD.mail=m;entrouComCodigo(r);return}
@@ -2124,7 +2125,7 @@ $('#avVolta').addEventListener('click',function(){SFX.toque();abrePers()});
 /* ===== abertura ===== */
 function botoesTitulo(){var s=LS.get('rpo3.sessao',null),c=s&&contas()[s],h='';
  if(c){conta=c;h='<button class="btn" type="button" id="tCont">Continuar como '+esc(primeiroNome(c.nome))+'</button><button class="sec esc" type="button" id="tOutra">Entrar com outra conta</button>'}
- else h='<p class="tit-q">Já jogou antes?</p><button class="btn" type="button" id="tTenho">Continuar de onde parei</button><button class="sec esc" type="button" id="tCriar">É a minha primeira vez: criar conta</button>';
+ else if(LS.get('rpo3.ultimo',null))h='<p class="tit-q">Já jogou antes?</p><button class="btn" type="button" id="tTenho">Continuar de onde parei</button><button class="sec esc" type="button" id="tCriar">É a minha primeira vez: criar conta</button>';else h='<button class="btn" type="button" id="tCriar">Criar minha conta</button><button class="sec esc" type="button" id="tTenho">Já joguei antes: continuar de onde parei</button>';
  if(conta)h+='<button class="sec esc" type="button" id="tCasoBt">Caso da semana</button>';h+='<button class="link" type="button" id="tIntro">Ver a abertura de novo</button>';
  $('#titBt').innerHTML=h;var b;if((b=$('#tCasoBt')))b.onclick=function(){ac();abreCaso('tTitulo')};if((b=$('#tIntro')))b.onclick=function(){ac();introInicia()};if((b=$('#tCont')))b.onclick=function(){ac();abrePers()};if((b=$('#tOutra')))b.onclick=function(){ac();LS.del('rpo3.sessao');conta=null;abreLogin('',true)};if((b=$('#tCriar')))b.onclick=function(){ac();mostra('tCad1');focaNome()};if((b=$('#tTenho')))b.onclick=function(){ac();abreLogin()}}
 function abertura(){mostra('tTitulo');$('#abTit').classList.add('on');botoesTitulo()}
@@ -3516,12 +3517,12 @@ var PRE_ID='a1',PC=null;
 function preMarca(t){try{var ap=LS.get('rpo3.ap','');if(SRV.on&&ap)api('eventos',{ap:ap,tk:'',ev:[[Date.now(),'abriu','pre:'+t+' · ap:'+ap+' · '+origemDe(),'','']]}).catch(function(){})}catch(e){}}
 function prePode(){return !conta&&!Object.keys(contas()).length&&!!D[PRE_ID]&&!LS.get('rpo3.duelo',null)&&!window.RPO_CONV}
 function preCaso(volta){var d=D[PRE_ID],c=$('#casoC'),h='',voltou=LS.get('rpo3.preViu',0);PC={d:d,esc:-1,fim:0};LS.set('rpo3.preViu',1);
- h+='<p class="kx">'+(voltou?'Que bom que você voltou':'Seu primeiro caso')+'</p><h2>'+(voltou?'Este caso continua <em>sem resposta</em>':'O que você <em>faria</em>?')+'</h2><p class="jg-s">'+(voltou?'Os pacientes ainda dependem da sua decisão.':'Um caso real da bancada. Abra as pistas e decida.')+'</p>';
+ if(voltou)h+='<button class="sec esc" type="button" id="pcVolta" style="margin:0 0 16px">Já tenho conta: continuar de onde parei</button>';h+='<p class="kx">'+(voltou?'Que bom que você voltou':'Seu primeiro caso')+'</p><h2>'+(voltou?'Este caso continua <em>sem resposta</em>':'O que você <em>faria</em>?')+'</h2><p class="jg-s">'+(voltou?'Os pacientes ainda dependem da sua decisão.':'Um caso real da bancada. Abra as pistas e decida.')+'</p>';
  h+='<div class="du-caso"><h3>'+d.titulo+'</h3>';if(d.cli)h+='<div class="cli"><span class="av-c">'+d.cli[0]+'</span><div><b>'+d.cli[1]+'</b><p>“'+d.cli[2]+'”</p></div></div>';if(d.texto)h+='<p class="des-t">'+d.texto+'</p>';
  if(d.pistas)h+='<p class="des-l">Pistas <small>abra quantas quiser</small></p><div class="pistas">'+d.pistas.map(function(p,i){return '<button type="button" class="pis" data-i="'+i+'" aria-pressed="false">'+p[0]+'</button>'}).join('')+'</div><div class="rev" id="pcRev"></div>';
  h+='<div class="opts" id="pcOpts">'+d.opcoes.map(function(o,i){return '<button type="button" class="opt" data-o="'+i+'" aria-pressed="false"><span class="lt">'+'ABCD'[i]+'</span><span>'+o+'</span></button>'}).join('')+'</div></div><div id="pcFb"></div><button class="btn" type="button" id="pcOk" disabled>Confirmar</button><p class="jg-s ce" id="pcJa" style="margin-top:12px">Já joga? <a href="#" id="pcEnt" style="color:#0B0B0C">Entrar</a></p>';
  c.innerHTML=h;mostra0('tCaso');$('#tCaso').scrollTop=0;preMarca(voltou?'caso de novo':'caso');
- $('#pcEnt').onclick=function(e){e.preventDefault();abreLogin('',true)};
+ $('#pcEnt').onclick=function(e){e.preventDefault();abreLogin('',true)};var pv=$('#pcVolta');if(pv)pv.onclick=function(){SFX.toque();abreLogin('',true)};
  $$('.pis[data-i]',c).forEach(function(b){b.onclick=function(){if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');var p=d.pistas[+b.getAttribute('data-i')];$('#pcRev').insertAdjacentHTML('beforeend','<div class="rv"><b>'+p[0]+'</b>'+p[1]+matHTML(p[2])+'</div>');matVer($('#pcRev').lastElementChild);SFX.toque()}});
  $$('#pcOpts .opt').forEach(function(b){b.onclick=function(){if(PC.fim)return;$$('#pcOpts .opt').forEach(function(y){y.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');PC.esc=+b.getAttribute('data-o');$('#pcOk').disabled=false;SFX.toque()}});
  $('#pcOk').onclick=function(){if(PC.fim){PC=null;mostra('tCad1');return}if(PC.esc<0)return;preFim()}}
