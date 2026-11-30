@@ -34,7 +34,7 @@ body.vin #vinheta{opacity:1}
 .selo-al{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#1C1A17;color:#C4A157;border:1px solid #C4A157;font:600 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}.selo-al[hidden]{display:none}
 .rk-al{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#1C1A17;color:#C4A157;font:600 9px/1.4 var(--sans);letter-spacing:.08em;font-style:normal;vertical-align:middle}
 .cons{position:fixed;left:12px;right:12px;bottom:max(18px,env(safe-area-inset-bottom));z-index:80;max-width:460px;margin:0 auto;background:#FAF8F4;border:1px solid rgba(196,161,87,.65);border-radius:12px;padding:14px 16px 12px;box-shadow:0 24px 48px -24px rgba(28,26,23,.7);opacity:0;transform:translateY(14px);transition:opacity .22s,transform .22s;pointer-events:none}.cons.on{opacity:1;transform:none;pointer-events:auto}.cons .kx{color:#0B0B0C}.cons.ok{border-top:3px solid #C4A157}.cons.er{border-top:3px solid #1C1A17}.cons-t{font:400 15.5px/1.45 var(--sans);color:#0B0B0C;margin:6px 0 10px}.cons-b{display:block;margin-left:auto;background:#1C1A17;color:#C4A157;border:1px solid #C4A157;border-radius:8px;font:500 14px/1 var(--sans);padding:10px 16px}body.cons-on #tDes,body.cons-on #tCaso,body.cons-on #tRot{opacity:.0;transition:opacity .2s}
-.fb-al{border-color:#C4A157;background:#EFE7DA}.fb-ev{margin:8px 2px 2px;font:400 13px/1.45 var(--sans);color:#0B0B0C}.fb-ev b{font-weight:500;letter-spacing:.02em}.fb-ev span{font-style:italic}.fb-er{border-color:#1C1A17}.vr-leg{margin:4px 0 10px;font:400 11.5px/1.4 var(--sans);color:#5A5246;letter-spacing:.02em}.fb-ver{display:block;width:100%;margin:12px 0 4px}.fb-mail{margin:8px 2px 2px;font:400 12.5px/1.5 var(--sans);color:#0B0B0C;text-align:center}.fb-c{margin:12px 0 4px;padding:12px 14px;border:1px solid rgba(196,161,87,.55);border-radius:12px;background:#FAF8F4}.fb-c .kx{margin:0 0 4px;color:#0B0B0C}.fb-c p:last-child{margin:0;font:400 15px/1.45 var(--sans);color:#0B0B0C}
+.fb-al{border-color:#C4A157;background:#EFE7DA}.fb-ev{margin:8px 2px 2px;font:400 13px/1.45 var(--sans);color:#0B0B0C}.fb-ev b{font-weight:500;letter-spacing:.02em}.fb-ev span{font-style:italic}.fb-er{border-color:#1C1A17}.tit-q{margin:0 0 10px;text-align:center;font:500 15px/1.4 var(--sans);color:#0B0B0C}.vr-leg{margin:4px 0 10px;font:400 11.5px/1.4 var(--sans);color:#5A5246;letter-spacing:.02em}.fb-ver{display:block;width:100%;margin:12px 0 4px}.fb-mail{margin:8px 2px 2px;font:400 12.5px/1.5 var(--sans);color:#0B0B0C;text-align:center}.fb-c{margin:12px 0 4px;padding:12px 14px;border:1px solid rgba(196,161,87,.55);border-radius:12px;background:#FAF8F4}.fb-c .kx{margin:0 0 4px;color:#0B0B0C}.fb-c p:last-child{margin:0;font:400 15px/1.45 var(--sans);color:#0B0B0C}
 .pis .xp-c{margin-left:6px;font:500 11px/1 var(--sans);color:#8a7a5a;letter-spacing:.02em}.pis{position:relative}.xp-voa{position:absolute;right:8px;top:-6px;font:600 12px/1 var(--sans);color:#0B0B0C;background:#EFE7DA;border:1px solid #C4A157;border-radius:8px;padding:3px 6px;animation:xpv 1.4s ease forwards;pointer-events:none}@keyframes xpv{0%{opacity:0;transform:translateY(4px)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
 </style>
 <style>
@@ -1166,11 +1166,13 @@ body.no-note #hud .missao{opacity:0}
   <div class="marca peq"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M29 100 L60 14 L91 100" stroke="#0B0B0C" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="6"/><polygon fill="#C4A157" points="14,67.5 38.11,67.5 81.89,68.7 110,68.7 110,71.3 81.89,71.3 38.11,72.5 14,72.5"/></svg><p>Analisar <span>EDUCA</span></p></div>
   <p class="kx ce">Entrar</p>
   <h2 class="ce">Que bom te ver <em>de novo</em></h2>
-  <p class="nota ce">Sem senha: enviamos um código de 6 números para o seu <span class="nw">e-mail</span>.</p>
+  <p class="nota ce">Sem senha: informe o e-mail e o WhatsApp do seu cadastro e você volta exatamente de onde parou.</p>
   <label class="campo"><span>E-mail do cadastro</span><input id="lMail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
+  <label class="campo"><span>WhatsApp do cadastro</span><input id="lZap" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" enterkeyhint="go"></label>
   <label class="manter"><input type="checkbox" id="lManter" checked><span>Manter conectado neste aparelho</span></label>
   <p class="erro" id="e3"></p>
-  <button class="btn" type="submit">Receber o código</button>
+  <button class="btn" type="submit">Continuar de onde parei</button>
+  <button class="link" type="button" id="lCodigo">Não lembro o WhatsApp: receber um código no e-mail</button>
   <button class="link" type="button" data-ir="tCad1">Criar uma conta</button>
  </form>
 </section>
@@ -2072,7 +2074,15 @@ function pedeCodigo(m,reenvio){var er=reenvio?$('#e5'):$('#e3'),bt=reenvio?$('#c
   er.textContent='Não conseguimos enviar o código. Confira a internet e tente de novo.';return false},function(){if(bt)bt.disabled=false;er.textContent='Sem conexão com o servidor. Confira a internet e tente de novo.';return false})}
 function abreCodigo(masc,prev){$('#codTxt').innerHTML='Enviamos um código de 6 números para <b>'+esc(masc)+'</b>.';$('#cCod').value='';$('#e5').textContent='';$('#codPrev').textContent=prev?'Prévia: o seu código é '+prev+'. No jogo publicado, ele chega no seu e-mail.':'';mostra('tCodigo');reenvioTxt();try{$('#cCod').focus({preventScroll:true})}catch(e){}}
 function reenvioTxt(){clearTimeout(COD.tm);var b=$('#cReenvia'),f=Math.ceil((COD.ate-Date.now())/1000);if(f>0){b.disabled=true;b.textContent='Reenviar o código em '+f+' s';COD.tm=setTimeout(reenvioTxt,1000)}else{b.disabled=false;b.textContent='Reenviar o código'}}
-$('#fLogin').addEventListener('submit',function(e){e.preventDefault();pedeCodigo($('#lMail').value)});
+$('#fLogin').addEventListener('submit',function(e){e.preventDefault();var z=$('#lZap').value.replace(/\D/g,'');if(z.length>=8)entraZap($('#lMail').value,z);else pedeCodigo($('#lMail').value)});
+$('#lCodigo').addEventListener('click',function(){SFX.toque();pedeCodigo($('#lMail').value)});
+function entraZap(m,z){var er=$('#e3'),bt=$('#fLogin button[type=submit]');m=String(m||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Confira o e-mail.';return}bt.disabled=true;er.textContent='';
+ api('entraZap',{email:m,zap:z,ua:uaCurto()}).then(function(r){bt.disabled=false;
+  if(r&&r.ok){COD.mail=m;entrouComCodigo(r);return}
+  if(r&&r.naoExiste){er.textContent='Não achamos esse e-mail na Rota. Confira o e-mail ou crie uma conta.';return}
+  if(r&&r.erro==='limite'){er.textContent='Muitas tentativas. Use o código no e-mail ou tente daqui a uma hora.';return}
+  if(r&&r.erro==='zap'){er.textContent='Esse WhatsApp não confere com o do cadastro. Confira ou receba um código no e-mail.';return}
+  er.textContent='Não deu para entrar agora. Tente de novo.'},function(){bt.disabled=false;er.textContent='Sem conexão com o servidor. Confira a internet e tente de novo.'})}
 $('#cReenvia').addEventListener('click',function(){SFX.toque();pedeCodigo(COD.mail,true)});
 $('#cVolta').addEventListener('click',function(){SFX.toque();abreLogin(COD.mail)});
 $('#cCod').addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,6);if(v!==this.value)this.value=v;$('#e5').textContent='';if(v.length===6)confirmaCodigo()});
@@ -2114,7 +2124,7 @@ $('#avVolta').addEventListener('click',function(){SFX.toque();abrePers()});
 /* ===== abertura ===== */
 function botoesTitulo(){var s=LS.get('rpo3.sessao',null),c=s&&contas()[s],h='';
  if(c){conta=c;h='<button class="btn" type="button" id="tCont">Continuar como '+esc(primeiroNome(c.nome))+'</button><button class="sec esc" type="button" id="tOutra">Entrar com outra conta</button>'}
- else h='<button class="btn" type="button" id="tCriar">Criar minha conta</button><button class="sec esc" type="button" id="tTenho">Já tenho conta</button>';
+ else h='<p class="tit-q">Já jogou antes?</p><button class="btn" type="button" id="tTenho">Continuar de onde parei</button><button class="sec esc" type="button" id="tCriar">É a minha primeira vez: criar conta</button>';
  if(conta)h+='<button class="sec esc" type="button" id="tCasoBt">Caso da semana</button>';h+='<button class="link" type="button" id="tIntro">Ver a abertura de novo</button>';
  $('#titBt').innerHTML=h;var b;if((b=$('#tCasoBt')))b.onclick=function(){ac();abreCaso('tTitulo')};if((b=$('#tIntro')))b.onclick=function(){ac();introInicia()};if((b=$('#tCont')))b.onclick=function(){ac();abrePers()};if((b=$('#tOutra')))b.onclick=function(){ac();LS.del('rpo3.sessao');conta=null;abreLogin('',true)};if((b=$('#tCriar')))b.onclick=function(){ac();mostra('tCad1');focaNome()};if((b=$('#tTenho')))b.onclick=function(){ac();abreLogin()}}
 function abertura(){mostra('tTitulo');$('#abTit').classList.add('on');botoesTitulo()}
