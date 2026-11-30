@@ -2521,7 +2521,7 @@ function rtAbre(id,volta,cb){rtRegistra();var x=ROT[id],K=ROT_K[x.t],c=$('#rtC')
   if(ok){J.pac+=x.p;if(x.p)mais(x.p);seqConta(true);habReg(x.h,true);ganhaXP(60,'acerto');SFX.passou(J.seq);fb='<div class="fb"><p class="kx">Conduta certa</p><p class="fb-o">'+(x.p?qtd(x.p):(J.trilha==='analista'?'Rotina em dia':'Cliente bem atendido'))+'</p></div>'}
   else{J.erros++;seqConta(false);habReg(x.h,false);(J.errLog=J.errLog||[]).push(id);if(x.pd)J.pac=Math.max(0,J.pac-x.pd);SFX.erro();$$('.opt',c)[esc].classList.add('errada');var n=x.pd||x.p;
    fb='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[x.certa]+'</p><p class="fb-o">'+x.o[x.certa]+'</p>'+(n?'<p class="fb-n">'+(x.pd?(n===1?'1 paciente ficou':n+' pacientes ficaram'):(n===1?'Nesta, 1 paciente ficaria':'Nesta, '+n+' pacientes ficariam'))+' sem proteção.</p>':'')+'</div>'}
-  if(!J.extra)ev('decisao',id+'|'+(ok?'acerto':'erro')+'|rotina');rtMarca(id);painel();$('#rtFb').innerHTML=fb;$('#rtOk').textContent='Continuar';$('#rtOk').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  if(!J.extra)ev('decisao',id+'|'+(ok?'acerto':'erro')+'|rotina'+(ok?'':'|o'+esc));rtMarca(id);painel();$('#rtFb').innerHTML=fb;$('#rtOk').textContent='Continuar';$('#rtOk').scrollIntoView({block:'nearest',behavior:'smooth'})}}
 /* ===== desafio ===== */
 var DS=null;
 function abreDesafio(id){var d=D[id],o=casosDaVez(),n=o.indexOf(id)+1,c=$('#desC'),h='',ix=d.opcoes.map(function(x,i){return i});J.pausa=true;DS={id:id,d:d,pistas:0,abertas:[],perg:0,chaves:0,esc:-1,perm:J.extra?embaralha(ix):ix};
