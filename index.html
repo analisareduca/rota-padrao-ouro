@@ -21,6 +21,8 @@
 <meta name="theme-color" content="#FAF8F4">
 <script>
 /* quem já joga (sessão salva) ou chega pelo convite de um colega vai direto para o jogo */
+/* 29/nov/2026: ?zerar apaga só deste aparelho o que o jogo guardou (para testar a jornada do zero); a conta na planilha não é apagada */
+(function(){try{if(/[?&]zerar(?![\w-])/.test(location.search)){Object.keys(localStorage).forEach(function(k){if(k.indexOf('rpo3.')===0)localStorage.removeItem(k)});try{sessionStorage.clear()}catch(e){}location.replace('/')}}catch(e){}})();
 (function(){try{var q=location.search,s=localStorage.getItem('rpo3.sessao');
 if(/[?&#]c=[A-Za-z0-9]{4,12}/.test(q+'&'+location.hash)||(s&&s!=='null')){location.replace('/jogar/'+q+location.hash)}}catch(e){}})();
 </script>
