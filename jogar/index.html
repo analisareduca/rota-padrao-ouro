@@ -2624,7 +2624,7 @@ function faseFeita(){J.campoDentro=null;J.pausa=true;hud(false);$('#nbAv').class
  equipe();$('#bStoPl').textContent='Postar meu '+(J.trilha==='analista'?'plantão':'expediente')+' nos Stories';$('#bStoPl').onclick=function(){SFX.toque();storiesPlantao()};
  $('#bOutro').textContent='Jogar como '+FASE[outro].nomeP.toLowerCase();$('#bOutro').onclick=function(){SFX.toque();comeca(outro)};$('#bInicio').onclick=function(){irTitulo()};
  /* trocar de caminho só pela proposta do RH */$('#bOutro').style.display='none';SFX.passou();mostra('tFase');clearTimeout(J.tmDu);J.tmDu=setTimeout(conviteDuelo,1800);J.tmSms=setTimeout(function(){sms(J.plAtual?'Amanhã eu volto.':'Isso foi só o primeiro dia.')},900);J.tmFim=setTimeout(function(){$('#fB').style.width=Math.max(3,Math.round((Math.max(0,plDe(J.trilha)-1)%PL_FASE+1)/PL_FASE*100))+'%'},300);
- if(J.marcoDias){var md=J.marcoDias;J.marcoDias=0;setTimeout(function(){toast('Dias seguidos','<b>'+md+' dias seguidos de '+ptDe()+'</b>','Volte amanhã para chegar a '+(md+1)+'.',5200)},1500)}
+ if(J.marcoDias){var md=J.marcoDias;J.marcoDias=0;setTimeout(function(){toast('Dias seguidos','<b>'+md+' dias seguidos de '+ptDe()+'</b>','Pode continuar jogando hoje. Volte amanhã para chegar a '+(md+1)+'.',5200)},1500)}
  if(REAL&&J.trilha==='analista'){var pa=parAv(avEscolhido('analista'));if(pa&&!(pa in AVA))carregaAv(pa,function(){})}}
 
 /* ===== desafio da equipe: cada pessoa tem um código; quem entra pelo link dela fica na equipe dela ===== */
@@ -2875,7 +2875,7 @@ function marcaDia(){var s=diasDe();if(!s)return 0;var hoje=diaN();if(s.ult===hoj
 var IC_DIAS='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.8h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.6 14.9l2.3 2.2 4.6-4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function htmlDias(t){var s=diasDe();if(!s||!(s.n>0))return '';t=t||J.trilha;var hoje=diaN(),dw=(new Date().getDay()+6)%7,sem=s.sem||[],cob=s.cob||[],pt=ptDe(t),n=s.n,dots='',jh=s.ult===hoje,pr=s.prot||0;
  for(var k=0;k<7;k++){var d=hoje-5+k,c=sem.indexOf(d)>=0?'on':(cob.indexOf(d)>=0?'cob':(d===hoje?'hoje':(d>hoje?'fut':'')));dots+='<i class="'+c+'"'+(d>hoje?' title="Amanhã"':'')+'>'+DSEM[(dw+k+2)%7]+'</i>'}
- var txt=jh?'Hoje já conta. Volte amanhã para chegar a <b>'+(n+1)+' dias</b>.':'Faça um '+pt+' hoje para chegar a <b>'+(n+1)+' dias</b>.';
+ var txt=jh?'Hoje já conta, e você pode continuar jogando. Volte amanhã para chegar a <b>'+(n+1)+' dias</b>.':'Faça um '+pt+' hoje para chegar a <b>'+(n+1)+' dias</b>.';
  if(n===1&&s.rec>1)txt+=' O seu recorde é de '+s.rec+' dias.';
  var ptxt=pr?'<b>'+(pr===1?'1 colega de prontidão.':pr+' colegas de prontidão.')+'</b> Se um dia você não puder vir, um colega cobre o seu '+pt+' e a sequência continua.':'<b>Proteção:</b> cada colega que entra na sua equipe fica de prontidão e cobre o seu '+pt+' num dia em que você não puder vir.';
  return '<div class="dias"><div class="dias-c"><span class="dias-ic">'+IC_DIAS+'</span><p class="dias-n">'+(n===1?'<span>Dia 1 da sua<br>sequência de '+ptsDe(t)+'</span>':'<b>'+n+'</b><span>dias seguidos<br>de '+pt+'</span>')+'</p></div><div class="dias-sem">'+dots+'</div><p class="dias-t">'+txt+'</p><p class="dias-p">'+ptxt+'</p></div>'}
