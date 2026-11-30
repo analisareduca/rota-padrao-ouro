@@ -1168,7 +1168,7 @@ body.no-note #hud .missao{opacity:0}
   <h2 class="ce">Que bom te ver <em>de novo</em></h2>
   <p class="nota ce">Sem senha: informe o e-mail e o WhatsApp do seu cadastro e você volta exatamente de onde parou.</p>
   <label class="campo"><span>E-mail do cadastro</span><input id="lMail" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>
-  <label class="campo"><span>WhatsApp do cadastro</span><input id="lZap" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" enterkeyhint="go"></label>
+  <label class="campo"><span>WhatsApp do cadastro</span><input id="lZap" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999 ou só os números" enterkeyhint="go"></label>
   <label class="manter"><input type="checkbox" id="lManter" checked><span>Manter conectado neste aparelho</span></label>
   <p class="erro" id="e3"></p>
   <button class="btn" type="submit">Continuar de onde parei</button>
@@ -2095,7 +2095,7 @@ function confirmaCodigo(){var v=$('#cCod').value.replace(/\D/g,''),er=$('#e5'),b
   if(r&&r.erro==='tentativas'){er.textContent='Muitas tentativas. Peça um código novo.';COD.ate=0;reenvioTxt();return}
   if(r&&r.erro==='codigo'){er.textContent='Código incorreto. Confira os 6 números.'+(r.resta?' Restam '+r.resta+(r.resta===1?' tentativa.':' tentativas.'):'');return}
   er.textContent='Não deu para entrar agora. Tente de novo.'},function(){COD.env=false;bt.disabled=false;er.textContent='Sem conexão com o servidor. Confira a internet e tente de novo.'})}
-function entrouComCodigo(r){var m=COD.mail,local=contas()[m],c=null;
+function entrouComCodigo(r){setTimeout(function(){try{var nm=conta&&primeiroNome(conta.nome);toast('Que bom te ver de novo','<b>'+(nm?esc(nm)+', tudo salvo.':'Tudo salvo.')+'</b>','Você continua exatamente de onde parou.',4200)}catch(e){}},900);var m=COD.mail,local=contas()[m],c=null;
  try{c=r.estado?JSON.parse(r.estado):null}catch(e){c=null}
  if(local&&c&&(local.xp||0)>(c.xp||0))c=local;   /* este aparelho estava à frente */
  if(!c)c=local||{};
@@ -3517,7 +3517,7 @@ var PRE_ID='a1',PC=null;
 function preMarca(t){try{var ap=LS.get('rpo3.ap','');if(SRV.on&&ap)api('eventos',{ap:ap,tk:'',ev:[[Date.now(),'abriu','pre:'+t+' · ap:'+ap+' · '+origemDe(),'','']]}).catch(function(){})}catch(e){}}
 function prePode(){return !conta&&!Object.keys(contas()).length&&!!D[PRE_ID]&&!LS.get('rpo3.duelo',null)&&!window.RPO_CONV}
 function preCaso(volta){var d=D[PRE_ID],c=$('#casoC'),h='',voltou=LS.get('rpo3.preViu',0);PC={d:d,esc:-1,fim:0};LS.set('rpo3.preViu',1);
- if(voltou)h+='<button class="sec esc" type="button" id="pcVolta" style="margin:0 0 16px">Já tenho conta: continuar de onde parei</button>';h+='<p class="kx">'+(voltou?'Que bom que você voltou':'Seu primeiro caso')+'</p><h2>'+(voltou?'Este caso continua <em>sem resposta</em>':'O que você <em>faria</em>?')+'</h2><p class="jg-s">'+(voltou?'Os pacientes ainda dependem da sua decisão.':'Um caso real da bancada. Abra as pistas e decida.')+'</p>';
+ h+='<button class="sec esc" type="button" id="pcVolta" style="margin:0 0 16px">Já tenho conta: continuar de onde parei</button>';h+='<p class="kx">'+(voltou?'Que bom que você voltou':'Seu primeiro caso')+'</p><h2>'+(voltou?'Este caso continua <em>sem resposta</em>':'O que você <em>faria</em>?')+'</h2><p class="jg-s">'+(voltou?'Os pacientes ainda dependem da sua decisão.':'Um caso real da bancada. Abra as pistas e decida.')+'</p>';
  h+='<div class="du-caso"><h3>'+d.titulo+'</h3>';if(d.cli)h+='<div class="cli"><span class="av-c">'+d.cli[0]+'</span><div><b>'+d.cli[1]+'</b><p>“'+d.cli[2]+'”</p></div></div>';if(d.texto)h+='<p class="des-t">'+d.texto+'</p>';
  if(d.pistas)h+='<p class="des-l">Pistas <small>abra quantas quiser</small></p><div class="pistas">'+d.pistas.map(function(p,i){return '<button type="button" class="pis" data-i="'+i+'" aria-pressed="false">'+p[0]+'</button>'}).join('')+'</div><div class="rev" id="pcRev"></div>';
  h+='<div class="opts" id="pcOpts">'+d.opcoes.map(function(o,i){return '<button type="button" class="opt" data-o="'+i+'" aria-pressed="false"><span class="lt">'+'ABCD'[i]+'</span><span>'+o+'</span></button>'}).join('')+'</div></div><div id="pcFb"></div><button class="btn" type="button" id="pcOk" disabled>Confirmar</button><p class="jg-s ce" id="pcJa" style="margin-top:12px">Já joga? <a href="#" id="pcEnt" style="color:#0B0B0C">Entrar</a></p>';
