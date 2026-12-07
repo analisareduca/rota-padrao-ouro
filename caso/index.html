@@ -59,7 +59,7 @@ function hoje(d){return new Date((d||Date.now())-3*3600e3).toISOString().slice(0
 function diaN(s){return Math.floor(Date.parse(s+'T00:00:00Z')/864e5)}
 var H=hoje(),N=diaN(H),sexta=new Date(Date.parse(H+'T12:00:00Z')).getUTCDay()===5,DIF=[],L='ABCD';
 var ROT=[];C.forEach(function(x,i){if(x.onde==='Em campo'||x.onde==='Remoto')DIF.push(i);else ROT.push(i)});
-var idx=sexta?DIF[(Math.floor(N/7)%DIF.length+DIF.length)%DIF.length]:ROT[(N%ROT.length+ROT.length)%ROT.length],c=C[idx];
+var idx=sexta?DIF[(Math.floor(N/7)%DIF.length+DIF.length)%DIF.length]:ROT[((N+1)%ROT.length+ROT.length)%ROT.length],c=C[idx];
 document.getElementById('cap').textContent=(sexta?'Desafio da sexta · ':'Caso do dia · ')+c.onde;
 document.getElementById('tit').textContent=c.t;
 document.getElementById('ctx').textContent=c.x;
