@@ -305,7 +305,15 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
     <button class="bt ouro" type="button" id="jSim" style="width:100%">Sim, quero começar agora</button>
     <button class="bt vid" type="button" id="jNao" style="width:100%;margin-top:10px">Agora não</button>
   </div>
-  <div class="oferta" id="jNaoOk" hidden style="margin-top:26px"><h3 style="margin:0 0 10px">Combinado.</h3><p>Você continua recebendo os seus boletins normalmente. Bons plantões!</p><a class="bt vid" href="../jogar/" style="width:100%">Voltar ao jogo</a></div>
+  <div class="oferta" id="jNaoOk" hidden style="margin-top:26px;text-align:left">
+    <span class="cap" style="display:inline-block;margin-bottom:14px">Sem pressa</span>
+    <h3 style="margin:0 0 14px">Tudo bem. <em>O seu momento é seu.</em></h3>
+    <p>Só uma coisa que a gente vê todos os dias nos laboratórios: <b id="jTema">um ponto cego</b> não some sozinho. Ele volta no próximo plantão, no próximo resultado e no próximo paciente, até alguém decidir olhar para ele de frente.</p>
+    <p>Enquanto isso, a gente segue do seu lado. Toda semana, o seu boletim mostra onde você evoluiu e onde ainda vale atenção.</p>
+    <p>E quando você sentir que chegou a hora, o caminho continua aqui, do mesmo jeito.</p>
+    <a class="bt ouro" href="../jogar/#entrar" style="width:100%;margin-top:8px">Voltar ao plantão</a>
+    <button class="bt vid" type="button" id="jMudei" style="width:100%;margin-top:10px">Mudei de ideia: quero começar</button>
+  </div>
 </div></section>
 <section class="hero ok" id="pOk" hidden><div class="w c">
   <span class="cap">Grade enviada</span>
@@ -340,7 +348,7 @@ $('fG').addEventListener('submit',function(ev){ev.preventDefault();var n=$('gNom
  if(API.indexOf('http')===0)post({acao:'grade'}).catch(function(){});
  var sim=function(){$('jSim').disabled=true;$('jSim').textContent='Abrindo…';post({acao:'intencao',r:'sim'}).then(function(r){location.href=(r&&r.ver)||('../expert/?m='+base.m+'&o=grade')},function(){location.href='../expert/?m='+base.m+'&o=grade'})};
  var nao=function(){post({acao:'intencao',r:'nao'}).catch(function(){});$('jPerg').hidden=true;$('jNaoOk').hidden=false};
- $('jSim').onclick=sim;$('jNao').onclick=nao;
+ $('jSim').onclick=sim;$('jMudei').onclick=sim;if(base.h)$('jTema').textContent='um ponto cego em '+base.h.toLowerCase();$('jNao').onclick=nao;
  if(q.get('r')==='sim')sim();else if(q.get('r')==='nao')nao();
 })();
 </script></body></html>
