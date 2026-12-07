@@ -46,6 +46,7 @@ body.vin #vinheta{opacity:1}
 .fb-h{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:30px;line-height:1.1;margin:0}.fb-h em{color:#C4A157}
 .fb-car{display:inline-block;width:max-content;max-width:100%;align-self:flex-start;margin-top:10px;padding:6px 12px;border:2px solid #C4A157;border-radius:8px;font:600 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4A157;transform:rotate(-3deg);animation:pcCarimba .45s cubic-bezier(.2,1.6,.4,1) both .15s}.fb-car.mal{border-color:#0B0B0C;color:#0B0B0C}
 @keyframes pcCarimba{from{opacity:0;transform:scale(1.6) rotate(-3deg)}to{opacity:1;transform:scale(1) rotate(-3deg)}}
+.mkt-p{font-size:11px;opacity:.75;gap:6px}.mkt-p input{width:13px;height:13px}
 </style>
 <style>
 :root{
@@ -1165,7 +1166,7 @@ body.no-note #hud .missao{opacity:0}
   <label class="manter"><input type="checkbox" id="iAluno" onchange="document.getElementById('cHubla').hidden=!this.checked"><span><b>Sou aluno do Expert em Assessoria Científica 360°</b></span></label>
   <label class="campo" id="cHubla" hidden><span>E-mail da compra, se for diferente deste</span><input id="iHubla" type="email" inputmode="email" autocomplete="off" placeholder="deixe em branco se for o mesmo"></label>
   <label class="manter"><input type="checkbox" id="iLgpd"><span>Li e concordo com a <a class="lk-priv" href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
-  <label class="manter"><input type="checkbox" id="iMkt"><span><b>Quero receber meu boletim de pontos cegos</b> e conteúdos, novidades e condições especiais da Analisar Educa por e-mail e WhatsApp<small class="mkt-perde">O boletim mostra, toda semana, onde você mais precisa evoluir.</small></span></label>
+  <label class="manter mkt-p"><input type="checkbox" id="iMkt" checked><span>Quero receber novidades da Analisar Educa por e-mail</span></label>
   <p class="erro" id="e2"></p>
   <button class="btn" type="submit">Criar conta e jogar</button>
   <p class="nota ce" id="cadNota"></p>
