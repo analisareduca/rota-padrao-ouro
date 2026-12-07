@@ -32,6 +32,7 @@ h1{font-family:var(--cor);font-weight:600;font-size:34px;line-height:1.1;margin-
 .peq{font-size:13px;margin-top:10px;line-height:1.5}
 .rod{margin-top:34px;text-align:center;font-size:12.5px}
 @keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stat{font-weight:500;font-size:15.5px;margin-top:8px}.gancho{margin:14px 0 4px;padding:14px 16px;border-radius:12px;background:var(--pq);color:var(--ow)}.gancho .rk{font:500 11px/1.2 var(--jo);letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin:0 0 6px}.gancho p{color:var(--ow)}
 .rcons{margin:10px 0 12px;padding:12px 14px;border:1px solid rgba(196,161,87,.6);border-radius:12px;background:#FAF8F4;text-align:left}.rcons .rk{font:500 11px/1.2 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#0B0B0C;margin:0 0 6px}.rcons #rConsT{font:400 15px/1.45 'Jost',sans-serif;color:#0B0B0C;margin:0}
 </style></head><body><div class="w">
 <div class="top"><div class="marca">Rota <em>Padrão Ouro</em></div><div class="seq" id="seq"><svg viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.5 5 10.5a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5.5.3 2 1 3 2 3-.5-3 0-5.5.5-8z" fill="#C4A157"/></svg><span id="seqN">0 dias</span></div></div>
@@ -40,8 +41,8 @@ h1{font-family:var(--cor);font-weight:600;font-size:34px;line-height:1.1;margin-
 <p class="ctx" id="ctx"></p>
 <p class="q">O que você faria?</p>
 <div id="ops"></div>
-<div class="res" id="res"><h2 id="rTit"></h2><div class="rcons" id="rCons" hidden><p class="rk">O que aconteceu</p><p id="rConsT"></p></div><p id="rTxt"></p>
-<a class="bt" id="plantao" href="/jogar/">Investigar as pistas no plantão completo</a>
+<div class="res" id="res"><h2 id="rTit"></h2><p class="stat" id="rStat" hidden></p><div class="rcons" id="rCons" hidden><p class="rk">O que aconteceu</p><p id="rConsT"></p></div><p id="rTxt"></p>
+<div class="gancho" id="gancho"><p class="rk">E logo depois…</p><p id="gTxt"></p></div><a class="bt" id="plantao" href="/jogar/?comecar&de=caso">Entrar no plantão agora · sem cadastro</a>
 <a class="bt2" id="desafia" href="#" target="_blank" rel="noopener">Desafiar um colega no WhatsApp</a>
 <p class="peq" style="text-align:center;margin-top:12px">Quer um caso novo todo dia? <a href="https://chat.whatsapp.com/Bzz24oohALHImDEZTjvF2g" target="_blank" rel="noopener" style="color:inherit;font-weight:500">Entrar no grupo Analisar Casos</a></p></div>
 <div class="volta" id="volta"><h3>Que horas você volta <em>amanhã?</em></h3><p class="peq">Um caso novo chega todo dia. Escolha o seu horário:</p>
@@ -92,12 +93,14 @@ function responde(i,sil){
   try{var cq=c.q&&c.q[i],rc=document.getElementById('rCons');if(cq&&rc){document.getElementById('rConsT').textContent=cq;rc.hidden=false}else if(rc)rc.hidden=true}catch(e){}
   if(!sil)somResposta(certo);
   document.getElementById('rTit').innerHTML=certo?'Decisão <em>certa.</em>':'Não foi <em>desta vez.</em>';
-  document.getElementById('rTxt').textContent=certo?'Você protegeu o paciente. No plantão completo, os casos ficam mais difíceis e as pistas fazem diferença.':'A conduta certa está marcada. Volte amanhã: cada caso é um tema que a rotina cobra.';
+  document.getElementById('rTxt').textContent=certo?'Você protegeu o paciente.':'A conduta certa está marcada. É exatamente nesse tipo de caso que quem trabalha no automático erra.';
+  document.getElementById('gTxt').textContent='Este caso aconteceu num plantão de verdade. Minutos depois, chegou outro paciente com um problema escondido que nenhum alarme mostrou. O plantão já começou, e você joga sem cadastro: '+(certo?'vamos ver se você acerta de novo.':'é a sua revanche.');
+  try{if(API.indexOf('script.google.com')>=0)fetch(API+'?acao=casoStat&t='+encodeURIComponent(String(c.t).slice(0,60))).then(function(r){return r.json()}).then(function(r){var tot=(r.a||0)+(r.e||0)+(sil?0:1),ac=(r.a||0)+(!sil&&certo?1:0),st=document.getElementById('rStat');if(tot<5){st.textContent=certo?'Você está entre as primeiras pessoas a acertar hoje.':'Você está entre as primeiras pessoas a responder hoje.'}else{var pe=Math.round(100*(tot-ac)/tot),pa=100-pe;st.textContent=certo?'Você acertou. '+pe+'% das pessoas erraram este caso hoje.':'Você errou, como '+pe+'% das pessoas hoje. Só '+pa+'% acertaram.'}st.hidden=false}).catch(function(){})}catch(e){}
   var url='https://rotapadraoouro.analisareduca.lumaclara.com.br/caso/';
   var msg=(certo?'Acertei o caso do dia da Rota Padrão Ouro: "'+c.t+'". Duvido você acertar: ':'Esse caso do dia me pegou: "'+c.t+'". Quero ver você acertar: ')+url+'\n\nE se quiser um caso novo todo dia, entra no grupo Analisar Casos: https://chat.whatsapp.com/Bzz24oohALHImDEZTjvF2g';
   document.getElementById('desafia').href='https://wa.me/?text='+encodeURIComponent(msg);
   /* um caminho principal só: acertou = desafiar um colega; errou = investigar no plantão completo */
-  var dz=document.getElementById('desafia'),pl=document.getElementById('plantao');dz.className=certo?'bt':'bt2';pl.className=certo?'bt2':'bt';if(certo)pl.parentNode.insertBefore(dz,pl);else dz.parentNode.insertBefore(pl,dz);
+  var dz=document.getElementById('desafia'),pl=document.getElementById('plantao');dz.className='bt2';pl.className='bt';
   document.getElementById('res').classList.add('on');document.getElementById('volta').classList.add('on');
   if(!sil){evc('resp '+L[i]+' '+(certo?'acertou':'errou'));ls('rpo_caso_'+H,String(i));if(dias.indexOf(H)<0){dias.push(H);dias=dias.slice(-60);ls('rpo_dias',JSON.stringify(dias))}mostraSeq();setTimeout(function(){document.getElementById('res').scrollIntoView({behavior:'smooth',block:'start'})},150);if(certo&&window.rpoPush)setTimeout(function(){rpoPush.oferta('caso')},2600)}
 }
