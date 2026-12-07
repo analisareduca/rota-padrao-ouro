@@ -1153,7 +1153,7 @@ body.no-note #hud .missao{opacity:0}
   <fieldset class="grupo"><legend>Trabalha com assessoria científica?</legend><div class="chips" data-campo="ass"></div></fieldset>
   <label class="campo"><span>Estado</span><select id="iUf" name="address-level1" autocomplete="address-level1"></select></label>
   <label class="manter"><input type="checkbox" id="iAluno" onchange="document.getElementById('cHubla').hidden=!this.checked"><span><b>Sou aluno do Expert em Assessoria Científica 360°</b></span></label>
-  <label class="campo" id="cHubla" hidden><span>E-mail que você usou na compra (se for outro)</span><input id="iHubla" type="email" inputmode="email" autocomplete="off" placeholder="deixe em branco se for o mesmo"></label>
+  <label class="campo" id="cHubla" hidden><span>E-mail da compra, se for diferente deste</span><input id="iHubla" type="email" inputmode="email" autocomplete="off" placeholder="deixe em branco se for o mesmo"></label>
   <label class="manter"><input type="checkbox" id="iLgpd"><span>Li e concordo com a <a class="lk-priv" href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
   <label class="manter"><input type="checkbox" id="iMkt"><span><b>Quero receber meu boletim de pontos cegos</b> e conteúdos, novidades e condições especiais da Analisar Educa por e-mail e WhatsApp<small class="mkt-perde">O boletim mostra, toda semana, onde você mais precisa evoluir.</small></span></label>
   <p class="erro" id="e2"></p>
@@ -1937,7 +1937,7 @@ function salvaConta(c){salvaLocal(c);if(c&&c===conta){SRV.sujo=true;syncAgenda()
    Na prévia (sem endereço do servidor), um servidor de mentira responde aqui mesmo, só para ver as telas. */
 var API_URL='https://script.google.com/macros/s/AKfycbx_AjubTX_oTmWlU4FnQbWMIc67lS-gXa0B_xMkGQGPyPQYJ13tB1PleR_y2w4GaQrTGA/exec';
 var SRV={on:!!API_URL,tm:0,quando:0,env:false,ev:[],dados:null,ult:0,sujo:false,adotar:null,padNome:''};
-var WA_AJUDA='https://wa.me/5531993632041?text='+encodeURIComponent('Oi! Preciso de ajuda para entrar na Rota Padrão Ouro.');
+var WA_AJUDA='https://wa.me/5531993632041?text='+encodeURIComponent('Olá, preciso de ajuda para entrar na Rota Padrão Ouro.');
 function api(acao,d,ms){d=d||{};d.acao=acao;d.v=2;if(!SRV.on)return new Promise(function(ok){setTimeout(function(){ok(apiPrevia(d))},350)});
  return new Promise(function(ok,falha){var fim=false,t=setTimeout(function(){if(!fim){fim=true;falha(new Error('tempo'))}},ms||25000);
   fetch(API_URL,{method:'POST',body:JSON.stringify(d),redirect:'follow',credentials:'omit'}).then(function(r){return r.json()}).then(function(j){if(!fim){fim=true;clearTimeout(t);ok(j)}},function(e){if(!fim){fim=true;clearTimeout(t);falha(e)}})})}
@@ -2498,7 +2498,7 @@ function avAbre(cb){var n=0,st='',ov=$('#aval'),bx=$('#avIn'),pl=J.trilha==='ass
   +'<div class="lista-bt"><button class="btn" type="button" id="avOk" disabled>Enviar</button><button class="sec discreto" type="button" id="avNo">Agora não</button></div>';
  J.pausa=true;ov.classList.remove('on');void ov.offsetWidth;ov.classList.add('on');
  $$('#avIn .aval-st button').forEach(function(b){b.onclick=function(){SFX.toque();n=+b.getAttribute('data-n');$$('#avIn .aval-st button').forEach(function(x){var on=+x.getAttribute('data-n')<=n;x.classList.toggle('on',on);x.setAttribute('aria-checked',+x.getAttribute('data-n')===n?'true':'false')});
-  $('#avN').textContent=AV_NOTA[n-1];$('#avL').textContent=n===5?'O que você mais gostou? (opcional)':'O que faltou para ser 5 estrelas? (opcional)';$('#avUso').style.display=n===5?'':'none';if(n<5)$('#avPode').checked=false;$('#avC').classList.add('on');$('#avOk').disabled=false}});
+  $('#avN').textContent=AV_NOTA[n-1];$('#avL').textContent=n===5?'O que você mais gostou? (opcional)':'O que faltou para as 5 estrelas? Se quiser, conte aqui.';$('#avUso').style.display=n===5?'':'none';if(n<5)$('#avPode').checked=false;$('#avC').classList.add('on');$('#avOk').disabled=false}});
  $('#avNo').onclick=function(){SFX.toque();reg('avaliacao','Pulou a pesquisa da Rota',true);avMarca();avFecha(cb)};
  $('#avOk').onclick=function(){if(!n)return;SFX.toque();var tx=($('#avTx').value||'').replace(/\s+/g,' ').trim().slice(0,600),uso=n===5&&!!tx&&$('#avPode').checked;
   var a=conta.av=conta.av||{};(a.h=a.h||[]).push([Date.now(),n,conta.plantoes||0]);if(a.h.length>20)a.h.splice(0,a.h.length-20);avMarca();
@@ -3256,7 +3256,7 @@ function mktConvite(){if(!conta||conta.mkt||EMTESTE)return'';var n=+(LS.get('rpo
  return '<div class="fb-mkt" id="fbMkt"><button type="button" id="fbMktBt">Quero receber o boletim dos meus pontos cegos</button><small>Por e-mail e WhatsApp, com conteúdos, novidades e condições especiais da Analisar Educa. Você pode sair quando quiser.</small></div>'}
 function ligaMkt(){var b=$('#fbMktBt');if(!b)return;b.onclick=function(){if(!conta)return;conta.mkt=true;salvaLocal(conta);LS.set('rpo3.mktVisto',9);
  if(conta.tk)api('aceita',{tk:conta.tk}).catch(function(){});reg('aceitou_boletim','Pediu o boletim de pontos cegos no jogo');
- $('#fbMkt').innerHTML='<p>Pronto! O seu boletim de pontos cegos chega no seu e-mail.</p>'}}
+ $('#fbMkt').innerHTML='<p>Pronto. O seu boletim de pontos cegos vai chegar no seu e-mail.</p>'}}
 function pontoCego(){var h=(conta&&conta.hab)||{},pior=null;HAB.forEach(function(r){var x=h[r[0]];if(x&&x.err>0&&(!pior||x.err>pior.x.err||(x.err===pior.x.err&&x.ok<pior.x.ok)))pior={r:r,x:x}});return pior}
 function htmlHab(curto){var h=(conta&&conta.hab)||{},pc=pontoCego(),out='<ul class="hab-l">';
  HAB.forEach(function(r){var x=h[r[0]]||{ok:0,err:0},n=habNv(x.ok),a=HAB_LIM[n-1],b=HAB_LIM[n],p=b?Math.max(3,Math.min(100,(x.ok-a)/(b-a)*100)):100,cego=pc&&pc.r[0]===r[0];
@@ -3555,7 +3555,7 @@ function dueloFim(){var x=DU.x,d=DU.d,ok=DU.esc===d.certa,nm=esc(pnome(x.n)||'Se
  if(ok){SFX.passou(3);ganhaXP(80,'duelo')}else SFX.erro();reg('duelo',(x.m==='a'?'Respondeu o pedido de ajuda de ':'Jogou o duelo de ')+(pnome(x.n)||'um colega')+': '+(ok?'acertou':'errou'),true);
  var eu=ok?'Certo de primeira':'Errou',ele=x.m==='a'?'Errou e pediu ajuda':(x.r?'Certo de primeira':'Errou');
  var fb='<div class="fb"><p class="kx">Resposta certa · '+'ABCD'[d.certa]+'</p><p class="fb-o">'+d.opcoes[d.certa]+'</p></div><div class="du-placar"><div class="'+(ok?'ok':'')+'"><span>Você</span><b>'+eu+'</b></div><div class="'+(ele.indexOf('Certo')===0?'ok':'')+'"><span>'+nm+'</span><b>'+ele+'</b></div></div>';
- var msg=x.m==='a'?(ok?'Joguei o caso que você me mandou na Rota Padrão Ouro e acertei 😉 Quando travar de novo, me chama!':'Joguei o caso que você me mandou na Rota Padrão Ouro. Esse é dos difíceis: também errei!'):(ok?'Aceitei o seu duelo na Rota Padrão Ouro e também acertei de primeira 😎 Empate! Bora ver quem protege mais pacientes nesta semana?':'Aceitei o seu duelo na Rota Padrão Ouro. Dessa vez você ganhou, mas eu quero revanche!');
+ var msg=x.m==='a'?(ok?'Joguei o caso que você me mandou na Rota Padrão Ouro e acertei. Quando travar de novo, me chama.':'Joguei o caso que você me mandou na Rota Padrão Ouro. Esse é dos difíceis: também errei!'):(ok?'Aceitei o seu duelo na Rota Padrão Ouro e também acertei de primeira. Empate. Agora quero ver quem protege mais pacientes nesta semana.':'Aceitei o seu duelo na Rota Padrão Ouro. Desta vez você ganhou, mas eu quero revanche.');
  fb+='<button class="sec" type="button" id="duVolta">'+(x.m==='a'?'Contar para ':'Responder para ')+nm+'</button>';
  $('#duFb').innerHTML=fb;$('#duOk').textContent='Continuar';$('#duOk').disabled=false;
  $('#duVolta').onclick=function(){SFX.toque();convida(msg+'\n'+linkEquipe(),'duelo_resposta','Respondeu ao colega do duelo')};
