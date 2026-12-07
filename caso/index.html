@@ -157,6 +157,7 @@ if(EU){var tr=EU.trilha||EU.ultT||'analista',ass=tr==='assessoria',av=(EU.av&&EU
 var C2=document.getElementById('c2ok');if(C2)C2.onclick=function(){if(!avSel)return;try{localStorage.setItem('rpo3.avPre',JSON.stringify(avSel));localStorage.setItem('rpo3.sexoPre',JSON.stringify(sxSel));localStorage.setItem('rpo3.trPre',JSON.stringify(trSel==='lab'?'analista':'assessoria'))}catch(e){}evc('plantao av');location.href='/jogar/?comecar&de=caso'};
 document.getElementById('plantao').addEventListener('click',function(ev){ev.preventDefault();abreCena(+(ls('rpo_caso_'+H)||0),2)});
 if(feito!==null&&feito!==undefined&&feito!=='')responde(+feito,true);
+else{try{var QP=new URLSearchParams(location.search),QR=QP.get('r');if(QR!==null&&QP.get('d')===H&&+QR>=0&&+QR<c.o.length)setTimeout(function(){responde(+QR)},600)}catch(e){}}   /* resposta tocada no e-mail */
 /* volta amanhã: horário escolhido + lembrete diário no calendário */
 var hs=['7h','12h','18h','21h'],esc=ls('rpo_hora')||'';var ch=document.getElementById('chips');
 hs.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip'+(h===esc?' on':'');b.textContent=h;b.onclick=function(){esc=h;ls('rpo_hora',h);if(window.rpoPush)rpoPush.hora();ch.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)})};ch.appendChild(b)});
