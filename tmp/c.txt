@@ -2323,7 +2323,7 @@ function emailPontos_(para, v, L, exemplo, pedido) {
   var corpo = '<tr><td align="center" style="padding:34px 22px 0"><img src="cid:expert" width="210" alt="Expert 360° em Assessoria Científica" style="display:block;width:210px;height:auto;border:0;margin:0 auto 26px">'
     + cap('EXCLUSIVO PARA ALUNOS DO EXPERT 360°')
     + '<img src="cid:tPontos" width="362" alt="Seus pontos cegos de hoje" style="display:block;width:362px;max-width:100%;height:auto;border:0;margin:18px auto 12px">'
-    + '<p style="margin:0 auto 26px;max-width:430px;' + F + 'font-size:15px;line-height:1.65;' + CR + '">Oi, ' + esc_(nome) + '. ' + (L.length === 1 ? 'Um caso te pegou' : L.length + ' casos te pegaram') + ' no plantão de hoje. Aqui está o raciocínio completo, com as fontes, para você levar para a bancada.</p></td></tr>';
+    + '<p style="margin:0 auto 26px;max-width:430px;' + F + 'font-size:15px;line-height:1.65;' + CR + '">Oi, ' + esc_(nome) + '. ' + (pedido ? 'Você pediu no jogo a explicação completa deste caso' : (L.length === 1 ? 'Um caso te pegou' : L.length + ' casos te pegaram') + ' no plantão de hoje') + '. Aqui está o raciocínio completo, com as fontes, para você levar para a bancada.</p></td></tr>';
   L.forEach(function (x, n) {
     var c = PONTOS_[x[0]], o = x[1], mod = (c.mod.match(/Módulo \d+/) || [''])[0].toUpperCase(), ops = '';
     c.o.forEach(function (t, i) { ops += op(ABC[i], t, i === c.c ? 'CERTA' : (i === o ? 'SUA ESCOLHA' : ''), i === c.c ? 'ok' : (i === o ? 'sua' : 'apagada')); });
