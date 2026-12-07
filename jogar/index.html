@@ -1152,6 +1152,8 @@ body.no-note #hud .missao{opacity:0}
   <fieldset class="grupo"><legend>Atua em laboratório hoje?</legend><div class="chips" data-campo="lab"></div></fieldset>
   <fieldset class="grupo"><legend>Trabalha com assessoria científica?</legend><div class="chips" data-campo="ass"></div></fieldset>
   <label class="campo"><span>Estado</span><select id="iUf" name="address-level1" autocomplete="address-level1"></select></label>
+  <label class="manter"><input type="checkbox" id="iAluno" onchange="document.getElementById('cHubla').hidden=!this.checked"><span><b>Sou aluno do Expert em Assessoria Científica 360°</b></span></label>
+  <label class="campo" id="cHubla" hidden><span>E-mail que você usou na compra (se for outro)</span><input id="iHubla" type="email" inputmode="email" autocomplete="off" placeholder="deixe em branco se for o mesmo"></label>
   <label class="manter"><input type="checkbox" id="iLgpd"><span>Li e concordo com a <a class="lk-priv" href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
   <label class="manter"><input type="checkbox" id="iMkt"><span><b>Quero receber meu boletim de pontos cegos</b> e os conteúdos da Analisar Educa (inclui novidades e condições especiais) por e-mail e WhatsApp<small class="mkt-perde">Sem o boletim, você não vê os seus pontos cegos da semana.</small></span></label>
   <p class="erro" id="e2"></p>
@@ -1951,7 +1953,7 @@ function apiPrevia(d){var B=LS.get('rpo3.srvPrevia',{j:{},cod:{}}),m=String(d.em
 function uaCurto(){var u=navigator.userAgent||'',so=/iPhone/.test(u)?'iPhone':(/iPad/.test(u)?'iPad':(/Android/.test(u)?'Android':(/Windows/.test(u)?'Windows':(/Mac OS X/.test(u)?'Mac':'Outro')))),nv=/Edg\//.test(u)?'Edge':(/CriOS|Chrome\//.test(u)?'Chrome':(/FxiOS|Firefox\//.test(u)?'Firefox':(/Safari\//.test(u)?'Safari':'')));return so+(nv?' · '+nv:'')}
 try{if(!LS.get('rpo3.origem',null)){var qO=new URLSearchParams(location.search),o0=[qO.get('utm_source'),qO.get('utm_medium'),qO.get('utm_campaign')].filter(Boolean).join(' / ');if(!o0&&mC)o0='convite de colega';if(!o0&&document.referrer){try{o0=new URL(document.referrer).hostname.replace(/^www\./,'')}catch(e){}}LS.set('rpo3.origem',o0||'direto')}}catch(e){}
 function origemDe(){return LS.get('rpo3.origem','direto')}
-function dadosCadastro(c){return{nome:c.nome,email:c.email,whats:c.whats,prof:c.prof,lab:c.lab,ass:c.ass,uf:c.uf,mkt:!!c.mkt,privacidade:true,codigo:c.codigo,por:c.convidadoPor||'',origem:c.origem||origemDe(),ua:uaCurto(),tr:(c.ass==='Sim'||c.ass==='Ainda não, mas quero')?'assessoria':'analista'}}
+function dadosCadastro(c){return{nome:c.nome,email:c.email,whats:c.whats,prof:c.prof,lab:c.lab,ass:c.ass,uf:c.uf,mkt:!!c.mkt,privacidade:true,aluno:!!c.aluno,emailHubla:c.emailHubla||'',codigo:c.codigo,por:c.convidadoPor||'',origem:c.origem||origemDe(),ua:uaCurto(),tr:(c.ass==='Sim'||c.ass==='Ainda não, mas quero')?'assessoria':'analista'}}
 function contaParaServidor(){var c={};for(var k in conta)if(k!=='tk'&&k!=='hash'&&k!=='pend'&&k!=='linha')c[k]=conta[k];c.linha=(conta.linha||[]).slice(-60);return JSON.stringify(c)}
 function resumoServ(){var L=conta.linha||[],n=conta.cnt||{},d2=function(x){return('0'+x).slice(-2)};
  return{tr:trilhaAtual(),tf:transferido()?1:0,fase:faseAtual(),px:(plDef(trilhaAtual(),plDe(trilhaAtual()))?1:0),np:(PLT[trilhaAtual()]||[]).length,pc:conta.plantoes||0,pa:pacTrilha(conta,'analista'),ps:pacTrilha(conta,'assessoria'),xp:xpDe(),qa:querAssessoria()?1:0,ne:n.expert||0,nc:n.convidou||0,ns:(n.compartilhou||0)+(n.stories||0)+(n.whatsapp||0),
@@ -2045,7 +2047,7 @@ $('#fCad1').addEventListener('submit',function(e){e.preventDefault();var n=$('#i
 $('#fCad2').addEventListener('submit',function(e){e.preventDefault();var er=$('#e2'),bt=$('#fCad2 button[type=submit]');
  if(!esc2.prof||!esc2.lab||!esc2.ass){er.textContent='Responda profissão e atuação.';return}if(!$('#iUf').value){er.textContent='Escolha o estado.';return}if(!$('#iLgpd').checked){er.textContent='Para jogar, marque que concorda com a Política de privacidade.';return}
  if(!novo){mostra('tCad1');return}if(bt.disabled)return;
- er.textContent='';var c={nome:novo.nome,email:novo.email,whats:novo.whats,prof:esc2.prof,lab:esc2.lab,ass:esc2.ass,uf:$('#iUf').value,mkt:$('#iMkt').checked,criado:new Date().toISOString(),prog:{},vp:3,convidadoPor:LS.get('rpo3.convite',null),origem:origemDe(),rev:0},manter=novo.manter;
+ er.textContent='';var c={nome:novo.nome,email:novo.email,whats:novo.whats,prof:esc2.prof,lab:esc2.lab,ass:esc2.ass,uf:$('#iUf').value,mkt:$('#iMkt').checked,aluno:$('#iAluno').checked,emailHubla:($('#iHubla').value||'').trim(),criado:new Date().toISOString(),prog:{},vp:3,convidadoPor:LS.get('rpo3.convite',null),origem:origemDe(),rev:0},manter=novo.manter;
  c.codigo=(String(c.email).split('@')[0].replace(/[^a-z0-9]/gi,'').slice(0,4)+Math.random().toString(36).slice(2,6)).toUpperCase();
  bt.disabled=true;var tx=bt.textContent;bt.textContent='Criando a sua conta…';
  var fim=function(r){bt.disabled=false;bt.textContent=tx;
