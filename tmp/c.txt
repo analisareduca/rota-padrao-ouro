@@ -154,6 +154,7 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.acao === 'hubla') return hubla_(e);
   if (e && e.parameter && e.parameter.acao === 'alunosHubla') return alunosHubla_(e);
   if (e && e.parameter && e.parameter.acao === 'aula') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); var dA = String(e.parameter.d || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(dA)) return json_({ ok: false, erro: 'data' }); props_().setProperty('aulaData', dA); return json_({ ok: true, aula: dA }); }
+  if (e && e.parameter && e.parameter.acao === 'convAgenda') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); return json_(convAgenda_()); }
   if (e && e.parameter && e.parameter.acao === 'convAmostras') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); amostrasConvite2(); return json_({ ok: true }); }
   if (e && e.parameter && (e.parameter.acao === 'retornoAmostras' || e.parameter.acao === 'retornoAgenda')) { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); if (e.parameter.acao === 'retornoAmostras') { amostrasRetorno(); return json_({ ok: true }); } ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'retorno19') ScriptApp.deleteTrigger(t); }); ScriptApp.newTrigger('retorno19').timeBased().at(new Date('2026-12-07T19:00:00-03:00')).create(); return json_({ ok: true, agenda: '19h' }); }
   if (e && e.parameter && e.parameter.acao === 'postWhats') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); postWhats_(new Date(), true); return json_({ ok: true }); }
@@ -2781,7 +2782,7 @@ function blocoCaso_(c) {
   c.o.forEach(function (o, i) { h += '<a href="' + CFG.linkJogo + 'caso/?r=' + i + '&d=' + dia + '&utm_source=email&utm_campaign=convite2" style="display:block;margin:0 0 8px;padding:12px 14px;border:1px solid #E3CC97;border-radius:8px;color:#0B0B0C;text-decoration:none;font-size:15px;line-height:1.4"><b style="color:#C4A157;font-weight:500;margin-right:8px">' + L[i] + '</b>' + esc_(o) + '</a>'; });
   return h + '</td></tr></table>';
 }
-function emailConvite2_(para, nome, tipo, exemplo, pod) {
+function emailConvite2_(para, nome, tipo, exemplo, pod, toque) {
   var n = primeiro_(nome), c = casoDia_(new Date()), oi = p_('Oi' + (n ? ', ' + esc_(n) : '') + '.'), corpo, ass, ti, rod;
   if (tipo === 'ebook') {
     ass = 'Um caso que 70% das pessoas erram'; ti = 'tRetB';
@@ -2802,6 +2803,7 @@ function emailConvite2_(para, nome, tipo, exemplo, pod) {
       + p_('Entre com o mesmo e-mail da sua compra: é por ele que o jogo reconhece que você é aluno.', ';font-size:13.5px;text-align:center;margin-top:12px');
     rod = 'Você recebe este e-mail porque é aluno do Expert em Assessoria Científica 360°.';
   }
+  if (toque) { ass = tipo === 'aluno' ? 'Você ficou de fora da semana da Turma' : 'Sua resposta ficou em aberto'; corpo = corpo.replace(/^<p[^>]*>.*?<\/p>/, oi + p_(tipo === 'aluno' ? 'A Turma jogou a semana inteira, e o seu lugar no ranking continua vazio. O caso de hoje é um bom começo.' : 'Separamos outro caso para você. Leva 1 minuto, e você vê na hora se acertou.')); }
   var txt = corpo.replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g, function (m, u, t) { return t.replace(/<[^>]+>/g, '') + ': ' + u + '\n'; }).replace(/<\/(p|tr)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n') + '\n' + rod;
   envia_(exemplo ? '[EXEMPLO]' : para, ass, moldura_(ti, ass, corpo, rod + '<br>Analisar Educa'), txt, [ti]);
 }
@@ -2813,4 +2815,39 @@ function podioTurma_() {
 }
 function amostrasConvite2() {
   emailConvite2_('', 'Maria Exemplo', 'ebook', true); emailConvite2_('', 'Maria Exemplo', 'espera', true); emailConvite2_('', 'Maria Exemplo', 'aluno', true, podioTurma_());
+}
+
+/* 7/dez/2026: listas e agenda do segundo convite (montadas na hora do envio, sem quem já joga) */
+function nz_(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim(); }
+function listaConv2_(tipo) {
+  var J = aba_('Jogadores'), n = J.getLastRow() - 1, V = n > 0 ? J.getRange(2, 1, n, COLS.length).getValues() : [], jm = {}, jn = {};
+  V.forEach(function (v) { jm[String(v[C.email]).trim().toLowerCase()] = 1; jn[nz_(v[C.nome])] = 1; });
+  var H = {}; var hs = aba_('Alunos Hubla'); if (hs && hs.getLastRow() > 1) hs.getRange(2, 1, hs.getLastRow() - 1, 2).getValues().forEach(function (r) { var m = String(r[0] || '').trim().toLowerCase(); if (m) H[m] = String(r[1] || ''); });
+  var ok = function (m, nm) { return /^[^@\s]+@[^@\s]+\.(com|br|net|org|edu)(\.br)?$/.test(m) && !jm[m] && !jn[nz_(nm)]; }, L = [], vistos = {};
+  var le = function (id) { var sh = SpreadsheetApp.openById(id).getSheets()[0], D = sh.getDataRange().getValues(), h = D[0].map(function (x) { return String(x).toLowerCase(); }), im = h.findIndex(function (x) { return /e-?mail/.test(x); }), inm = h.findIndex(function (x) { return /nome/.test(x); }); return D.slice(1).map(function (r) { return [String(r[inm] || ''), String(r[im] || '').trim().toLowerCase()]; }); };
+  if (tipo === 'aluno') Object.keys(H).forEach(function (m) { if (ok(m, H[m])) L.push([H[m], m]); });
+  else (tipo === 'ebook' ? le('1j-wO9pMSie1tjqTTn6-GrL00gpWXpURlnRlSb-vDwdo') : le('1C-KTy7q-odTEUq_42SLHIMV-mDEOC9poLdo60UkA7Yw')).forEach(function (x) { if (x[1] && !H[x[1]] && ok(x[1], x[0])) L.push(x); });
+  if (tipo === 'espera') { var E = {}; le('1j-wO9pMSie1tjqTTn6-GrL00gpWXpURlnRlSb-vDwdo').forEach(function (x) { E[x[1]] = 1; }); L = L.filter(function (x) { return !E[x[1]]; }); }
+  return L.filter(function (x) { if (vistos[x[1]]) return false; vistos[x[1]] = 1; return true; });
+}
+function envConv2_(tipos, toque) {
+  var p = props_(), pod = podioTurma_(), foi = [];
+  tipos.forEach(function (tp) {
+    listaConv2_(tp).forEach(function (x) {
+      var k = 'cv2_' + x[1]; if (toque ? p.getProperty(k + '_t') : p.getProperty(k)) return;
+      try { emailConvite2_(x[1], x[0], tp, false, pod, toque); p.setProperty(toque ? k + '_t' : k, String(Date.now())); foi.push(x[1]); } catch (e) { console.error(x[1], e); }
+    });
+  });
+  evento_([[new Date(), '', 'email_convite2', (toque ? 'segundo toque ' : 'convite ') + tipos.join('+') + ': ' + foi.length, '', '']]);
+  console.log(foi.length);
+}
+function conv2Leads() { envConv2_(['ebook', 'espera'], false); }
+function conv2Alunos() { envConv2_(['aluno'], false); }
+function conv2Toque() { envConv2_(['ebook', 'espera', 'aluno'], true); }
+function convAgenda_() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^conv2/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('conv2Leads').timeBased().at(new Date('2026-12-08T19:00:00-03:00')).create();
+  ScriptApp.newTrigger('conv2Alunos').timeBased().at(new Date('2026-12-09T19:00:00-03:00')).create();
+  ScriptApp.newTrigger('conv2Toque').timeBased().at(new Date('2026-12-12T10:00:00-03:00')).create();
+  return { ok: true, ebook: listaConv2_('ebook').length, espera: listaConv2_('espera').length, aluno: listaConv2_('aluno').length };
 }
