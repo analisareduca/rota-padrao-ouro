@@ -154,6 +154,7 @@ function doPost(e) {
   if (e && e.parameter && e.parameter.acao === 'hubla') return hubla_(e);
   if (e && e.parameter && e.parameter.acao === 'alunosHubla') return alunosHubla_(e);
   if (e && e.parameter && e.parameter.acao === 'aula') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); var dA = String(e.parameter.d || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(dA)) return json_({ ok: false, erro: 'data' }); props_().setProperty('aulaData', dA); return json_({ ok: true, aula: dA }); }
+  if (e && e.parameter && (e.parameter.acao === 'retornoAmostras' || e.parameter.acao === 'retornoAgenda')) { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); if (e.parameter.acao === 'retornoAmostras') { amostrasRetorno(); return json_({ ok: true }); } ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'retorno19') ScriptApp.deleteTrigger(t); }); ScriptApp.newTrigger('retorno19').timeBased().at(new Date('2026-12-07T19:00:00-03:00')).create(); return json_({ ok: true, agenda: '19h' }); }
   if (e && e.parameter && e.parameter.acao === 'postWhats') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); postWhats_(new Date(), true); return json_({ ok: true }); }
   if (e && e.parameter && e.parameter.acao === 'amostrasExpert') { if (String(e.parameter.k || '') !== CFG.hublaChave) return json_({ ok: false, erro: 'chave' }); amostrasExpert(); return json_({ ok: true }); }
   var d = {};
@@ -2714,4 +2715,50 @@ function conviteEbookResto() {
   R.forEach(function (x) { try { emailConviteEbook_(x[1], x[0], false); foi.push(x[1]); } catch (e) { console.error(x[1], e); } });
   console.log('Enviados ' + foi.length + ': ' + foi.join(', '));
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'conviteEbookResto') ScriptApp.deleteTrigger(t); });
+}
+
+/* 7/dez/2026: campanha de retorno, 3 grupos, às 19h */
+function emailRetorno_(para, v, g, exemplo) {
+  var nome = primeiro_(v[C.nomeJogo] || v[C.nome]), ass = v[C.tr] === 'Assessoria', pt = ass ? 'expediente' : 'plantão', oi = p_('Oi' + (nome ? ', ' + esc_(nome) : '') + '.'), corpo, ass2, tit, txt, lk = entrar_(v);
+  if (g === 'A') {
+    ass2 = (nome ? nome + ', o' : 'O') + ' seu primeiro paciente ainda está esperando'; tit = 'O seu primeiro ' + pt;
+    corpo = oi + p_('Você começou e parou no meio. ' + (ass ? 'O primeiro chamado' : 'O primeiro paciente') + ' continua lá, com o resultado esquisito em cima da bancada, esperando alguém que olhe além do botão.')
+      + p_('Agora cada ' + pt + ' é uma investigação: você junta pistas, enfrenta uma reviravolta no último caso e, no fim, recebe um laudo com o seu nome.')
+      + botao_('Voltar de onde parei', lk) + p_('Leva poucos minutos. E não precisa de senha: o botão já te leva direto.', ';text-align:center;font-size:14px;margin-top:12px');
+  } else if (g === 'B') {
+    ass2 = 'Agora cada ' + pt + ' é uma investigação'; tit = 'A investigação começou';
+    corpo = oi + p_('O jogo mudou desde a sua última visita. Cada ' + pt + ' agora é uma investigação: duas pistas pelo caminho, uma reviravolta no caso final e um laudo com o seu nome quando você resolve.')
+      + p_('O seu próximo ' + pt + ' já está aberto. A primeira pista aparece no primeiro caso.')
+      + botao_('Abrir a investigação', lk) + '<p style="margin:14px 0 0;text-align:center;font-size:14px">Só 1 minuto? <a href="' + CFG.linkJogo + 'caso/" style="color:#0B0B0C;font-weight:500;text-decoration:underline">Resolva o caso de hoje</a></p>';
+  } else {
+    ass2 = 'A Turma do Expert ganhou um ranking só seu'; tit = 'A Turma do Expert';
+    corpo = oi + p_('O jogo ganhou duas coisas só para quem é aluno do Expert em Assessoria Científica 360°.')
+      + p_('<b style="font-weight:500">Ranking da Turma do Expert:</b> uma aba só com alunos, para você ver onde está entre os colegas.')
+      + p_('<b style="font-weight:500">Explicação completa por e-mail:</b> depois de cada caso, um botão manda na hora o raciocínio completo, com as referências, para a sua caixa.')
+      + botao_('Ver a Turma do Expert', lk);
+  }
+  txt = corpo.replace(/<a href="([^"]+)"[^>]*>([^<]*)<\/a>/g, '$2: $1').replace(/<\/(p|tr)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n') + rodapeMktTxt_(v[C.id]);
+  envia_(exemplo ? '[EXEMPLO]' : para, ass2, moldura_('tFds', tit, corpo, rodapeMkt_(v[C.id])), txt, ['tFds']);
+}
+function grupoRetorno_(v, t) {
+  if (ehTeste_(v) || v[C.mkt] === 'Não' || !String(v[C.email] || '').trim()) return '';
+  var uv = v[C.uv] instanceof Date ? v[C.uv].getTime() : 0, al = v[C.al] === 'Sim' || !!alunos_()[String(v[C.email]).trim().toLowerCase()];
+  if (t - uv < 2 * DIA_) return '';
+  if (!(+v[C.pc] > 0)) return 'A';
+  return al ? 'C' : 'B';
+}
+function retorno19() {
+  var J = aba_('Jogadores'), n = J.getLastRow() - 1, V = J.getRange(2, 1, n, COLS.length).getValues(), t = Date.now(), cont = { A: 0, B: 0, C: 0 };
+  V.forEach(function (v, i) {
+    var g = grupoRetorno_(v, t); if (!g) return;
+    try { emailRetorno_(v[C.email], v, g, false); cont[g]++; J.getRange(i + 2, C.ue + 1).setValue(new Date()); evento_([[new Date(), String(v[C.id]), 'email_retorno', 'retorno 7/12 grupo ' + g, '', '']]); } catch (x) { console.error(x); }
+  });
+  console.log(JSON.stringify(cont));
+}
+function amostrasRetorno() {
+  var J = aba_('Jogadores'), n = J.getLastRow() - 1, V = J.getRange(2, 1, n, COLS.length).getValues(), t = Date.now(), cont = { A: 0, B: 0, C: 0 };
+  V.forEach(function (v) { var g = grupoRetorno_(v, t); if (g) cont[g]++; });
+  var ex = V[0].slice(); ex[C.id] = 'EXEMPLO'; ex[C.nome] = 'Maria Exemplo'; ex[C.nomeJogo] = 'Maria'; ex[C.tr] = 'Laboratório';
+  ['A', 'B', 'C'].forEach(function (g) { emailRetorno_('', ex, g, true); });
+  envia_('[EXEMPLO]', 'Campanha de retorno: quem recebe às 19h', moldura_('tFds', 'Campanha de retorno', p_('Grupo A (nunca concluiu o 1º plantão): ' + cont.A) + p_('Grupo B (jogou e parou): ' + cont.B) + p_('Grupo C (alunos sumidos): ' + cont.C), ''), 'A ' + cont.A + ' · B ' + cont.B + ' · C ' + cont.C, ['tFds']);
 }
