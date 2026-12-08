@@ -87,7 +87,7 @@ function diaN(s){return Math.floor(Date.parse(s+'T00:00:00Z')/864e5)}
 var H=hoje(),N=diaN(H),sexta=new Date(Date.parse(H+'T12:00:00Z')).getUTCDay()===5,DIF=[],L='ABCD';
 var ROT=[];C.forEach(function(x,i){if(x.onde==='Em campo'||x.onde==='Remoto')DIF.push(i);else ROT.push(i)});
 var idx=sexta?DIF[(Math.floor(N/7)%DIF.length+DIF.length)%DIF.length]:ROT[((N+1)%ROT.length+ROT.length)%ROT.length],c=C[idx];
-document.getElementById('cap').textContent=(sexta?'Desafio da sexta · ':'Caso do dia · ')+c.onde;
+document.getElementById('cap').textContent=(sexta?'Desafio da sexta · ':'Caso do dia · ')+(/^(Bioquímica|Hematologia|Imunologia|Coagulação|Uroanálise|Microbiologia|Hormônios|Gasometria)$/.test(c.onde)?c.onde:'Laboratório');
 document.getElementById('tit').textContent=c.t;
 document.getElementById('ctx').textContent=c.x;
 /* 30/nov/2026: quem abre, responde e continua (aba Casos e continuidade da planilha) */
@@ -103,7 +103,7 @@ document.getElementById('desafia').addEventListener('click',function(){evc('desa
 /* sequência: dias seguidos, com 1 reserva por semana que cobre 1 dia sem jogar */
 var dias=[];try{dias=JSON.parse(ls('rpo_dias')||'[]')}catch(e){}
 function seq(){var s=0,res=1,ds={};dias.forEach(function(d){ds[diaN(d)]=1});var n=ds[N]?N:N-1;while(true){if(ds[n]){s++;n--;continue}if(res>0&&ds[n-1]){res--;n--;continue}break}return s}
-function mostraSeq(){var s=seq();document.getElementById('seqN').textContent=s+(s===1?' dia':' dias')}
+function mostraSeq(){var s=seq();document.getElementById('seqN').textContent=s+(s===1?' dia':' dias');document.getElementById('seq').style.visibility=s?'visible':'hidden'}
 mostraSeq();
 var feito=ls('rpo_caso_'+H);
 var box=document.getElementById('ops');
@@ -143,9 +143,9 @@ function avDesenha(){var g=document.getElementById('avg'),L2=AVL();g.innerHTML='
 document.querySelectorAll('.sx3 button').forEach(function(b){b.onclick=function(){sxSel=b.getAttribute('data-s');avSel='';document.querySelectorAll('.sx3 button').forEach(function(x){x.classList.toggle('on',x===b)});var o=document.getElementById('c2ok');o.disabled=true;o.textContent='Escolha o seu avatar';avDesenha()}});
 function fase(n){document.getElementById('cf1').classList.toggle('on',n===1);document.getElementById('cf2').classList.toggle('on',n===2);CENA.scrollTop=0}
 function abreCena(i,n){var certo=i===c.c;document.getElementById('c1t').innerHTML=certo?'Decisão <em>certa.</em>':'Não foi <em>desta vez.</em>';
- document.getElementById('c1c').textContent=certo?'Paciente protegido':'Paciente em risco';document.getElementById('c1r').textContent=L[c.c]+') '+c.o[c.c];
+ var nP=(function(){var m=String(c.x||'').match(/(\d+)\s+pacientes/)||String(c.t||'').match(/(\d+)\s+pacientes/);return m?+m[1]:1})();document.getElementById('c1c').textContent=certo?(nP===1?'Paciente protegido':nP+' pacientes protegidos'):(nP===1?'Paciente em risco':nP+' pacientes em risco');document.getElementById('c1r').textContent=L[c.c]+') '+c.o[c.c];
  var cq=c.q&&c.q[i];document.getElementById('c1q').hidden=!cq;if(cq)document.getElementById('c1qt').textContent=cq;
- var st=document.getElementById('rStat');document.getElementById('c1s').textContent=st&&!st.hidden?st.textContent:'';
+ var st=document.getElementById('rStat');document.getElementById('c1s').textContent=st&&!st.hidden?st.textContent:'';var cpy=setInterval(function(){var s2=document.getElementById('rStat');if(s2&&s2.textContent){document.getElementById('c1s').textContent=s2.textContent;clearInterval(cpy)}},300);setTimeout(function(){clearInterval(cpy)},8000);
  trDesenha();CENA.classList.add('on');document.body.style.overflow='hidden';fase(n||1);evc('cena '+(n||1))}
 document.getElementById('c1ok').onclick=function(){fase(2);evc('cena 2')};
 CENA.addEventListener('click',function(e){if(e.target&&e.target.id==='c2no'){CENA.classList.remove('on');document.body.style.overflow=''}});
