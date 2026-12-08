@@ -181,7 +181,7 @@ banqueta(1.45,1.35);banqueta(1.45,-1.45);
 bancada(Xa,0.05,Zb-0.72,Zb,'z-');
 (function(){var x=-1.2,z=Zb-0.01;BX(0.9,0.05,0.06,alu,x,1.0,z-0.02);BX(0.9,0.05,0.06,alu,x,1.62,z-0.02);BX(0.05,0.62,0.06,alu,x-0.45,1.31,z-0.02);BX(0.05,0.62,0.06,alu,x+0.45,1.31,z-0.02);
  var vd=PL(0.84,0.56,vidro,x,1.31,z-0.03,Math.PI);vd.castShadow=false;BX(0.6,0.02,0.2,inox,x,0.95,z-0.12);PL(0.84,0.56,M('#cfc8bb',.9),x,1.31,z-0.005,Math.PI);
- PL(0.6,0.11,rotMat('Coleta · passagem de amostras'),x,1.73,z-0.015,Math.PI)})();
+ PL(0.6,0.11,rotMat('Passagem de amostras'),x,1.73,z-0.015,Math.PI)})();
 estante(-2.15,Zb-0.38,10).rotation.y=Math.PI/2;estante(-1.75,Zb-0.38,8).rotation.y=Math.PI/2;estante(-0.75,Zb-0.42,6).rotation.y=Math.PI/2;
 centrifuga(-0.3,Zb-0.38,0.2,telaEq(200,90,'3.500 rpm','#0b1418',['10:00 min']));
 placaParede('TRIAGEM',-1.2,2.25,Zb-0.012,Math.PI,0.8);
