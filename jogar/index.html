@@ -51,6 +51,8 @@ body.pre-on .tela.vidro{background:linear-gradient(180deg,rgba(28,26,23,.55),rgb
 .pc-eu{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.pc-eu img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:1.5px solid #C4A157}.pc-eu span{font-size:12px;letter-spacing:.3px;color:#0B0B0C}
 .pc-vil{font-size:13px;line-height:1.45;margin:6px 0 10px;padding:8px 12px;border-left:2px solid #C4A157;background:rgba(196,161,87,.08);border-radius:0 8px 8px 0}
 .cm-av{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 6px;border:1.5px solid #C4A157}
+#cHubla[hidden],#lAluno[hidden]{display:none!important}
+body.pre-on #tCad1,body.pre-on #tCad2{background:linear-gradient(180deg,rgba(28,26,23,.55),rgba(28,26,23,.78)),url(/rota_cena.jpg) center/cover no-repeat!important}
 </style>
 <style>
 :root{
@@ -1167,7 +1169,7 @@ body.no-note #hud .missao{opacity:0}
   <fieldset class="grupo"><legend>Atua em laboratório hoje?</legend><div class="chips" data-campo="lab"></div></fieldset>
   <fieldset class="grupo"><legend>Trabalha com assessoria científica?</legend><div class="chips" data-campo="ass"></div></fieldset>
   <label class="campo"><span>Estado</span><select id="iUf" name="address-level1" autocomplete="address-level1"></select></label>
-  <label class="manter"><input type="checkbox" id="iAluno" onchange="document.getElementById('cHubla').hidden=!this.checked"><span><b>Sou aluno do Expert em Assessoria Científica 360°</b></span></label>
+  <label class="manter" id="lAluno" hidden><input type="checkbox" id="iAluno" onchange="document.getElementById('cHubla').hidden=!this.checked"><span><b>Faço o Expert em Assessoria Científica 360°</b></span></label>
   <label class="campo" id="cHubla" hidden><span>E-mail da compra, se for diferente deste</span><input id="iHubla" type="email" inputmode="email" autocomplete="off" placeholder="deixe em branco se for o mesmo"></label>
   <label class="manter"><input type="checkbox" id="iLgpd"><span>Li e concordo com a <a class="lk-priv" href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label>
   <label class="manter mkt-p"><input type="checkbox" id="iMkt" checked><span>Quero receber novidades da Analisar Educa por e-mail</span></label>
@@ -1236,7 +1238,7 @@ body.no-note #hud .missao{opacity:0}
    <h2 class="ce">Escolha seu <em>avatar</em></h2>
    <div class="avs" id="avL"></div>
    <button class="btn" type="button" id="avOk">Começar</button>
-   <button class="link" type="button" id="avTroca">Sou homem</button>
+   <button class="link" type="button" id="avTroca">Ver avatares masculinos</button>
   </div>
   <button class="link" type="button" id="avVolta">Trocar de caminho</button>
  </div>
@@ -2134,7 +2136,7 @@ function abreAv(t){J.avT=t;try{var sp=LS.get('rpo3.sexoPre','');if(conta&&!conta
  if(conta&&conta.sexo)mostraAvs(t);else{$('#avSexo').style.display='';$('#avEsc').style.display='none'}
  mostra('tAv');hud(false);$('#tAv').scrollTop=0}
 function mostraAvs(t){var sx=(conta&&conta.sexo)||'f',lista=AVS[t][sx],esc=avEscolhido(t);if(lista.indexOf(esc)<0)esc=lista[0];J.avSel=esc;
- $('#avSexo').style.display='none';$('#avEsc').style.display='grid';$('#avTroca').textContent=sx==='f'?'Sou homem':'Sou mulher';
+ $('#avSexo').style.display='none';$('#avEsc').style.display='grid';$('#avTroca').textContent=sx==='f'?'Ver avatares masculinos':'Ver avatares femininos';
  $('#avL').innerHTML=lista.map(function(id,i){return '<button type="button" class="avb" data-id="'+id+'" aria-pressed="'+(id===esc)+'" aria-label="Avatar '+(i+1)+'"><img src="/av/th_'+id+'.jpg" width="360" height="444" alt=""></button>'}).join('');
  $$('#avL .avb').forEach(function(b){b.onclick=function(){$$('#avL .avb').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');J.avSel=b.getAttribute('data-id');carregaAv(J.avSel,function(){});SFX.toque()}});
  carregaAv(esc,function(){});if(t==='analista')npcsLab().forEach(function(id){carregaAv(id,function(){})})}
@@ -3605,9 +3607,9 @@ function preRetorno(){var p=LS.get('rpo3.pre',null),c=$('#casoC'),ok=p&&p.ok,n=(
 function preRetJa(){try{return sessionStorage.getItem('rpo3.preRet')==='1'}catch(e){return true}}
 function preCracha(){try{var p=LS.get('rpo3.pre',null),e=$('#cmP'),k=$('#cadK');if(!e)return;if(!p||conta){e.hidden=true;return}
  e.innerHTML=p.ok?'<b>'+(p.n===1?'1 paciente <em>protegido</em>':p.n+' pacientes <em>protegidos</em>')+'</b><span>'+(p.res?(p.certos||0)+' de '+(p.feitos||1)+(p.ass?' chamados certos no 1º expediente':' casos certos no 1º plantão'):'Primeiro caso resolvido')+'</span>':'<b>1 caso <em>em aberto</em></b><span>Ele volta no seu plantão</span>';e.hidden=false;try{var AI=preAvImg(),cm=e.parentNode,im=cm.querySelector('.cm-av');if(AI){if(!im){cm.insertAdjacentHTML('afterbegin','<img class="cm-av" alt="">');im=cm.querySelector('.cm-av')}im.src=AI}}catch(z){}if(k)k.textContent=p.ok?'Guarde seu resultado · 1 de 2':'Crie seu crachá · 1 de 2'}catch(x){}}
-(function(){var m=mostra;mostra=function(id){if(['tCaso','tCad1','tCad2','tLogin'].indexOf(id)<0)document.body.classList.remove('pre-on');if(id==='tCad1')setTimeout(preCracha,0);if(id==='tCad1'&&!PC&&prePode()){var p=LS.get('rpo3.pre',null);if(!p||(p.res&&(p.feitos||0)<PRE_LISTA.length)){if(p&&p.res)LS.set('rpo3.preI',p.feitos||0);preCaso();return}if(!preRetJa()){preRetorno();return}}m(id)}})();
+(function(){var m=mostra;mostra=function(id){if(id==='tCad2'){try{var og=String(LS.get('rpo3.origem','')||'')+' '+location.search;if(/aluno|turma|expert/i.test(og)){var la=$('#lAluno');if(la)la.hidden=false}}catch(e){}}if(['tCaso','tCad1','tCad2','tLogin'].indexOf(id)<0)document.body.classList.remove('pre-on');if(id==='tCad1')setTimeout(preCracha,0);if(id==='tCad1'&&!PC&&prePode()){var p=LS.get('rpo3.pre',null);if(!p||(p.res&&(p.feitos||0)<PRE_LISTA.length)){if(p&&p.res)LS.set('rpo3.preI',p.feitos||0);preCaso();return}if(!preRetJa()){preRetorno();return}}m(id)}})();
 /* o caso resolvido antes do cadastro é o 1º do primeiro plantão do laboratório: entra já decidido (acerto) ou volta para nova tentativa (erro), sem repetir */
-(function(){var a=abreDesafio;abreDesafio=function(id){var pp=conta&&conta.preCasos&&conta.preCasos[id],pc=pp?Object.assign(pp,{id:id}):(conta&&conta.preCaso);if(!pc||pc.usado||pc.id!==id||J.extra||J.trilha!=='analista'){a(id);return}pc.usado=1;if(conta.preCaso&&conta.preCaso.id===id)conta.preCaso.usado=1;salvaConta(conta);a(id);
+(function(){var a=abreDesafio;abreDesafio=function(id){var pp=conta&&conta.preCasos&&conta.preCasos[id],pc=pp?Object.assign(pp,{id:id}):(conta&&conta.preCaso);if(!pc||pc.usado||pc.id!==id||J.extra||J.trilha!==(String(id).charAt(0)==='b'?'assessoria':'analista')){a(id);return}pc.usado=1;if(conta.preCaso&&conta.preCaso.id===id)conta.preCaso.usado=1;salvaConta(conta);a(id);
  if(pc.ok&&DS&&DS.id===id){DS.esc=DS.d.certa;var b=$('#desC .opt[data-o="'+DS.d.certa+'"]');if(b)b.setAttribute('aria-pressed','true');try{DS.abertas=(DS.d.chaveP||[]).slice()}catch(e){}DS.semCena=1;confirma();setTimeout(function(){try{toast('Caso já resolvido','Já entrou no plantão','Você resolveu antes de criar o crachá.')}catch(e){}},3400)}
  else{var t=$('#desC .des-top');if(t)t.insertAdjacentHTML('afterend','<p class="jg-s" style="margin:6px 0 0">Você já viu este caso. Agora ele vale no seu plantão, e a assessoria científica pode ajudar.</p>')}}})();
 /* fim do 1º plantão (29/nov/2026): selo e a posição no ranking, uma vitória logo no começo */
@@ -3665,6 +3667,8 @@ function explMail(b,id,i){if(!conta||!conta.tk||b.disabled)return;b.disabled=tru
 /* depois do cadastro: o acerto do primeiro caso vira experiência (1 vez) */
 (function(){var a=abrePers;abrePers=function(){var r=a.apply(this,arguments);try{var p=LS.get('rpo3.pre',null);if(conta&&p&&!conta.preFeito){conta.preFeito=1;conta.preCaso=p.res?{id:'a1',ok:(p.res.a1||{}).ok,esc:(p.res.a1||{}).esc}:{id:p.id,ok:p.ok,esc:p.esc};if(p.res){conta.preCasos=p.res;LS.del('rpo3.preI')}reg('primeiro_caso',p.res?'Plantão antes do cadastro: '+(p.certos||0)+' de '+(p.feitos||1)+' certos · '+(p.n||0)+' pacientes':'Primeiro caso antes do cadastro: '+(p.ok?'acertou':'errou'),true);salvaConta(conta);LS.del('rpo3.pre')}}catch(e){}return r}})();
 
+/* 8/dez/2026: quem já escolheu caminho e avatar no Caso do dia e jogou o primeiro expediente/plantão não responde de novo: vai direto para o jogo */
+(function(){var a=abrePers;abrePers=function(){var tp=LS.get('rpo3.trPre',''),av=LS.get('rpo3.avPre','');if(conta&&tp&&av&&!conta.preDireto&&!((conta.plantoes||0)>0)&&LS.get('rpo3.pre',null)){var t=tp==='assessoria'?'assessoria':'analista';conta.preDireto=1;var sp=LS.get('rpo3.sexoPre','');if(sp==='f'||sp==='m')conta.sexo=sp;conta.av=conta.av||{};conta.av[t]=avEscolhido(t);salvaConta(conta);var r=a.apply(this,arguments);try{entraTrilha(t,function(){comeca(t)})}catch(e){}return r}return a.apply(this,arguments)}})();
 /* ===== meta coletiva da equipe (29/nov/2026): quando a equipe (2 pessoas ou mais) bate a meta, cada pessoa ganha um tubo raro ===== */
 var METAS_EQ=[300,1000,3000,8000,20000];
 function metaEq(p){for(var i=0;i<METAS_EQ.length;i++)if(p<METAS_EQ[i])return{i:i,alvo:METAS_EQ[i]};return{i:METAS_EQ.length,alvo:0}}
