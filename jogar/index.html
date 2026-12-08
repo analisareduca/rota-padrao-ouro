@@ -58,7 +58,7 @@ body.pre-on #tCad1,body.pre-on #tCad2{background:linear-gradient(180deg,rgba(28,
 .in-txt{text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9)}
 .hud-r{background:radial-gradient(ellipse at 80% 30%,rgba(11,11,12,.55),rgba(11,11,12,0) 75%);padding:8px 4px 12px 28px;border-radius:16px}
 .fim-cta{margin:14px 0 6px}.fim-mais{margin-top:14px;border-top:1px solid rgba(196,161,87,.35);padding-top:10px}.fim-mais>summary{cursor:pointer;font:500 13px/1.4 var(--sans);color:#0B0B0C;text-align:center;list-style:none;padding:8px 0}.fim-mais>summary::-webkit-details-marker{display:none}.fim-mais>summary::after{content:' ▾';color:#C4A157}
-#tFase .fase-bt{position:sticky;bottom:0;z-index:2;background:linear-gradient(180deg,rgba(250,248,244,0),rgba(250,248,244,.96) 28%);padding:18px 0 10px}
+#tFase .fase-bt{position:sticky;bottom:0;z-index:2;background:#FAF8F4;padding:10px 0 8px;box-shadow:0 -10px 18px -8px rgba(28,26,23,.18)}#tFase .fase-bt #bInicio{display:none}.fim-mais #bDesafia{display:none}
 .pq-l{margin:4px 0 0 18px;font:400 13px/1.45 var(--sans);color:#0B0B0C}.pq-l li{margin:4px 0}
 </style>
 <style>
@@ -2681,7 +2681,7 @@ function htmlLaudo(){try{if(J.extra)return '';var p=plDef()||{},ids=p.c||[],fim=
   +'<p class="jg-s" style="color:#EFE7DA;margin:10px 0 0"><b>Conclusão:</b> '+(fim.motivo?fim.motivo.charAt(0).toUpperCase()+fim.motivo.slice(1):'causa encontrada.')+'</p>'
   +'<p class="jg-s" style="color:#EFE7DA;margin:6px 0 0"><b>'+J.pac+'</b> '+(J.pac===1?'paciente protegido':'pacientes protegidos')+(a?' no plantão':' no expediente')+(errou?' · causa encontrada com ajuda':'')+'</p>'
   +(conta&&conta.aluno&&TEMA[ids[ids.length-1]]?'<p class="jg-s" style="color:#C4A157;margin:6px 0 0">Raciocínio do módulo '+('0'+TEMA[ids[ids.length-1]][0]).slice(-2)+' do Expert · '+TEMA[ids[ids.length-1]][1]+'</p>':'')+(invPistas().length?'<p class="jg-s" style="color:#EFE7DA;margin:6px 0 0">'+invPistas().length+' pistas reunidas no dossiê</p>':'')+'<p style="margin:12px 0 0;font:600 italic 20px/1.2 var(--serif);color:#C4A157">Foi além do botão.</p>'
-  +'<a class="btn" style="display:block;text-align:center;margin-top:14px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar o meu laudo para um colega</a></div>'}catch(e){return ''}}
+  +'<a class="sec" style="display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;text-decoration:none;color:#C4A157;border:1px solid #C4A157;border-radius:8px;background:transparent" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Enviar o meu laudo para um colega</a></div>'}catch(e){return ''}}
 function faseFeita(){J.campoDentro=null;J.pausa=true;hud(false);$('#nbAv').classList.remove('on');tiraNpcsEsc();fechaFone();removeMarcador();J.alvo=null;J.cronOn=false;$('#cron').classList.remove('on');J.escritorio=false;salva();motorSom(0,false);
  var f=FASE[J.trilha],outro=J.trilha==='analista'?'assessoria':'analista',foco=LUG[J.trilha==='analista'?{P:'vitta',M:'express',G:'aurora'}[porteAtual()]:lugCli()],q=quadra(foco.bx,foco.bz);
  carrega('cidade');luz('tarde');if(jogador)jogador.visible=false;J.camModo='orbita';J.orbC={x:q.cx,z:q.cz,r:120,h:48,ly:14};J.orb=1.15;J.min=18*60;
@@ -3739,7 +3739,7 @@ function ajudaUsa(k){var d=DS.d,c=$('#desC'),bs=$$('.opt',c),bt=$('#dOk'),err=[]
  bs.forEach(function(b,i){if(i!==d.certa&&i!==DS.esc)err.push(i)});var fora=k==='gestao'?err:[err[Math.floor(Math.random()*err.length)]];
  bs.forEach(function(b,i){b.setAttribute('aria-pressed','false');if(i===DS.esc||fora.indexOf(i)>=0){b.classList.add('fora');b.disabled=true}});
  $('#dOpts').classList.remove('trava');DS.esc=-1;
- var ce=eqAj()[0],q=k==='chamado'?['AC','Assessoria científica','Recebi seu chamado. Essa aqui eu descartaria.']:(k==='colega'?['CE','Colega mais experiente',(function(){try{var P0=d.pistas||d.perguntas,kp=(d.chaveP||d.chave||[])[0];return P0&&P0[kp]?'Essa eu não faria. Repara em “'+P0[kp][0].replace(/\?$/,'')+'”: é ali que está a resposta.':'Essa eu não faria.'}catch(e){return 'Essa eu não faria.'}})()]:(k==='equipe'&&ce?[iniNome(ce.nome),primeiroNome(ce.nome)+' · sua equipe','Olha, essa aqui eu descartaria.']:['GE','Gestão','Vai por esse caminho.']));
+ var ce=eqAj()[0],q=k==='chamado'?['AC','Assessoria científica','Recebi seu chamado. Essa aqui eu descartaria.']:(k==='colega'?['CE','Colega mais experiente',(function(){try{var P0=d.pistas||d.perguntas,kp=(d.chaveP||d.chave||[])[0];return P0&&P0[kp]?'Essa eu não faria. Olha de novo a pista '+P0[kp][0].replace(/\?$/,'').toLowerCase()+': é ali que está a resposta.':'Essa eu não faria.'}catch(e){return 'Essa eu não faria.'}})()]:(k==='equipe'&&ce?[iniNome(ce.nome),primeiroNome(ce.nome)+' · sua equipe','Olha, essa aqui eu descartaria.']:['GE','Gestão','Vai por esse caminho.']));
  $('#dFb').innerHTML='<div class="cli aj-m"><span class="av-c">'+q[0]+'</span><div><b>'+q[1]+'</b><p>“'+q[2]+'”</p></div></div>';
  bt.style.display='';bt.disabled=true;bt.textContent=d.cli?'Responder ao cliente':'Confirmar';bt.onclick=function(){confirma()};
  if(k==='gestao'){var cb=bs[d.certa];cb.classList.add('aponta');cb.setAttribute('aria-pressed','true');DS.esc=d.certa;bt.disabled=false}
