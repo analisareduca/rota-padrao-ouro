@@ -3586,6 +3586,9 @@ function dueloFim(){var x=DU.x,d=DU.d,ok=DU.esc===d.certa,nm=esc(pnome(x.n)||'Se
  $('#duFb').innerHTML=fb;$('#duOk').textContent='Continuar';$('#duOk').disabled=false;
  $('#duVolta').onclick=function(){SFX.toque();convida(msg+'\n'+linkEquipe(),'duelo_resposta','Respondeu ao colega do duelo')};
  setTimeout(function(){$('#duFb').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
+/* 08/dez/2026: quem chega pelo link do duelo vê, já no cadastro, quem chamou e qual é o caso */
+(function(){try{var x=LS.get('rpo3.duelo',null),k=$('#cadK');if(!x||!x.id||!D[x.id]||!k||$('#duCad'))return;var nm=esc(pnome(x.n)||'Um colega'),tt=String(D[x.id].titulo||'').replace(/<[^>]+>/g,'');
+ k.insertAdjacentHTML('beforebegin','<div id="duCad" style="margin:0 0 14px;padding:14px 16px;border-radius:12px;background:#1C1A17;color:#FAF8F4;border:1px solid rgba(196,161,87,.5);text-align:center"><p class="kx" style="color:#C4A157;margin:0">'+(x.m==='a'?'Pedido de ajuda':'Duelo')+'</p><p style="margin:4px 0 0;font:600 20px/1.25 var(--serif)">'+nm+(x.m==='a'?' pediu a sua <em style="color:#C4A157">ajuda</em>':' desafiou <em style="color:#C4A157">você</em>')+'</p><p style="margin:6px 0 0;font-size:13.5px;line-height:1.45;color:#EFE7DA">Caso: '+esc(tt)+'. Crie o seu crachá e responda o mesmo caso. O placar sai lado a lado.</p></div>')}catch(e){}})();
 var mostra0=mostra;mostra=function(id){if((id==='tPers'||id==='tTitulo')&&!DU){var x=dueloPendente();if(x){duelo(x,id);return}}mostra0(id)};
 /* ===== primeiro caso antes do cadastro (29/nov/2026): quem chega novo joga 1 caso real (o mesmo da animação da página de entrada) e só depois cria o crachá.
    Quem joga e sai sem se cadastrar, ao voltar no mesmo aparelho, vê que o plantão ainda está esperando. ===== */
