@@ -2041,7 +2041,7 @@ function ev(tipo,det){if(!conta||EMTESTE)return;if(window.rpoPush)try{rpoPush.ev
 function habNome(id){var k=HAB_DE[id]||'',r=null;for(var i=0;i<HAB.length;i++)if(HAB[i][0]===k)r=HAB[i];if(r)return r[1];var t=TEMA[id];return t?t[1]:''}
 /* ao fechar ou trocar de aplicativo, manda o que faltou */
 function despedida(){if(!conta||!conta.tk||!SRV.on)return;try{
- if(J.tela==='jogo'&&J.trilha&&!J.fimOk&&!J.extra)ev('saiu_no_meio',(J.trilha==='analista'?'Saiu no meio do plantão':'Saiu no meio do expediente')+' · desafio '+((J.passo||0)+1));
+ if(J.tela==='jogo'&&J.trilha&&!J.fimOk&&!J.extra)ev('saiu_no_meio',(J.trilha==='analista'?'Saiu no meio do plantão':'Saiu no meio do expediente')+' · desafio '+((J.passo||0)+1)+' · '+Math.round(performance.now()/1000)+'s aberto'+(J.pausa?' · pausado':'')+(document.querySelector('.on[id^="t"],#fone.on,#tDes.on')?' · tela '+document.querySelector('.on[id^="t"],#fone.on,#tDes.on').id:''));
  var base={acao:'sincroniza',v:2,tk:conta.tk,rev:conta.rev||0,res:resumoServ(),ev:SRV.ev.slice(0,80)},comEst=SRV.sujo,corpo=JSON.stringify(Object.assign({estado:comEst?contaParaServidor():''},base));
  if(corpo.length>60000){comEst=false;corpo=JSON.stringify(Object.assign({estado:''},base))}
  var ok=false;try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(API_URL,new Blob([corpo],{type:'text/plain;charset=UTF-8'})))}catch(e){}
@@ -2049,6 +2049,12 @@ function despedida(){if(!conta||!conta.tk||!SRV.on)return;try{
  SRV.ev.splice(0,80);if(comEst)SRV.sujo=false}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')despedida()});
 window.addEventListener('pagehide',despedida);
+/* 9/dez/2026: registra erros e a perda do 3D (celular com pouca memória), para investigar quem trava no meio do plantão; se o 3D voltar, recarrega sem perder o progresso */
+(function(){var n=0;function lg(t){if(n++>=6)return;try{ev('erro_jogo',String(t).slice(0,190))}catch(e){}}
+ window.addEventListener('error',function(e){lg((e.message||'erro')+' @'+(e.lineno||0)+':'+(e.colno||0))});
+ window.addEventListener('unhandledrejection',function(e){var r=e.reason;lg('promessa: '+((r&&r.message)||r))});
+ try{var g=document.getElementById('gl');g.addEventListener('webglcontextlost',function(e){e.preventDefault();lg('3D perdido · '+Math.round(performance.now()/1000)+'s');try{syncAgenda(300)}catch(x){}},false);g.addEventListener('webglcontextrestored',function(){lg('3D voltou');try{salva()}catch(x){}setTimeout(function(){location.reload()},400)},false)}catch(e){}
+})();
 /* quem abre o jogo (mesmo sem conta) conta no funil da semana, sem dado pessoal: só um número aleatório deste aparelho */
 function abriuJogo(){var ap=LS.get('rpo3.ap',null);if(!ap){ap=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);LS.set('rpo3.ap',ap)}if(!SRV.on)return;/* 29/nov/2026: quem abre o convite de um colega conta para quem convidou (1 vez por aparelho) */var cv='',kc=window.RPO_CONV;if(kc&&kc!==(conta&&conta.codigo)&&!LS.get('rpo3.convAb.'+kc,0)){cv=' · conv:'+kc;LS.set('rpo3.convAb.'+kc,1)}try{api('eventos',{ap:ap,tk:(conta&&conta.tk)||'',ev:[[Date.now(),'abriu','ap:'+ap+' · '+origemDe()+' · '+uaCurto()+cv,'','']]}).catch(function(){})}catch(e){}}
 /* crachá: primeiro nome e último sobrenome (28/nov/2026). "da", "de", "dos" ficam de fora; "Filho", "Júnior" e "Neto" ficam junto */
