@@ -789,9 +789,9 @@ function emailTrava_(para, v, tri, pl, des, exemplo) {
 function amostraTrava() { var v = aba_('Jogadores').getRange(2, 1, 1, COLS.length).getValues()[0].slice(); v[C.id] = 'EXEMPLO'; v[C.nome] = v[C.nomeJogo] = 'Maria Exemplo'; emailTrava_('', v, 'analista', 6, 3, true); }
 /* 9/dez/2026: ranking da Turma por módulo do Expert (acertos nos últimos 30 dias, só alunos). Os temas do jogo entram no módulo pelo HAB_MOD_. */
 function rankModulos_() {
-  var cc = CacheService.getScriptCache(), hit = cc.get('rankMod2'); if (hit) return JSON.parse(hit);
+  var cc = CacheService.getScriptCache(), hit = cc.get('rankMod3'); if (hit) return JSON.parse(hit);
   var J = aba_('Jogadores'), n = J.getLastRow() - 1, V = n > 0 ? J.getRange(2, 1, n, COLS.length).getValues() : [], A = alunos_(), nome = {};
-  V.forEach(function (v) { if (ehTeste_(v)) return; if (v[C.al] === 'Sim' || A[String(v[C.email]).trim().toLowerCase()]) var sn = String(v[C.nome] || '').trim().split(/\s+/), ini = sn.length > 1 ? ' ' + sn[sn.length - 1].charAt(0).toUpperCase() + '.' : ''; nome[String(v[C.id])] = nomeCracha_(v[C.nomeJogo] || v[C.nome]).split(' ')[0] + ini; });
+  V.forEach(function (v) { if (ehTeste_(v)) return; if (!(v[C.al] === 'Sim' || A[String(v[C.email]).trim().toLowerCase()])) return; var sn = String(v[C.nome] || '').trim().split(/\s+/), ini = sn.length > 1 ? ' ' + sn[sn.length - 1].charAt(0).toUpperCase() + '.' : ''; nome[String(v[C.id])] = nomeCracha_(v[C.nomeJogo] || v[C.nome]).split(' ')[0] + ini; });
   var E = aba_('Eventos'), ne = E.getLastRow() - 1, lim = Date.now() - 30 * DIA_, S = {};
   if (ne > 0) E.getRange(Math.max(2, ne - 8000), 1, Math.min(ne, 8001), 4).getValues().forEach(function (e) {
     if (e[2] !== 'decisao' || !(e[0] instanceof Date) || e[0].getTime() < lim) return; var id = String(e[1]); if (!nome[id]) return;
@@ -803,7 +803,7 @@ function rankModulos_() {
     var m = S[mod] || {}, ids = Object.keys(m).sort(function (a, b) { return (m[b].a - m[a].a) || (m[b].a / m[b].t - m[a].a / m[a].t); });
     return { m: mod, h: H[mod], ids: ids, r: ids.map(function (id) { return { n: nome[id], a: m[id].a, p: Math.round(100 * m[id].a / m[id].t) }; }) };
   });
-  cc.put('rankMod2', JSON.stringify(out), 600); return out;
+  cc.put('rankMod3', JSON.stringify(out), 600); return out;
 }
 
 /* 9/dez/2026: e-mail mensal do mural da Turma (alunos que jogam), no 1º dia útil do mês às 19h: pódio do mês, líderes por módulo, casos enviados e caso mestre */
