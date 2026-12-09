@@ -1421,7 +1421,7 @@ function motorSom(v,ligado){var a=AC;if(!a||!som){if(motor){motor.g.gain.value=0
 
 /* ===== 3D: base ===== */
 var cv=$('#gl'),R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-var MOBILE=Math.min(window.innerWidth,window.innerHeight)<700;
+var MOBILE=Math.min(window.innerWidth,window.innerHeight)<700;/* 9/dez/2026: celular com 4 GB ou menos (Android informa; iPhone não muda nada) */var MEM_BAIXA=MOBILE&&(navigator.deviceMemory||8)<=4;window.AV_MENOR=function(id){if(!MEM_BAIXA)return false;try{return id!==avEscolhido('analista')&&id!==avEscolhido('assessoria')}catch(e){return true}};
 R.setPixelRatio(Math.min(window.devicePixelRatio||1,MOBILE?1.5:1.75));
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 var LEVE_ON=false,LEVE_USER=null;try{var lv=localStorage.getItem('rpo3.leve');LEVE_USER=lv===null?null:lv==='1'}catch(e){}
@@ -1757,7 +1757,7 @@ function avEscolhido(t){var a=conta&&conta.av&&conta.av[t],sx=(conta&&conta.sexo
  var o=conta&&conta.av&&conta.av[t==='analista'?'assessoria':'analista'];if(o&&todosAv(t).indexOf(parAv(o))>=0)return parAv(o);   /* a mesma pessoa nos dois caminhos */
  return AVS[t][sx][0]}
 function npcsLab(){var esc=pessoaAv(avEscolhido('analista'));return NPC_LAB.filter(function(id){return pessoaAv(id)!==esc}).slice(0,4)}
-function preAv(t){if(!REAL)return;carregaAv(avEscolhido(t),function(){});if(t==='analista')npcsLab().forEach(function(id){carregaAv(id,function(){})});else{carregaAv(parAv(avEscolhido(t)),function(){});NPC_ESC.forEach(function(id){carregaAv(id,function(){})})}}
+function preAv(t){if(!REAL)return;carregaAv(avEscolhido(t),function(){});if(MEM_BAIXA)return;if(t==='analista')npcsLab().forEach(function(id){carregaAv(id,function(){})});else{carregaAv(parAv(avEscolhido(t)),function(){});NPC_ESC.forEach(function(id){carregaAv(id,function(){})})}}
 function texAv(o,srgb){var e=srgb?T.sRGBEncoding:T.LinearEncoding;o.traverse(function(n){if(!n.isMesh)return;(Array.isArray(n.material)?n.material:[n.material]).forEach(function(m){if(m.map&&m.map.encoding!==e){m.map.encoding=e;m.needsUpdate=true}})})}
 function modoReal(on){R.toneMapping=on?T.ACESFilmicToneMapping:T.NoToneMapping;R.toneMappingExposure=on?(J.mundo&&J.mundo.nome==='lab'?.8:.86):1;R.outputEncoding=on?T.sRGBEncoding:T.LinearEncoding;cena.environment=on&&J.mundo&&J.mundo.env||null;
  var c=sol.shadow.camera;if(on){c.left=-10;c.right=10;c.top=11;c.bottom=-11;c.near=1;c.far=32;sol.shadow.bias=-.00025;sol.shadow.normalBias=.02}else{c.left=-70;c.right=70;c.top=70;c.bottom=-70;c.near=1;c.far=420;sol.shadow.bias=-.0006;sol.shadow.normalBias=0}c.updateProjectionMatrix()}
@@ -1774,7 +1774,7 @@ function povoaAv(){if(povoaAv.feito||!REAL||!MUNDOS.cidade)return;povoaAv.feito=
   if(P.x!=null){A.root.position.set(q.cx+P.x,0,z);A.root.rotation.y=P.ang;peds.push({m:A.root,parado:true,t:r()*9})}
   else{var seg={z:z,a:q.cx+P.a,b:q.cx+P.b,hor:true};peds.push({m:A.root,seg:seg,s:seg.a+r()*(seg.b-seg.a),dir:r()<.5?1:-1,v:1.05+r()*.35})}})})}
 /* prepara o laboratório e os avatares enquanto a pessoa faz o cadastro */
-function aquece(){if(aquece.feito||!REAL)return;aquece.feito=true;setTimeout(function(){preAv('analista');setTimeout(function(){if(!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}setTimeout(function(){temLabK('P')},2500)},1500)},300)}
+function aquece(){if(aquece.feito||!REAL)return;aquece.feito=true;setTimeout(function(){preAv('analista');setTimeout(function(){if(MEM_BAIXA){try{temLabK(porteAtual())}catch(e){}return}if(!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}setTimeout(function(){temLabK('P')},2500)},1500)},300)}
 function fovBase(){return J.mundo&&J.mundo.real?(window.innerWidth<window.innerHeight?64:50):FOVB}
 
 /* ===== estado do jogo ===== */
@@ -2209,7 +2209,7 @@ function st(id,o,y){var e=document.getElementById(id);e.style.opacity=o<.002?'0'
 function somIntro(f){if(AC&&AC.state==='running'&&som)f()}
 function introInicia(){musica('intro','luz');CI.on=true;CI.t=0;CI.i=-1;CI.som=-1;CI.mundo=null;$$('.tela').forEach(function(t){t.classList.remove('on')});J.tela='intro';hud(false);J.camModo='intro';cv.style.transition='none';$('#intro').classList.add('on');
  /* o laboratório e os personagens das cenas carregam enquanto a cidade aparece */
- if(REAL){setTimeout(function(){if(!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}},350);
+ if(REAL){setTimeout(function(){if(!MEM_BAIXA&&!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}},350);
   var poe=function(){if(CI.on&&CI.mundo==='lab'){poeNpcs();introSomb()}};
   var L=npcsLab();carregaAv(L[2],function(){poe();carregaAv(V2.id,function(){});L.forEach(function(id){carregaAv(id,poe)})})}}
 /* os vilões aparecem como sombra: não são uma pessoa, são o que qualquer profissional pode virar */
@@ -2265,7 +2265,9 @@ $('#inPular').addEventListener('click',function(e){e.stopPropagation();ac();if(H
 function irTitulo(){limpa();J.pausa=true;hud(false);carrega('cidade');luz('tarde');if(jogador)jogador.visible=false;J.camModo='orbita';J.orbC={x:0,z:20,r:370,h:105,ly:24};mostra('tTitulo');abertura(2)}
 
 /* ===== mundo, jogador e carro ===== */
-function carrega(nome){if(!MUNDOS[nome]){MUNDOS[nome]=nome==='cidade'?mundoCidade():(nome==='faculdade'&&window.FACULDADE)?window.FACULDADE(THREE,R):(nome==='labP'?labPorte('P'):(nome==='labM'?labPorte('M'):(REAL?labReal():mundoLab())));if(nome==='cidade')povoa(MUNDOS[nome]);cena.add(MUNDOS[nome].G)}
+/* 9/dez/2026: em celular com pouca memória, ao trocar de laboratório, apaga da memória o laboratório anterior (ele é montado de novo se precisar) */
+function soltaLabs(nome){if(!MEM_BAIXA)return;['labP','labM','lab'].forEach(function(k){var M=MUNDOS[k];if(k===nome||!M)return;var avs=[];M.G.traverse(function(o){if(o!==M.G&&(o.userData&&o.userData.av||o===jogador))avs.push(o)});avs.forEach(function(o){if(o.parent)o.parent.remove(o)});cena.remove(M.G);M.G.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){for(var q in m){var v=m[q];if(v&&v.isTexture)v.dispose()}m.dispose()})});delete MUNDOS[k];if(J.comp)delete J.comp[k]})}
+function carrega(nome){soltaLabs(nome);if(!MUNDOS[nome]){MUNDOS[nome]=nome==='cidade'?mundoCidade():(nome==='faculdade'&&window.FACULDADE)?window.FACULDADE(THREE,R):(nome==='labP'?labPorte('P'):(nome==='labM'?labPorte('M'):(REAL?labReal():mundoLab())));if(nome==='cidade')povoa(MUNDOS[nome]);cena.add(MUNDOS[nome].G)}
  Object.keys(MUNDOS).forEach(function(k){MUNDOS[k].G.visible=k===nome});J.mundo=MUNDOS[nome];luz(J.mundo.nome==='lab'?(J.mundo.real?'labReal':'lab'):(nome==='escritorio'?'escritorio':'dia'));modoReal(!!J.mundo.real);document.body.classList.toggle('na-mesa',nome==='escritorio');visualLab()}
 /* ===== visual rodada 1 (aprovada em 23/nov/2026): só nos laboratórios realistas ===== */
 function visualLab(){var M=J.mundo,lab=!!(M&&M.real&&M.nome==='lab');document.body.classList.toggle('vin',lab&&GRAF!=='leve');if(!lab)return;
@@ -2416,7 +2418,7 @@ function porta(n){var l=LUG[n],q=quadra(l.bx,l.bz);return{x:q.cx,z:l.lado>0?q.z1
 function vaga(n){var l=LUG[n],q=quadra(l.bx,l.bz);return{x:q.cx,z:l.lado>0?q.z1+5:q.z0-5}}
 function estaciona(){var q=quadra(LUG.escritorio.bx,LUG.escritorio.bz);montaCarro();carroJ.visible=true;CAR.x=q.cx+9;CAR.z=q.z1+1.1;CAR.ang=Math.PI/2;CAR.v=0;carroJ.position.set(CAR.x,0,CAR.z);carroJ.rotation.y=CAR.ang}
 function limpa(){J.campoDentro=null;supLimpa();J.cronOn=false;$('#cron').classList.remove('on');J.espera=-1;J.escritorio=false;fechaFone();removeMarcador();J.alvo=null;cv.classList.remove('cinza');motorSom(0,false);clearTimeout(grande.tm);$('#grande').classList.remove('on');cine(false);if(TB&&TB.int)clearInterval(TB.int);clearTimeout(J.tmCine);clearTimeout(J.tmSms);clearTimeout(J.tmFim);clearTimeout(J.tmEq);J.fonePose=false;if(J.eq)J.eq.cb=null;document.body.classList.remove('zoom')}
-function comeca(t){limpa();J.trilha=t;var f=FASE[t],ids=!REAL?[]:(f.mundo==='lab'?[avEscolhido(t)].concat(npcsLab(),querHistoria(t)?[parAv(avEscolhido(t))]:[]):[avEscolhido(t),parAv(avEscolhido(t))]);   /* na assessoria, já carrega o jaleco da visita ao cliente */
+function comeca(t){limpa();J.trilha=t;var f=FASE[t],ids=!REAL?[]:(f.mundo==='lab'?[avEscolhido(t)].concat(MEM_BAIXA?[]:npcsLab(),querHistoria(t)?[parAv(avEscolhido(t))]:[]):[avEscolhido(t),parAv(avEscolhido(t))]);   /* na assessoria, já carrega o jaleco da visita ao cliente */
  var mk=f.mundo==='lab'?labDaVez():f.mundo,falta=ids.filter(function(id){return !(id in AVA)}),novo=REAL&&!J.comp[mk];
  if(!falta.length&&!novo){comeca2(t);return}
  mostra(null);hud(false);$('#carregaT').textContent=f.mundo==='lab'?'Preparando o laboratório…':'Preparando o seu avatar…';$('#carrega').classList.remove('some');
@@ -2426,7 +2428,7 @@ function comeca2(t){clearTimeout(J.tmAv);if(conta&&conta.ultT!==t){conta.ultT=t;
  if(!cont){J.passo=0;J.pac=0;J.erros=0;J.desvio=0;J.lumaFeitas=0;J.min=f.hora;J.errLog=[];J.cartao=false;J.seq=0}else{J.passo=pr.passo;J.seq=pr.seq||0;J.pac=pr.pac||0;J.erros=pr.erros||0;J.desvio=pr.desvio||0;J.lumaFeitas=pr.lumaFeitas||0;J.min=pr.min||f.hora;J.errLog=pr.errLog||[];J.cartao=!!pr.cartao}
  var mk=f.mundo==='lab'?labDaVez():f.mundo;carrega(mk);J.passos=montaPassos(t);/* se uma atualização mudou o plantão, continua do ponto mais próximo, sem zerar */if(J.passo>=J.passos.length)J.passo=Math.max(0,J.passos.length-1);montaJogador(t);J.modo='pe';J.posAnt=posicao(placarRank());
  if(t==='assessoria'&&conta&&conta.transf&&!conta.transf.avisado){conta.transf.avisado=1;salvaConta(conta);var pe=J.posAnt,nn=meusPac();setTimeout(function(){toast('Ranking da assessoria','<b>Você entrou em '+ord(pe)+' lugar</b>',nn?(nn===1?'Com o seu paciente protegido no laboratório.':'Com os seus '+nn+' pacientes protegidos no laboratório.'):'Com tudo o que você conquistou no laboratório.',5600)},2600)}
- if(t==='analista'){if(J.mundo.real){EU.x=J.mundo.ini.x;EU.z=J.mundo.ini.z;poeNpcs()}else{EU.x=0;EU.z=30}EU.ang=Math.PI;if(carroJ)carroJ.visible=false}
+ if(t==='analista'){if(J.mundo.real){EU.x=J.mundo.ini.x;EU.z=J.mundo.ini.z;poeNpcs();if(MEM_BAIXA){var fN=npcsLab().filter(function(id){return !(id in AVA)}),nN=fN.length;fN.forEach(function(id){carregaAv(id,function(){if(--nN<=0&&J.mundo&&J.mundo.real&&J.mundo.nome==='lab'&&J.trilha==='analista')poeNpcs()})})}}else{EU.x=0;EU.z=30}EU.ang=Math.PI;if(carroJ)carroJ.visible=false}
  else{var q=quadra(LUG.escritorio.bx,LUG.escritorio.bz);EU.x=q.cx-13;EU.z=q.z1-2.5;EU.ang=Math.PI/2;estaciona();povoaAv()}
  jogador.visible=true;jogador.position.set(EU.x,0,EU.z);jogador.rotation.y=EU.ang;J.yaw=EU.ang;J.salto=true;
  if(REAL&&!J.comp[mk]){J.comp[mk]=true;try{R.compile(cena,cam)}catch(e){}}

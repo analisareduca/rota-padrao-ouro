@@ -48,7 +48,10 @@ function carrega(id,base,cb){var c=cache[id];if(c){if(c.A||c.erro)cb(c.A||null);
  c=cache[id]={cbs:[cb],A:null};var plano=!!window.AV_PLANO,pref=PREF[id],dir=plano?base+id+'__':base+id+'/',man=new T.LoadingManager(),tl=new T.TextureLoader(man),pronto=null;   /* no site, os arquivos de cada avatar ficam numa pasta só: av/ASS_F01__head.jpg */
  function fim(A){var l=c.cbs;c.cbs=[];l.forEach(function(f){f(A)})}
  function falha(e){c.erro=e||true;fim(null)}
- function tx(f,srgb){var t=tl.load(f);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
+ /* 9/dez/2026: em celular com pouca memória, os colegas (não o avatar de quem joga) usam a textura com metade do lado: 4x menos memória, sem diferença visível no tamanho em que aparecem */
+ var menor=!!(window.AV_MENOR&&window.AV_MENOR(id));
+ function encolhe(t){var im=t.image;if(!im||!(im.width>512))return;try{var c=document.createElement('canvas');c.width=Math.round(im.width/2);c.height=Math.round(im.height/2);c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.image=c;t.needsUpdate=true}catch(e){}}
+ function tx(f,srgb){var t=tl.load(f,menor?encolhe:undefined);if(srgb)t.encoding=T.sRGBEncoding;t.anisotropy=4;return t}
  man.onLoad=function(){if(pronto)pronto()};
  new T.FileLoader().setResponseType('json').load(plano?base+id+'.json':dir+id+'.json',function(J){try{
   var r=reconstroi(J),M={},X=J.tex||{};function arq(k,padrao){return X[k]?base+(plano?X[k].replace('/','__'):X[k]):dir+pref+padrao}
