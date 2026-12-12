@@ -2940,7 +2940,7 @@ function equipeAtiva(T){if(!T||!conta||(J.tela==='jogo'&&!J.pausa))return;var d=
  conta.eqAv=k}
 function convida(txt,tipo,det){reg(tipo||'convidou',det||'Abriu o convite para colegas',true);try{if(navigator.share){navigator.share({text:txt}).catch(function(){});return}}catch(e){}try{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(txt)}}   /* o nome só entra na mensagem, não fica guardado */
 function ligaCopia(el){ligaNome(el);ligaAbas(el);ligaEqNome(el);var b=el.querySelector('[data-copia]');if(b)b.onclick=function(){SFX.toque();var l=linkEquipe(),ok=function(){b.textContent='Link copiado'};try{navigator.clipboard.writeText(l).then(ok,function(){prompt('Copie o seu link:',l)})}catch(e){prompt('Copie o seu link:',l)}}}
-function equipe(){var e=$('#fEq');if(!conta){e.innerHTML='';e.style.display='none';return}e.style.display='';e.innerHTML=htmlEquipe(true);ligaCopia(e)}
+function equipe(){var e=$('#fEq');if(!e)return;if(!conta){e.innerHTML='';e.style.display='none';return}e.style.display='';e.innerHTML=htmlEquipe(true);ligaCopia(e)}
 function abreEquipe(){if(!conta)return;if(SRV.on&&Date.now()-SRV.ult>45000)sincroniza(true);var volta=J.tela,pausaAntes=J.pausa;J.pausa=true;var c=$('#eqC');c.innerHTML=htmlEquipe(false)+'<button class="link" type="button" id="eqVolta">'+(volta==='tPausa'?'Voltar':'Voltar ao jogo')+'</button>';ligaCopia(c);mostra('tEq');$('#tEq').scrollTop=0;
  $('#eqVolta').onclick=function(){SFX.toque();rankPainel();if(volta==='tPausa')mostra('tPausa');else{mostra(null);J.pausa=pausaAntes&&pausaBase()}}}
 $('#hRank').addEventListener('click',function(){if(J.tela!=='jogo'||J.cineOn)return;SFX.toque();abreEquipe()});
@@ -4292,7 +4292,7 @@ function storiesInicia(o){storiesPara();var S={o:o,blob:null,png:null,pngUrl:''}
    S.rec.start(500);o.bt.textContent='Preparando o vídeo…';setTimeout(function(){try{if(S.rec.state!=='inactive')S.rec.stop()}catch(e){}},DUR_STO*1000+150)}catch(e){S.rec=null;storiesPronto(S)}})}
 function storiesPronto(S){var bt=S.o.bt;bt.disabled=false;bt.textContent='Postar nos Stories';bt.onclick=function(ev){if(ev)ev.stopPropagation();SFX.toque();storiesPosta(S)}}
 function storiesImg(S){if(!S.pngUrl||!S.cv||S.cv.tagName==='IMG')return;S.parou=true;if(S.raf)cancelAnimationFrame(S.raf);var im=new Image();im.className='cap-img';im.alt='Cartão para o Stories';im.src=S.pngUrl;S.cv.replaceWith(im);S.cv=im}
-function storiesAviso(S,salvar,video){var el=S.o.el;if(!el)return;el.textContent=(salvar?'Toque e segure a imagem para salvar no celular e postar nos Stories. ':'')+S.o.fim(video);el.hidden=false;try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+function storiesAviso(S,salvar,video){var el=S.o.el;if(!el)return;el.textContent=(salvar?'Toque e segure a imagem para salvar no celular e postar nos Stories. ':'')+(typeof S.o.fim==='function'?S.o.fim(video):'');el.hidden=false;try{el.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
 function storiesPosta(S){var o=S.o;reg('stories',o.reg+(S.blob?' · vídeo':' · imagem'),true);if(conta&&o.reg&&conta.stoPremio!==o.reg){conta.stoPremio=o.reg;conta.expl=(conta.expl||0)+3;salvaConta(conta);setTimeout(function(){toast('Stories','<b>+3 revelações</b>','Marque @analisar.educa: toda semana repostamos os melhores resultados.',6000)},1200)}try{navigator.clipboard.writeText(linkEquipe()).catch(function(){})}catch(e){}
  var arq=function(bl,ext,tp){try{return new File([bl],o.nome+'.'+ext,{type:tp})}catch(e){return null}},pode=function(f){try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
  var falha=function(e){if(e&&e.name==='AbortError')return;storiesImg(S);storiesAviso(S,true,false)};
@@ -4479,7 +4479,7 @@ function confete(){var c=document.createElement('canvas');c.className='confete';
  (function f(){var t=Date.now()-t0;x.clearRect(0,0,W,H);P.forEach(function(p){p.y+=p.v;p.x+=Math.sin((t/300)+p.a)*1.2;x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/2800);x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(t<2800)requestAnimationFrame(f);else c.remove()})()}
 
 /* ===== 11/dez/2026: alunos do Expert pedem o estudo detalhado de qualquer caso por e-mail, inclusive dos que acertaram ===== */
-window.explMail=explMail;
+window.explMail=explMail;window.rkPlano=rkPlano;
 function estudoTem(id){return !!(conta&&conta.aluno&&conta.tk&&EXPL[id])}
 function estudoBt(id,i){return '<button class="btn fb-envia" type="button" onclick="explMail(this,\''+id+'\','+(i==null?-1:i)+')">Receber o estudo detalhado do caso por e-mail</button><p class="fb-mail">Com as referências bibliográficas, os artigos científicos e a dica para a prática.</p>'}
 function estudoChip(id,i){try{if(!estudoTem(id))return;var c=$('#estChip');if(!c){c=document.createElement('div');c.id='estChip';c.setAttribute('role','status');document.body.appendChild(c)}clearTimeout(c._t);
