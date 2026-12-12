@@ -3312,15 +3312,20 @@ function canecaHtml_(d, J, dias, n, antes) {
   if (p) {
     var mov = '';
     if (antes) { var dlt = antes - p.pos; mov = dlt > 0 ? ' Desde o último e-mail, você subiu <b style="color:#FAF8F4;font-weight:500">' + dlt + (dlt > 1 ? ' posições' : ' posição') + '</b>.' : dlt < 0 ? ' Desde o último e-mail, você caiu ' + (-dlt) + (dlt < -1 ? ' posições' : ' posição') + ': dá para recuperar.' : ' Desde o último e-mail, você se manteve no ' + p.pos + 'º lugar.'; }
-    lead = ola + quando + (p.pos === 1 ? ', e você está em <b style="color:#FAF8F4;font-weight:500">1º lugar</b> na disputa pela caneca do Expert em Assessoria Científica 360°.' : ', e a caneca do Expert em Assessoria Científica 360° vai para quem estiver em <b style="color:#FAF8F4;font-weight:500">1º lugar</b> nesse dia.') + mov;
+    lead = ola + quando + (p.pos === 1 ? ', e você está em <b style="color:#FAF8F4;font-weight:500">1º lugar</b> na disputa pela caneca do Expert em Assessoria Científica 360°. Agora o jogo é se manter na frente até lá.' : ', e a caneca do Expert em Assessoria Científica 360° vai para quem estiver em <b style="color:#FAF8F4;font-weight:500">1º lugar</b> nesse dia.') + mov;
     var gap = p.pos === 1 ? (J[1] ? canecaMil_(p.pac - J[1].pac) + ' pacientes à frente do 2º lugar' : '') : canecaMil_(J[0].pac - p.pac) + ' pacientes até o 1º lugar';
     topo = box('SUA POSIÇÃO HOJE', '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="50%" style="' + FJ + ';color:#FAF8F4;font-size:40px;font-weight:500;line-height:1">' + p.pos + 'º<div style="font-size:14px;font-weight:400;color:#EFE7DA;margin-top:6px">lugar</div></td><td width="50%" style="' + FJ + ';color:#FAF8F4;font-size:40px;font-weight:500;line-height:1">' + canecaMil_(p.pac) + '<div style="font-size:14px;font-weight:400;color:#EFE7DA;margin-top:6px">pacientes protegidos</div></td></tr></table><p style="margin:14px 0 0;font-size:15px">' + gap + '</p>') + (p.pos > 3 ? podio : '');
     var pt = p.tr === 'Assessoria' ? 'expediente' : 'plantão', pin = p.pi.split('|')[1];
-    if (p.pos === 1) dicas.push(['Proteja a liderança', 'A diferença pode virar em um dia. ' + (pin ? 'Termine o ' + pt + ' ' + pin + ' que você começou.' : 'Siga para o próximo ' + pt + '.')]);
+    if (p.pos === 1) dicas.push(['Proteja a liderança', 'Quem está atrás joga para tirar a caneca de você, e a diferença pode virar em um dia. ' + (pin ? 'Termine o ' + pt + ' ' + pin + ' que você começou.' : 'Siga para o próximo ' + pt + '.')]);
     else { var a = J[p.pos - 2]; dicas.push(['Suba um degrau de cada vez', 'Faltam ' + canecaMil_(a.pac - p.pac + 1) + ' pacientes para você passar o ' + (p.pos - 1) + 'º lugar. ' + (pin ? 'Continue o ' + pt + ' ' + pin + ', que já está aberto.' : 'O seu próximo ' + pt + ' já está liberado.')]); }
     if (p.tema) dicas.push(['O tema que mais te custou pacientes', p.tema + '. ' + (CANECA_TEMA_[p.tema] || 'Confira todas as pistas antes de decidir.') + ' Um erro a menos é um paciente a mais.']);
     dicas.push(p.eq > 0 ? ['Faça a sua equipe crescer', 'A sua equipe já tem ' + p.eq + (p.eq > 1 ? ' colegas' : ' colega') + '. Cada novo colega que entra vale 1 dica extra e 2 pistas reveladas para os casos difíceis.'] : ['Traga colegas para a sua equipe', 'Toque em “Convidar colegas” no jogo. Cada colega que entra vale 1 dica extra e 2 pistas reveladas para os casos difíceis, e vocês passam a se ver no ranking entre colegas.']);
     dicas.push(CANECA_EXTRA_[n % CANECA_EXTRA_.length]);
+    if (p.pos === 1) dicas = dicas.map(function (x, i) {   /* 12/dez/2026: para o 1º lugar, a narrativa é sempre se manter na liderança */
+      if (i === 0) return x;
+      var t = { 'O tema que mais te custou pacientes': 'Para se manter em 1º: feche a brecha que mais te custou pacientes', 'Faça a sua equipe crescer': 'Para se manter em 1º: fortaleça a sua equipe', 'Traga colegas para a sua equipe': 'Para se manter em 1º: monte a sua equipe' }[x[0]];
+      return [t || 'Para se manter em 1º: ' + x[0].charAt(0).toLowerCase() + x[0].slice(1), x[1]];
+    });
   } else {
     lead = ola + quando + ', e a caneca do Expert em Assessoria Científica 360° vai para quem estiver em <b style="color:#FAF8F4;font-weight:500">1º lugar</b> no ranking da Rota Padrão Ouro nesse dia. ' + (d.comecou ? 'Você já tem o crachá, só falta concluir o primeiro plantão.' : 'Você ainda não entrou na disputa, e ainda dá tempo.');
     topo = podio;
@@ -3340,7 +3345,7 @@ function canecaHtml_(d, J, dias, n, antes) {
 }
 function canecaAssunto_(d, dias) {
   var n = d.primeiro ? d.primeiro + ', ' : '', p = d.p, ult = dias <= 1;
-  if (p && p.pos === 1) return ult ? n + 'último dia: você lidera a disputa pela caneca' : n + 'você lidera a disputa pela caneca';
+  if (p && p.pos === 1) return ult ? n + 'último dia: segure o 1º lugar e a caneca é sua' : n + 'você lidera: veja como se manter em 1º até a caneca';
   if (p) return ult ? n + 'último dia: você está em ' + p.pos + 'º na disputa pela caneca' : n + 'você está em ' + p.pos + 'º · faltam ' + dias + ' dias para a caneca';
   return ult ? n + 'último dia para disputar a caneca' : n + 'faltam ' + dias + ' dias para a caneca (e ainda dá tempo)';
 }
