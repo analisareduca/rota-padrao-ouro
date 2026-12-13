@@ -74,8 +74,7 @@ function placa(txt,x,z,w,ry,y){var g=grupo(x,y||2.42,z,ry||0);var t=placaTex(txt
 function placaParede(txt,x,y,z,ry,w){w=w||1.0;var t=placaTex(txt),g=grupo(x,y,z,ry);BX(w,w*0.203,0.02,M('#1C1A17',.6),0,0,0,g);PL(w,w*0.203,new THREE.MeshStandardMaterial({map:t,roughness:.55,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.16}),0,0,0.011,0,g);return g}
 function estante(x,z,n,cores,lado){var g=grupo(x,TOPO,z,0);RB(0.1,0.05,0.04*n+0.04,0.008,M('#e9edf0',.4),0,0.025,0,g);for(var k=0;k<n;k++){var zz=-0.02*n+0.02+k*0.04;CY(0.0078,0.0078,0.1,vidroTubo,0,0.08,zz,g).castShadow=false;CY(0.0066,0.0066,0.06,k%2?soro:sangue,0,0.06,zz,g);CY(0.0088,0.0088,0.022,M((cores||CAPS)[(k*3+n)%(cores||CAPS).length],.45),0,0.14,zz,g)}return g}
 function estanteUri(x,z,n){var g=grupo(x,TOPO,z,0);RB(0.1,0.05,0.045*n+0.04,0.008,M('#e9edf0',.4),0,0.025,0,g);for(var k=0;k<n;k++){var zz=-0.0225*n+0.0225+k*0.045;CY(0.008,0.008,0.1,vidroTubo,0,0.08,zz,g).castShadow=false;CY(0.0068,0.0068,0.06,uri,0,0.06,zz,g);CY(0.009,0.009,0.02,M('#F1C40F',.45),0,0.135,zz,g)}return g}
-function microscopio(x,z,ry){var g=grupo(x,TOPO,z,ry),m=M('#f2f3f4',.35),p=M('#26292d',.4,.3);RB(0.26,0.05,0.2,0.02,p,0,0.025,0,g);var br=BX(0.07,0.34,0.06,m,0,0.2,-0.06,g);br.rotation.x=-0.12;
- BX(0.16,0.015,0.16,p,0,0.17,0.03,g);CY(0.035,0.04,0.06,p,0,0.28,0.04,g);[-0.012,0.012].forEach(function(o){var e=CY(0.012,0.012,0.12,p,o*1.2,0.41,0.04,g);e.rotation.x=-0.45});RB(0.09,0.08,0.09,0.02,m,0,0.34,0.02,g);var kn=CY(0.022,0.022,0.03,p,0.05,0.12,-0.08,g);kn.rotation.z=Math.PI/2;return g}
+
 function centrifuga(x,z,r,tl,p){var g=p||grupo(x,TOPO,z,0);CY(r,r*1.04,r*1.25,casco2,0,r*0.62,0,g,40);var tampa=new THREE.Mesh(new THREE.SphereGeometry(r*0.98,40,16,0,Math.PI*2,0,Math.PI/2),casco);tampa.scale.y=0.32;add(tampa,0,r*1.25,0,g);
  RB(0.07,0.12,0.22,0.02,cinzaE,r+0.02,0.08,0,g);if(tl)PL(0.15,0.066,TELA(tl),r+0.056,0.09,0,Math.PI/2,g);return g}
 function lixeira(x,z,cor,saco){CY(0.17,0.15,0.5,M(cor,.45),x,0.25,z);CY(0.175,0.175,0.03,M(cor,.4),x,0.51,z);CY(0.168,0.168,0.02,M(saco,.7),x,0.528,z)}
@@ -113,9 +112,51 @@ function imunoCompacto(x,z,ry){var g=grupo(x,TOPO,z,ry);RB(0.46,0.36,0.5,0.03,ca
 function caixaApoio(x,z,ry){var g=grupo(x,TOPO,z,ry);RB(0.3,0.26,0.44,0.03,M('#2f6fae',.55),0,0.13,0,g);RB(0.32,0.04,0.46,0.02,M('#f2f2ee',.5),0,0.27,0,g);
  PL(0.26,0.14,new THREE.MeshBasicMaterial({map:cv(256,140,function(c,w,h){c.fillStyle='#fbfbf8';c.fillRect(0,0,w,h);c.fillStyle='#1C1A17';c.font='500 26px Jost';c.textAlign='center';c.fillText('LABORATÓRIO',w/2,52);c.fillText('DE APOIO',w/2,88);c.fillStyle='#C4A157';c.fillRect(w/2-40,108,80,4)})}),0.152,0.14,0,Math.PI/2,g);
  BX(0.2,0.004,0.28,M('#ffffff',.7),0.02,0.002,0.42,g);return g}
-function hemato3(x,z,ry){var g=grupo(x,TOPO,z,ry);RB(0.42,0.44,0.36,0.03,casco,0,0.22,0,g);BX(0.012,0.026,0.36,laranja,0.211,0.4,0,g);
- var ts=grupo(0,0,0,0);g.add(ts);ts.position.set(0.17,0.33,0.03);ts.rotation.z=0.25;BX(0.02,0.14,0.2,preto,0,0,0,ts);PL(0.18,0.12,TELA(telaEq(256,170,'Hematologia · 3 partes','#c76b1c',['WBC 7,2 · HGB 13,9','PLT 245 mil/µL'])),0.011,0,0,Math.PI/2,ts);
- CY(0.004,0.004,0.06,inox,0.23,0.12,-0.12,g);BX(0.03,0.03,0.06,M('#3c444b',.5),0.22,0.15,-0.12,g);rot('Hematologia · 3 partes',0.3,0.213,0.06,0.0,g);return g}
+
+function telaLuz(w,h,f){var t=cv(w,h,f);return new THREE.MeshBasicMaterial({map:t,toneMapped:false})}
+function tuboFlex(pts,r,cor,p){var cur=new THREE.CatmullRomCurve3(pts.map(function(a){return new THREE.Vector3(a[0],a[1],a[2])}));var me=new THREE.Mesh(new THREE.TubeGeometry(cur,24,r,8,false),M(cor||'#eef3f6',.25,0,{transparent:true,opacity:.75}));me.castShadow=false;(p||S).add(me);return me}
+function telaHemo(){return telaLuz(512,352,function(g,w,h){g.fillStyle='#f7f9fb';g.fillRect(0,0,w,h);g.fillStyle='#c76b1c';g.fillRect(0,0,w,46);g.font='500 22px Jost';g.fillStyle='#fff';g.textBaseline='middle';g.fillText('Hemograma · amostra 0412',16,24);g.textAlign='right';g.fillText('07:42',w-16,24);g.textAlign='left';
+ var L=[['WBC','7,2','10³/µL',0],['RBC','4,81','10⁶/µL',0],['HGB','14,6','g/dL',0],['HCT','43,1','%',0],['MCV','89,6','fL',0],['PLT','42','10³/µL',1],['MPV','12,8','fL',1]];
+ L.forEach(function(r,i){var y=74+i*38;if(r[3]){g.fillStyle='rgba(199,107,28,.12)';g.fillRect(8,y-17,250,34)}g.font='500 19px Jost';g.fillStyle='#4a5560';g.fillText(r[0],18,y);g.font='600 22px Jost';g.fillStyle=r[3]?'#b3471b':'#1f2a33';g.fillText(r[1],90,y);g.font='400 15px Jost';g.fillStyle='#7a8691';g.fillText(r[2],160,y);if(r[3]){g.font='600 16px Jost';g.fillStyle='#b3471b';g.fillText(r[0]==='PLT'?'L':'H',236,y)}});
+ function hist(x0,y0,ww,hh,tit,fn,cor){g.strokeStyle='#c9d1d8';g.lineWidth=1;g.strokeRect(x0,y0,ww,hh);g.font='500 14px Jost';g.fillStyle='#4a5560';g.fillText(tit,x0+6,y0+14);g.beginPath();for(var k=0;k<=60;k++){var xx=x0+4+k*(ww-8)/60,yy=y0+hh-4-fn(k/60)*(hh-26);k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.lineTo(x0+ww-4,y0+hh-4);g.lineTo(x0+4,y0+hh-4);g.closePath();g.fillStyle=cor;g.globalAlpha=.25;g.fill();g.globalAlpha=1;g.strokeStyle=cor;g.lineWidth=2.5;g.stroke()}
+ hist(276,60,224,82,'WBC',function(u){return .9*Math.exp(-Math.pow((u-.18)/.07,2))+.5*Math.exp(-Math.pow((u-.42)/.08,2))+.75*Math.exp(-Math.pow((u-.7)/.12,2))},'#2b6cb0');
+ hist(276,150,224,82,'RBC',function(u){return Math.exp(-Math.pow((u-.45)/.12,2))},'#c0392b');
+ hist(276,240,224,82,'PLT',function(u){return .55*Math.exp(-Math.pow((u-.2)/.08,2))+.35*Math.exp(-Math.pow((u-.75)/.25,2))},'#7b5ea7');
+ g.fillStyle='#fff3e0';g.fillRect(0,h-28,w,28);g.fillStyle='#b3471b';g.font='500 15px Jost';g.fillText('Alerta: agregados plaquetários · revisar lâmina',14,h-14)})}
+function hemato3(x,z,ry){var g=grupo(x,TOPO,z,ry),cz=M('#cfd4d8',.4),insert=M('#aab2b8',.5);
+ RB(0.4,0.02,0.34,0.008,cz,0,0.01,0,g);RB(0.42,0.42,0.36,0.035,casco,0,0.23,0,g);BX(0.424,0.004,0.364,cz,0,0.375,0,g);BX(0.012,0.024,0.36,laranja,0.211,0.4,0,g);
+ /* área de amostra com agulha e tecla de início */
+ RB(0.016,0.13,0.085,0.01,insert,0.204,0.15,-0.11,g);CY(0.0026,0.0026,0.075,inox,0.228,0.145,-0.11,g);CY(0.0012,0.0005,0.012,inox,0.228,0.103,-0.11,g);RB(0.04,0.014,0.04,0.005,casco2,0.222,0.192,-0.11,g);
+ RB(0.014,0.022,0.045,0.006,azulF,0.212,0.07,-0.11,g);
+ /* tela sensível ao toque inclinada */
+ var ts=grupo(0,0,0,0);g.add(ts);ts.position.set(0.218,0.3,0.065);ts.rotation.z=0.22;RB(0.022,0.15,0.215,0.008,M('#d5d9dc',.35),0,0,0,ts);PL(0.197,0.135,telaHemo(),0.0115,0,0,Math.PI/2,ts);
+ /* luz de status */
+ var led=new THREE.Mesh(new THREE.SphereGeometry(0.0055,12,8),verdeLED);led.position.set(0.212,0.395,0.16);g.add(led);
+ /* impressora térmica no topo */
+ RB(0.12,0.03,0.11,0.008,casco2,0.05,0.452,0.1,g);BX(0.006,0.004,0.075,insert,0.111,0.468,0.1,g);var pp=BX(0.002,0.07,0.064,M('#fbfbf8',.8),0.118,0.5,0.1,g);pp.rotation.z=-0.35;
+ /* ventilação lateral e etiqueta de patrimônio */
+ BX(0.2,0.14,0.003,M('#ffffff',.5,0,{map:texVent}),-0.05,0.22,-0.1815,g);BX(0.06,0.03,0.002,M('#f4f1e8',.6),-0.1,0.33,0.1815,g);
+ rot('Hematologia · 3 partes',0.3,0.213,0.045,0.06,g);
+ /* reagentes ao lado, com mangueiras até o equipamento */
+ RB(0.15,0.22,0.12,0.012,M('#f6f7f4',.55),-0.02,0.11,0.33,g);CY(0.022,0.022,0.025,azulF,-0.02,0.232,0.33,g);PL(0.11,0.07,telaLuz(220,140,function(c,w,h){c.fillStyle='#ffffff';c.fillRect(0,0,w,h);c.fillStyle='#2B6CB0';c.fillRect(0,0,w,26);c.fillStyle='#fff';c.font='500 17px Jost';c.textBaseline='middle';c.fillText('DILUENTE',10,14);c.fillStyle='#33404a';c.font='400 15px Jost';c.fillText('20 L · uso diagnóstico',10,52);c.fillText('Lote 2611A · val. 06/2027',10,80);c.fillText('Aberto em 09/12',10,108)}),0.0565,0.12,0.33,Math.PI/2,g);
+ CY(0.028,0.028,0.13,M('#fbfbf7',.5),0.06,0.065,0.33,g);CY(0.016,0.016,0.02,M('#c0392b',.5),0.06,0.14,0.33,g);PL(0.05,0.06,telaLuz(100,120,function(c,w,h){c.fillStyle='#fff';c.fillRect(0,0,w,h);c.fillStyle='#c0392b';c.fillRect(0,0,w,22);c.fillStyle='#fff';c.font='500 14px Jost';c.textBaseline='middle';c.fillText('LISANTE',6,12);c.fillStyle='#33404a';c.font='400 12px Jost';c.fillText('500 mL',6,50);c.fillText('2 a 25 °C',6,74)}),0.0885,0.07,0.33,Math.PI/2,g);
+ tuboFlex([[-0.02,0.245,0.33],[-0.03,0.3,0.27],[-0.06,0.28,0.2],[-0.08,0.25,0.182]],0.0028,'#e8f0f4',g);tuboFlex([[0.06,0.15,0.33],[0.04,0.2,0.27],[0.0,0.2,0.2],[-0.02,0.18,0.182]],0.0024,'#f4d7d2',g);
+ return g}
+function microscopio(x,z,ry){var g=grupo(x,TOPO,z,ry),m=M('#f3f4f5',.32),cz=M('#8f979e',.38,.25),me=M('#c9ced2',.25,.85);
+ RB(0.22,0.045,0.18,0.02,m,-0.005,0.0225,0,g);var lz=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.006,24),new THREE.MeshStandardMaterial({color:'#fffbe8',emissive:'#fff2c4',emissiveIntensity:.9,roughness:.1}));lz.position.set(0.03,0.048,0);g.add(lz);
+ RB(0.06,0.3,0.07,0.022,m,-0.085,0.19,0,g);RB(0.13,0.06,0.07,0.022,m,-0.045,0.33,0,g);
+ /* platina com charriot, presilhas e lâmina com esfregaço */
+ BX(0.13,0.012,0.15,cz,0.03,0.16,0,g);BX(0.03,0.008,0.15,me,-0.03,0.169,0,g);BX(0.075,0.0018,0.026,M('#eef6f8',.05,0,{transparent:true,opacity:.6}),0.035,0.1675,0.0,g);BX(0.03,0.0006,0.018,M('#d98aa6',.6),0.04,0.1688,0.0,g);
+ CY(0.018,0.016,0.03,cz,0.03,0.138,0,g);
+ /* revólver com 4 objetivas */
+ var rv=CY(0.04,0.045,0.022,me,0.02,0.3,0,g);rv.rotation.z=-0.25;['#c0392b','#e0a800','#2b6cb0','#f3f4f5'].forEach(function(c,i){var a=i/4*Math.PI*2,ob=CY(0.009,0.0065,0.05,me,0.02+Math.cos(a)*0.022,0.26,Math.sin(a)*0.022,g);ob.rotation.z=-0.25;var bd=CY(0.0094,0.0094,0.004,M(c,.4),0.02+Math.cos(a)*0.022,0.272,Math.sin(a)*0.022,g);bd.rotation.z=-0.25});
+ /* cabeça binocular */
+ RB(0.1,0.05,0.075,0.016,m,0.0,0.37,0,g);[-0.022,0.022].forEach(function(dz){var t=CY(0.011,0.011,0.085,m,0.055,0.415,dz,g);t.rotation.z=-0.85;var oc=CY(0.0125,0.0125,0.025,cz,0.088,0.442,dz,g);oc.rotation.z=-0.85});
+ /* botões de foco e de luz */
+ [-0.048,0.048].forEach(function(dz){var k=CY(0.03,0.03,0.016,cz,-0.07,0.13,dz,g);k.rotation.x=Math.PI/2;var f=CY(0.018,0.018,0.012,m,-0.07,0.13,dz*1.38,g);f.rotation.x=Math.PI/2});
+ var dl=CY(0.014,0.014,0.01,cz,-0.06,0.03,0.092,g);dl.rotation.x=Math.PI/2;
+ tuboFlex([[-0.11,0.02,0],[-0.16,0.006,0.02],[-0.22,0.004,0.06]],0.003,'#b8bec3',g);
+ return g}
 function cubasColoracao(x,z,ry){var g=grupo(x,TOPO,z,ry);BX(0.12,0.012,0.34,M('#dfe3e6',.4),0,0.006,0,g);[['#e8eef3',.6],['#c0392b',.85],['#3f51b5',.85]].forEach(function(c,i){CY(0.035,0.035,0.1,M('#e9f1f5',.05,0,{transparent:true,opacity:.5}),0,0.062,-0.11+i*0.11,g).castShadow=false;CY(0.031,0.031,0.075,M(c[0],.3,0,{transparent:true,opacity:c[1]}),0,0.05,-0.11+i*0.11,g)});
  for(var k=0;k<5;k++){var l=BX(0.075,0.002,0.025,M('#f5f7f8',.1,0,{transparent:true,opacity:.7}),0.12,0.004+k*0.003,-0.05+k*0.028,g);l.castShadow=false}rot('Coloração manual',0.26,0.065,0.03,0.25,g);return g}
 function coagSemi(x,z,ry){var g=grupo(x,TOPO,z,ry);RB(0.26,0.12,0.3,0.03,casco,0,0.06,0,g);for(var k=0;k<4;k++){CY(0.012,0.012,0.012,M('#2a2d31',.6),-0.04,0.122,-0.09+k*0.06,g);CY(0.0075,0.0075,0.05,vidroTubo,-0.04,0.14,-0.09+k*0.06,g).castShadow=false}
