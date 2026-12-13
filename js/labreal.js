@@ -95,8 +95,25 @@ for(var i=0;i<26;i++){var g=new THREE.Group();S.add(g);CY(0.034,0.034,0.03,pucMa
 function moveEsteira(t){carregs.forEach(function(c){var u=((c.o+t*0.042)%1+1)%1;c.g.position.set(TX,1.0,TZ1-0.2-u*(TL-0.4))})}
 
 /* ---------- analisador de bioquímica ---------- */
+/* 13/dez/2026: detalhes realistas dos analisadores grandes (braços com agulha, anel de cubetas, carrosséis de reagente, racks, portas, galões) */
+function q3tubo(pts,r,cor,p){var cur=new THREE.CatmullRomCurve3(pts.map(function(a){return new THREE.Vector3(a[0],a[1],a[2])}));var me=new THREE.Mesh(new THREE.TubeGeometry(cur,24,r,6,false),M(cor,.5));me.castShadow=false;p.add(me);return me}
+function q3rack(x,y,z,n,p,tampas){var g=new THREE.Group();g.position.set(x,y,z);p.add(g);BX(0.05,0.035,0.024*n+0.02,M('#e9edf0',.45),0,0.017,0,g);BX(0.052,0.006,0.024*n+0.022,M('#2b6cb0',.5),0,0.036,0,g).castShadow=false;
+ var cs=tampas||['#c0392b','#8E7CC3','#f1c40f','#2b6cb0','#7f8c8d','#27ae60'];for(var k=0;k<n;k++){var zz=-0.012*n+0.012+k*0.024;CY(0.0068,0.0068,0.09,M('#eef3f6',.2),0,0.075,zz,g).castShadow=false;CY(0.006,0.006,0.045,M(k%3?'#f3d27a':'#8a1d1d',.5),0,0.055,zz,g);CY(0.0078,0.0078,0.02,M(cs[k%cs.length],.45),0,0.128,zz,g)}return g}
+function q3braco(x,z,yb,h,len,ang,p){var g=new THREE.Group();g.position.set(x,yb,z);p.add(g);CY(0.022,0.026,h,M('#d6dbdf',.35,.2),0,h/2,0,g);var a=new THREE.Group();a.position.set(0,h,0);a.rotation.y=ang||0;g.add(a);
+ RB(len,0.045,0.05,0.012,M('#e9ecef',.35),len/2-0.02,0,0,a);CY(0.004,0.004,0.12,M('#cdd2d6',.25,.8),len-0.04,-0.075,0,a);BX(0.012,0.012,0.03,M('#39d26b',.4),len-0.04,0.03,0,a).castShadow=false;return g}
+function q3anel(x,y,z,r,n,p){var b=CY(r+0.03,r+0.03,0.03,M('#3c444b',.5,.2),x,y,z,p);var inst=new THREE.InstancedMesh(new THREE.BoxGeometry(0.014,0.05,0.022),new THREE.MeshStandardMaterial({color:'#dfeff7',roughness:.1,transparent:true,opacity:.75}),n),d=new THREE.Object3D();
+ for(var k=0;k<n;k++){var a=k/n*Math.PI*2;d.position.set(x+Math.cos(a)*r,y+0.04,z+Math.sin(a)*r);d.rotation.y=-a;d.updateMatrix();inst.setMatrixAt(k,d.matrix)}p.add(inst);
+ var luz=new THREE.Mesh(new THREE.TorusGeometry(r,0.006,6,48),new THREE.MeshBasicMaterial({color:'#9fd6ff',toneMapped:false}));luz.rotation.x=Math.PI/2;luz.position.set(x,y+0.017,z);p.add(luz);return b}
+function q3reag(x,y,z,r,n,p,cor){CY(r+0.02,r+0.02,0.04,M('#2f3a44',.45,.2),x,y,z,p);var cs=cor||['#f4f4ef','#2b6cb0','#f4f4ef','#e8eef3','#c0392b','#f4f4ef'];
+ for(var k=0;k<n;k++){var a=k/n*Math.PI*2;var bx=BX(0.034,0.07,0.05,M(cs[k%cs.length],.45),x+Math.cos(a)*r*0.72,y+0.055,z+Math.sin(a)*r*0.72,p);bx.rotation.y=-a;CY(0.008,0.008,0.012,M('#7f8c8d',.4),x+Math.cos(a)*r*0.72,y+0.096,z+Math.sin(a)*r*0.72,p)}
+ var t=CY(r+0.024,r+0.024,0.012,new THREE.MeshStandardMaterial({color:'#7d8b96',roughness:.15,transparent:true,opacity:.35}),x,y+0.115,z,p);t.castShadow=false;CY(0.018,0.018,0.01,M('#1f2327',.5),x,y+0.123,z,p)}
+function q3portas(x,y0,h,z0,z1,n,p,cor){var w=(z1-z0)/n,mc=M(cor||'#eef1f3',.4);for(var k=0;k<n;k++){var zc=z0+w*(k+0.5);RB(0.016,h,w-0.012,0.006,mc,x,y0+h/2,zc,p);BX(0.012,0.12,0.012,M('#b7bdc2',.35,.6),x+0.012,y0+h*0.62,zc+(k%2?-1:1)*(w/2-0.05),p)}BX(0.01,0.05,z1-z0,M('#9aa3aa',.6),x+0.002,y0-0.03,(z0+z1)/2,p).castShadow=false}
+function q3galao(x,z,cor,p,lbl){var g=new THREE.Group();g.position.set(x,0,z);p.add(g);RB(0.2,0.3,0.15,0.03,M(cor,.45),0,0.15,0,g);CY(0.022,0.022,0.04,M('#f4f4ef',.4),0.05,0.32,0,g);BX(0.07,0.025,0.03,M(cor,.45),-0.04,0.3,0,g);if(lbl)BX(0.004,0.08,0.1,M(lbl,.5),0.101,0.17,0,g).castShadow=false;return g}
+function q3torre(x,y,z,p){CY(0.01,0.01,0.12,M('#cdd2d6',.3,.6),x,y+0.06,z,p);[['#39d26b',0,1],['#f1c40f',1,0],['#e74c3c',2,0]].forEach(function(c){CY(0.024,0.024,0.038,c[2]?new THREE.MeshBasicMaterial({color:c[0],toneMapped:false}):M(c[0],.4),x,y+0.14+c[1]*0.04,z,p)})}
+function q3teclado(x,y,z,p){BX(0.16,0.012,0.42,M('#e5e7ea',.5),x,y,z,p);for(var k=0;k<4;k++)BX(0.11,0.004,0.36,M('#cfd4d8',.5),x-0.04+k*0.028,y+0.008,z,p).castShadow=false}
+
 function bioquimica(x,z){var g=new THREE.Group();g.position.set(x,0,z);S.add(g);
- RB(0.86,0.9,1.9,0.035,casco,0,0.47,0,g);BX(0.012,0.46,1.66,M('#ffffff',.5,0,{map:texVent}),0.433,0.36,0,g);BX(0.84,0.06,1.86,cinzaE,0,0.03,0,g);
+ RB(0.86,0.9,1.9,0.035,casco,0,0.47,0,g);q3portas(0.432,0.06,0.62,-0.9,0.9,3,g);BX(0.84,0.06,1.86,cinzaE,0,0.03,0,g);
  BX(0.86,0.04,1.9,deck,0,0.935,0,g);var cap=RB(0.82,0.3,1.84,0.06,acril,0,1.1,0,g);cap.castShadow=false;
  [-0.45,0.42].forEach(function(dz){CY(0.24,0.24,0.05,M('#3c444b',.5,.2),0,0.98,dz,g);
   var inst=new THREE.InstancedMesh(new THREE.BoxGeometry(0.045,0.075,0.052),M('#f5f5f0',.5),18),d=new THREE.Object3D();
@@ -105,20 +122,23 @@ function bioquimica(x,z){var g=new THREE.Group();g.position.set(x,0,z);S.add(g);
  BX(0.01,0.018,1.6,verdeLED,0.433,0.86,0,g);BX(0.012,0.026,1.86,azulF,0.433,0.905,0,g);
  PL(0.5,0.09,new THREE.MeshBasicMaterial({map:rotulo('BQ-800 · Bioquímica'),transparent:true}),0.437,0.76,-0.55,Math.PI/2,g);
  RB(0.52,0.14,0.32,0.02,casco2,0.66,0.96,0.55,g);
- [-0.3,0.3].forEach(function(dz){BX(0.004,0.42,0.004,cinzaE,0.44,0.36,dz,g).castShadow=false;BX(0.02,0.12,0.02,inox,0.445,0.5,dz+(dz<0?-0.06:0.06),g)});BX(0.004,0.06,0.5,preto,0.44,0.7,0.45,g).castShadow=false;
  [['#39d26b',1.33],['#f1c40f',1.37],['#e74c3c',1.41]].forEach(function(c,i){CY(0.026,0.026,0.04,i?M(c[0],.4):new THREE.MeshBasicMaterial({color:c[0],toneMapped:false}),0.3,c[1],-0.82,g)});CY(0.01,0.01,0.12,inox,0.3,1.25,-0.82,g);
  CY(0.02,0.02,0.5,inox,0.33,1.18,0.88,g);BX(0.34,0.03,0.04,inox,0.47,1.42,0.88,g);
- RB(0.045,0.36,0.56,0.012,preto,0.64,1.5,0.88,g);PL(0.52,0.32,TELA(telaBQ),0.664,1.5,0.88,Math.PI/2,g);return g}
+ RB(0.045,0.36,0.56,0.012,preto,0.64,1.5,0.88,g);PL(0.52,0.32,TELA(telaBQ),0.664,1.5,0.88,Math.PI/2,g);
+ q3anel(0.12,0.95,0,0.15,40,g);q3braco(-0.3,-0.2,0.95,0.2,0.34,0.35,g);q3braco(-0.3,0.22,0.95,0.2,0.34,-0.35,g);q3braco(0.3,0.45,0.95,0.2,0.26,2.3,g);BX(0.08,0.05,0.1,M('#cdd2d6',.35,.4),0.3,0.975,0.2,g);
+ q3rack(0.55,1.03,0.55,10,g);q3rack(0.73,1.03,0.55,10,g);q3galao(-0.14,-1.12,'#f4f4ef',g,'#2b6cb0');q3galao(0.14,-1.12,'#5da2d5',g);q3tubo([[-0.1,0.33,-1.12],[-0.1,0.6,-1.02],[-0.1,0.5,-0.96]],0.006,'#e6e9eb',g);q3tubo([[0.19,0.33,-1.12],[0.19,0.55,-1.0],[0.19,0.4,-0.96]],0.006,'#e6e9eb',g);return g}
 bioquimica(-2.92,2.6);
 /* ---------- imunoensaio ---------- */
 function imuno(x,z){var g=new THREE.Group();g.position.set(x,0,z);S.add(g);
- RB(0.8,1.32,1.25,0.04,casco,0,0.66,0,g);BX(0.012,0.56,1.0,M('#ffffff',.5,0,{map:texVent}),0.403,0.38,0,g);BX(0.78,0.06,1.2,cinzaE,0,0.03,0,g);
+ RB(0.8,1.32,1.25,0.04,casco,0,0.66,0,g);q3portas(0.402,0.06,0.6,-0.6,0.6,2,g);BX(0.78,0.06,1.2,cinzaE,0,0.03,0,g);
  BX(0.02,0.36,0.44,M('#1c2228',.6),0.385,1.02,-0.22,g);var j=PL(0.44,0.38,acril,0.406,1.02,-0.22,Math.PI/2,g);j.castShadow=false;
  var disco=CY(0.16,0.16,0.03,M('#d9dde0',.4),0.33,1.02,-0.22,g);disco.rotation.z=Math.PI/2;
  var ts=new THREE.Group();ts.position.set(0.37,1.4,0.3);ts.rotation.z=0.5;g.add(ts);BX(0.03,0.27,0.37,preto,0,0,0,ts);PL(0.25,0.34,TELA(telaIM),0.0155,0,0,Math.PI/2,ts);
  BX(0.012,0.026,1.2,tealM,0.403,1.22,0,g);BX(0.01,0.018,0.9,verdeLED,0.403,1.18,0,g);
  PL(0.44,0.08,new THREE.MeshBasicMaterial({map:rotulo('IM-300 · Imunoensaio'),transparent:true}),0.407,0.76,0.25,Math.PI/2,g);
- RB(0.5,0.14,0.3,0.02,casco2,0.62,0.96,0.35,g);return g}
+ RB(0.5,0.14,0.3,0.02,casco2,0.62,0.96,0.35,g);
+ RB(0.32,0.1,0.38,0.02,M('#eef1f3',.4),-0.14,1.37,-0.28,g);var tq=RB(0.3,0.02,0.36,0.01,new THREE.MeshStandardMaterial({color:'#7d8b96',roughness:.15,transparent:true,opacity:.4}),-0.14,1.43,-0.28,g);tq.castShadow=false;for(var k=0;k<14;k++)BX(0.03,0.03,0.03,M('#f7f7f4',.5),-0.25+(k%5)*0.055,1.405,-0.42+Math.floor(k/5)*0.12,g).castShadow=false;
+ q3rack(0.55,1.03,0.35,8,g);q3rack(0.72,1.03,0.35,8,g);q3torre(-0.3,1.32,0.5,g);BX(0.004,0.07,0.07,M('#f1c40f',.5),0.414,0.3,0.32,g).castShadow=false;q3galao(-0.14,0.8,'#f4f4ef',g,'#1E8A8A');q3tubo([[-0.1,0.33,0.8],[-0.1,0.55,0.7],[-0.1,0.45,0.64]],0.006,'#e6e9eb',g);return g}
 imuno(-2.95,-0.7);
 placa('BIOQUÍMICA',-2.35,2.6);placa('IMUNOLOGIA',-2.35,-0.7);
 
@@ -136,11 +156,16 @@ BX(0.02,0.6,BZ1-BZ0,M('#e6e9eb',.6),Xb-0.01,1.22,(BZ0+BZ1)/2).castShadow=false;
  var bx=new THREE.InstancedMesh(new THREE.BoxGeometry(0.2,0.12,0.14),M('#ffffff',.6),24),cb=['#e8eef3','#2B6CB0','#f1c40f','#ffffff','#1E8A8A','#e74c3c'];n=0;
  for(var z=BZ0+0.4;z<BZ1;z+=0.55){d.position.set(Xb-0.16,1.95+0.21+0.06,z);d.rotation.y=(Math.random()-.5)*.2;d.updateMatrix();bx.setMatrixAt(n,d.matrix);bx.setColorAt(n,col.set(cb[n%6]));n++}bx.count=n;bx.castShadow=true;S.add(bx)})();
 var TOPO=0.92;
-/* hematologia */
-(function(z){RB(0.56,0.5,0.62,0.03,casco,2.08,TOPO+0.25,z);BX(0.012,0.026,0.6,laranja,1.795,TOPO+0.42,z);BX(0.1,0.03,0.3,casco2,1.75,TOPO+0.1,z);
- for(var k=0;k<5;k++){CY(0.0078,0.0078,0.1,vidroTubo,1.75,TOPO+0.17,z-0.12+k*0.06).castShadow=false;CY(0.0066,0.0066,0.07,sangue,1.75,TOPO+0.155,z-0.12+k*0.06);CY(0.0088,0.0088,0.022,M('#8E7CC3',.45),1.75,TOPO+0.23,z-0.12+k*0.06)}
- var ts=new THREE.Group();ts.position.set(1.83,TOPO+0.56,z+0.12);ts.rotation.z=-0.5;S.add(ts);BX(0.025,0.2,0.28,preto,0,0,0,ts);PL(0.26,0.18,TELA(telaHM),-0.0135,0,0,-Math.PI/2,ts);
- PL(0.4,0.07,new THREE.MeshBasicMaterial({map:rotulo('HM-500'),transparent:true}),1.798,TOPO+0.32,z-0.08,-Math.PI/2)})(3.95);
+/* hematologia 5 partes com amostrador automático (13/dez/2026) */
+(function(z){var g=new THREE.Group();S.add(g);RB(0.6,0.56,0.78,0.03,casco,2.1,TOPO+0.28,z,g);BX(0.012,0.026,0.76,laranja,1.797,TOPO+0.5,z,g);
+ RB(0.03,0.16,0.2,0.01,M('#c9d3da',.2),1.795,TOPO+0.33,z-0.16,g);var jv=PL(0.18,0.14,new THREE.MeshStandardMaterial({color:'#8fa3b0',roughness:.05,transparent:true,opacity:.45}),1.778,TOPO+0.33,z-0.16,-Math.PI/2,g);jv.castShadow=false;CY(0.003,0.003,0.09,M('#cdd2d6',.25,.8),1.77,TOPO+0.32,z-0.16,g);BX(0.02,0.018,0.04,M('#e9ecef',.4),1.77,TOPO+0.375,z-0.16,g);BX(0.004,0.014,0.06,new THREE.MeshBasicMaterial({color:'#39d26b',toneMapped:false}),1.795,TOPO+0.43,z-0.16,g).castShadow=false;
+ BX(0.18,0.03,0.92,casco2,1.71,TOPO+0.015,z,g);BX(0.005,0.012,0.88,M('#9aa3aa',.5),1.62,TOPO+0.036,z,g).castShadow=false;
+ q3rack(1.69,TOPO+0.03,z-0.22,10,g,['#8E7CC3']);q3rack(1.74,TOPO+0.03,z+0.18,10,g,['#8E7CC3']);
+ var ts=new THREE.Group();ts.position.set(1.84,TOPO+0.66,z+0.2);ts.rotation.z=-0.45;g.add(ts);BX(0.025,0.22,0.32,preto,0,0,0,ts);PL(0.3,0.2,TELA(telaHM),-0.0135,0,0,-Math.PI/2,ts);
+ RB(0.18,0.08,0.22,0.02,M('#f2f2f0',.45),2.14,TOPO+0.6,z-0.24,g);BX(0.002,0.06,0.12,M('#ffffff',.6),2.05,TOPO+0.66,z-0.24,g).castShadow=false;
+ [['#f4f4ef',0.26],['#5da2d5',0.2],['#e8b4c8',0.16]].forEach(function(b,i){var bz=z+0.5+i*0.0,bx=1.95+i*0.13;CY(0.05,0.05,b[1],M(b[0],.4),bx,TOPO+b[1]/2,bz,g);CY(0.018,0.018,0.03,M('#7f8c8d',.4),bx,TOPO+b[1]+0.015,bz,g);q3tubo([[bx,TOPO+b[1]+0.03,bz],[bx,TOPO+b[1]+0.12,bz-0.06],[2.1,TOPO+0.4,z+0.39]],0.004,'#e6e9eb',g)});
+ PL(0.4,0.07,new THREE.MeshBasicMaterial({map:rotulo('HM-500 · 5 partes'),transparent:true}),1.798,TOPO+0.2,z+0.18,-Math.PI/2,g);
+ g.traverse(function(o){if(o.isMesh)o.receiveShadow=true})})(3.95);
 /* LIS */
 (function(z){BX(0.16,0.012,0.22,M('#c4c9cd',.4,.6),2.14,TOPO+0.006,z);BX(0.04,0.2,0.05,M('#c4c9cd',.4,.6),2.16,TOPO+0.1,z);RB(0.045,0.36,0.6,0.01,preto,2.12,TOPO+0.36,z);PL(0.56,0.33,TELA(telaLIS),2.096,TOPO+0.36,z,-Math.PI/2);
  BX(0.16,0.02,0.46,M('#e5e7ea',.5),1.9,TOPO+0.012,z);BX(0.1,0.025,0.06,M('#e5e7ea',.5),1.92,TOPO+0.014,z+0.36);
