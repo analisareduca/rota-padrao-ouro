@@ -15,10 +15,10 @@ function PL(w,h,m,x,y,z,ry,p){var me=new THREE.Mesh(new THREE.PlaneGeometry(w,h)
 function cv(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');f(g,w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=ANI;return t}
 function grupo(x,y,z,ry){var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;S.add(g);return g}
 function espaco(g,txt,x,y,sp){var tw=txt.split('').reduce(function(a,c){return a+g.measureText(c).width+sp},-sp),cx=x-tw/2;txt.split('').forEach(function(c){var w=g.measureText(c).width;g.fillText(c,cx+w/2,y);cx+=w+sp})}
-function placaTex(txt){return cv(1024,208,function(g,w,h){g.fillStyle='#1C1A17';g.fillRect(0,0,w,h);g.fillStyle='#C4A157';g.fillRect(0,h-6,w,6);
+function placaTex(txt){return cv(1024,208,function(g,w,h){g.fillStyle='#F5ECD8';g.fillRect(0,0,w,h);g.fillStyle='#C4A157';g.fillRect(0,h-6,w,6);
  var fs=70;g.font='500 '+fs+'px Jost';while(g.measureText(txt).width+txt.length*12>w*.88){fs-=4;g.font='500 '+fs+'px Jost'}
- g.fillStyle='#FAF8F4';g.textAlign='center';g.textBaseline='middle';espaco(g,txt,w/2,h*.46,12)})}
-function placa(txt,x,y,z,ry,w){w=w||1.1;var t=placaTex(txt);var g=grupo(x,y,z,ry);BX(w,w*0.203,0.02,M('#1C1A17',.6),0,0,0,g);PL(w,w*0.203,new THREE.MeshStandardMaterial({map:t,roughness:.55,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.18}),0,0,0.011,0,g);return g}
+ g.fillStyle='#0B0B0C';g.textAlign='center';g.textBaseline='middle';espaco(g,txt,w/2,h*.46,12)})}
+function placa(txt,x,y,z,ry,w){w=w||1.1;var t=placaTex(txt);var g=grupo(x,y,z,ry);BX(w,w*0.203,0.02,M('#C4A157',.5),0,0,0,g);PL(w,w*0.203,new THREE.MeshStandardMaterial({map:t,roughness:.55,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.18}),0,0,0.011,0,g);return g}
 var inox=M('#cdd2d6',.26,.9),preto=M('#1f2327',.45,.1),branco=M('#f4f4f1',.5),alu=M('#b8bec3',.34,.85),cinza=M('#9aa3aa',.5);
 var led=new THREE.MeshBasicMaterial({color:'#ffffff'});led.toneMapped=false;
 var vidro=new THREE.MeshStandardMaterial({color:'#d4e6ef',roughness:.03,metalness:0,transparent:true,opacity:.12,envMapIntensity:1.1,side:THREE.DoubleSide,depthWrite:false});
@@ -56,7 +56,7 @@ function janela(x,y,z,ry,w,h,f){var g=grupo(x,y,z,ry);var t=cv(512,Math.round(51
 function quadroTex(){return cv(2048,760,function(g,w,h){g.fillStyle='#fbfbf9';g.fillRect(0,0,w,h);
  for(var i=0;i<40;i++){g.fillStyle='rgba(150,160,170,'+(Math.random()*.05)+')';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,60+Math.random()*160,14+Math.random()*30,Math.random(),0,7);g.fill()}
  function esc(t,x,y,s,c,a){g.save();g.translate(x,y);g.rotate(a||(-0.012+Math.random()*0.02));g.font='500 '+s+'px Jost';g.fillStyle=c;g.fillText(t,0,0);g.restore()}
- var az='#1f4e9a',vm='#b03030',pr='#23272b';
+ var az='#B38F46',vm='#C4A157',pr='#23272b';
  esc('BIOQUÍMICA CLÍNICA',60,110,64,az,-0.01);g.strokeStyle=az;g.lineWidth=5;g.beginPath();g.moveTo(60,130);g.lineTo(720,124);g.stroke();
  esc('Lei de Lambert-Beer',60,230,52,pr);esc('A = ε · b · c',90,330,76,vm,-0.02);
  esc('A = absorbância',90,420,40,pr);esc('ε = absortividade molar',90,475,40,pr);esc('b = caminho óptico (1 cm)',90,530,40,pr);esc('c = concentração',90,585,40,pr);
@@ -68,11 +68,11 @@ function quadroTex(){return cv(2048,760,function(g,w,h){g.fillStyle='#fbfbf9';g.
  esc('Glicose · GOD-PAP · 505 nm',1560,170,46,vm);esc('linear até 500 mg/dL',1560,240,40,pr);
  /* controle interno */
  esc('Controle interno: 2 níveis',1560,360,44,az);var lx=1560,ly=520,lw=420;
- [[-2,'#c08a2a'],[0,pr],[2,'#c08a2a']].forEach(function(l){g.strokeStyle=l[1];g.lineWidth=3;g.setLineDash(l[0]?[14,10]:[]);g.beginPath();g.moveTo(lx,ly-l[0]*38);g.lineTo(lx+lw,ly-l[0]*38);g.stroke()});g.setLineDash([]);
+ [[-2,'#E3CC97'],[0,pr],[2,'#E3CC97']].forEach(function(l){g.strokeStyle=l[1];g.lineWidth=3;g.setLineDash(l[0]?[14,10]:[]);g.beginPath();g.moveTo(lx,ly-l[0]*38);g.lineTo(lx+lw,ly-l[0]*38);g.stroke()});g.setLineDash([]);
  g.strokeStyle=vm;g.lineWidth=5;g.beginPath();[.3,-.6,.9,.2,-1.1,.5,1.4,-.3,.7,2.6].forEach(function(v,i){var X=lx+i*lw/9,Y=ly-v*38;if(i)g.lineTo(X,Y);else g.moveTo(X,Y)});g.stroke();
  esc('+3DP? rejeita a corrida',1560,690,40,vm)})}
-function slideTex(){return cv(1024,640,function(g,w,h){g.fillStyle='#FAF8F4';g.fillRect(0,0,w,h);g.fillStyle='#1C1A17';g.fillRect(0,0,w,96);g.fillStyle='#C4A157';g.fillRect(0,96,w,5);
- g.font='500 40px Jost';g.fillStyle='#FAF8F4';g.textBaseline='middle';g.fillText('Aula 7 · Controle de qualidade',40,50);
+function slideTex(){return cv(1024,640,function(g,w,h){g.fillStyle='#FAF8F4';g.fillRect(0,0,w,h);g.fillStyle='#C4A157';g.fillRect(0,0,w,96);g.fillStyle='#C4A157';g.fillRect(0,96,w,5);
+ g.font='500 40px Jost';g.fillStyle='#0B0B0C';g.textBaseline='middle';g.fillText('Aula 7 · Controle de qualidade',40,50);
  g.font='400 26px Jost';g.fillStyle='#1C1A17';g.fillText('Gráfico de Levey-Jennings · glicose nível 1',40,150);
  var x0=70,y0=380,cw=880,sd=46;[[3,'#c0392b'],[2,'#c08a2a'],[0,'#1C1A17'],[-2,'#c08a2a'],[-3,'#c0392b']].forEach(function(l){g.strokeStyle=l[1];g.lineWidth=l[0]?2:3;g.setLineDash(l[0]?[10,8]:[]);g.beginPath();g.moveTo(x0,y0-l[0]*sd);g.lineTo(x0+cw,y0-l[0]*sd);g.stroke();g.fillStyle=l[1];g.font='400 20px Jost';g.fillText(l[0]?(l[0]>0?'+':'')+l[0]+' DP':'média',x0+cw+8,y0-l[0]*sd)});g.setLineDash([]);
  var v=[.2,-.5,.4,.9,-.3,.6,1.2,.1,-.8,.5,1.6,2.2,.4,-.2,.9];g.strokeStyle='#2B6CB0';g.lineWidth=4;g.beginPath();v.forEach(function(q,i){var X=x0+20+i*cw/15,Y=y0-q*sd;if(i)g.lineTo(X,Y);else g.moveTo(X,Y)});g.stroke();
@@ -147,7 +147,7 @@ var vs=PL(1.24,0.75,vidro,0,1.45,0.37,0,cp);vs.castShadow=false;BX(1.26,0.04,0.0
 var pg=grupo(-1.15,0,BZb-0.5,Math.PI);BX(0.9,0.86,0.6,arm,0,0.43,0,pg);BX(0.94,0.04,0.64,tampo,0,0.9,0,pg);BX(0.5,0.02,0.4,inox,0,0.925,0,pg);CY(0.014,0.014,0.25,inox,0,1.05,-0.22,pg);
 /* placas e cartazes */
 placa('LABORATÓRIO DE ENSINO',1.8,2.55,BZa+0.03,0,1.5);
-poster(function(g,w,h){g.fillStyle='#fbfbf8';g.fillRect(0,0,w,h);g.fillStyle='#1C1A17';g.fillRect(0,0,w,h*.16);g.fillStyle='#FAF8F4';g.font='500 '+Math.round(h*.065)+'px Jost';g.textAlign='center';g.fillText('BIOSSEGURANÇA',w/2,h*.1);
+poster(function(g,w,h){g.fillStyle='#fbfbf8';g.fillRect(0,0,w,h);g.fillStyle='#C4A157';g.fillRect(0,0,w,h*.16);g.fillStyle='#0B0B0C';g.font='500 '+Math.round(h*.065)+'px Jost';g.textAlign='center';g.fillText('BIOSSEGURANÇA',w/2,h*.1);
  g.fillStyle='#1C1A17';g.font='400 '+Math.round(h*.05)+'px Jost';['Jaleco fechado','Luvas e óculos','Cabelo preso','Nada de comer aqui','Descarte no lugar certo'].forEach(function(t,i){g.fillText(t,w/2,h*(.3+i*.13))})},0.9,1.2,BXb-0.02,1.65,0.6,-Math.PI/2);
 poster(function(g,w,h){g.fillStyle='#fbfbf8';g.fillRect(0,0,w,h);g.fillStyle='#1C1A17';g.font='500 '+Math.round(h*.06)+'px Jost';g.textAlign='center';g.fillText('CÉLULAS DO SANGUE',w/2,h*.1);
  [['#c94a4a',.25,.35,.09],['#b07fc4',.7,.35,.11],['#d9a1b8',.25,.7,.1],['#9d6cc0',.7,.7,.12]].forEach(function(c){g.fillStyle=c[0];g.beginPath();g.arc(w*c[1],h*c[2],w*c[3],0,7);g.fill();g.fillStyle='rgba(60,30,90,.6)';g.beginPath();g.arc(w*c[1]+4,h*c[2],w*c[3]*.45,0,7);g.fill()})},0.9,1.2,BXb-0.02,1.65,-1.1,-Math.PI/2);
@@ -174,7 +174,7 @@ lombadas(7.6,0.78,CZa+0.2,0,[['BIOQUÍMICA',.055,.26,'#2B6CB0'],['HEMATOLOGIA',.
 livro(8.2,0.78,CZa+0.45,0.24,0.035,0.3,'#3d4a5a',0.25);livro(8.2,0.815,CZa+0.45,0.22,0.03,0.29,'#5b7f3a',0.1);
 var ab=grupo(7.95,0.785,CZa+0.6,-0.15);var pg1=PL(0.2,0.28,new THREE.MeshStandardMaterial({map:cadernoTex(),roughness:.9}),-0.105,0.006,0,0,ab);pg1.rotation.x=-Math.PI/2;var pg2=PL(0.2,0.28,new THREE.MeshStandardMaterial({map:cadernoTex(),roughness:.9}),0.105,0.006,0,0,ab);pg2.rotation.x=-Math.PI/2;
 caneta(7.75,0.79,CZa+0.62,0.6,'#e0b84a');caneta(7.7,0.79,CZa+0.67,0.2,'#e7739b');
-var nt=grupo(8.55,0.78,CZa+0.42,-0.35);BX(0.34,0.015,0.24,M('#9aa0a6',.35,.6),0,0.008,0,nt);var tl=new THREE.MeshBasicMaterial({map:cv(512,320,function(g,w,h){g.fillStyle='#FAF8F4';g.fillRect(0,0,w,h);g.fillStyle='#1C1A17';g.fillRect(0,0,w,48);g.font='500 24px Jost';g.fillStyle='#FAF8F4';g.fillText('Revisão · Bioquímica',16,32);
+var nt=grupo(8.55,0.78,CZa+0.42,-0.35);BX(0.34,0.015,0.24,M('#9aa0a6',.35,.6),0,0.008,0,nt);var tl=new THREE.MeshBasicMaterial({map:cv(512,320,function(g,w,h){g.fillStyle='#FAF8F4';g.fillRect(0,0,w,h);g.fillStyle='#C4A157';g.fillRect(0,0,w,48);g.font='500 24px Jost';g.fillStyle='#0B0B0C';g.fillText('Revisão · Bioquímica',16,32);
  g.fillStyle='#1C1A17';g.font='400 20px Jost';['Interferentes: hemólise,','lipemia e icterícia','Branco de amostra','Calibração e controle'].forEach(function(t,i){g.fillText('• '+t,22,96+i*44)})})});tl.toneMapped=false;
 var tela2=PL(0.33,0.21,tl,0,0.12,-0.115,0,nt);tela2.rotation.x=-0.25;BX(0.34,0.22,0.008,M('#9aa0a6',.35,.6),0,0.12,-0.12,nt).rotation.x=-0.25;
 CY(0.04,0.035,0.09,M('#f4f1ea',.5),8.85,0.825,CZa+0.62);
