@@ -4141,10 +4141,11 @@ function enviaTemporada() {
   J.getRange(2, 1, nj, COLS.length).getValues().forEach(function (v) {
     if ((+v[C.pc] || 0) < 17 || !v[C.email] || P.getProperty('temp14' + v[C.id])) return;
     var nome = primeiro_(v[C.nomeJogo] || v[C.nome]) || '', e = temporadaHtml_(v);
-    envia_(v[C.email], (nome ? nome + ', você' : 'Você') + ' concluiu todos os casos da Rota', e.html, e.txt, ['tRanking']);
+    try { envia_(v[C.email], (nome ? nome + ', você' : 'Você') + ' concluiu todos os casos da Rota', e.html, e.txt, ['tRanking']); } catch (x) { console.log('fica para depois: ' + v[C.nome] + ' ' + x); return; }
     P.setProperty('temp14' + v[C.id], '1'); L.push(v[C.nome]);
     evento_([[new Date(), v[C.id], 'email_temporada', 'Aviso: casos novos na semana que vem', '', '']]);
   });
   console.log('Enviados: ' + L.join(', '));
 }
+function agendaTemporada() { ScriptApp.newTrigger('enviaTemporada').timeBased().at(new Date('2026-12-15T19:00:00-03:00')).create(); }
 function reenviaCasoDia() { postWhats_(new Date(), true); }
