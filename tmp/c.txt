@@ -4125,11 +4125,10 @@ function enviaNovidadeAlunos() {
 function temporadaHtml_(v) {
   var nome = primeiro_(v[C.nomeJogo] || v[C.nome]) || '', F = FJ_ + ';font-size:15px;line-height:1.65;color:#0B0B0C;';
   var p = function (t) { return '<p style="margin:0 0 14px;' + F + '">' + t + '</p>'; };
-  var corpo = '<tr><td style="padding:8px 26px 0">'
-    + p((nome ? esc_(nome) + ', você' : 'Você') + ' concluiu todos os casos da Rota Padrão Ouro: os 17 ' + (v[C.tr] === 'assessoria' ? 'expedientes da assessoria científica' : 'plantões do laboratório') + '. Poucas pessoas chegaram até aqui.')
+  var corpo = p((nome ? esc_(nome) + ', você' : 'Você') + ' concluiu todos os casos da Rota Padrão Ouro: os 17 ' + (v[C.tr] === 'assessoria' ? 'expedientes da assessoria científica' : 'plantões do laboratório') + '. Poucas pessoas chegaram até aqui.')
     + p('<b style="font-weight:500">Na semana que vem chegam casos novos.</b> Estamos preparando a próxima etapa da Rota, com desafios mais difíceis e situações que vão exigir ainda mais investigação.')
     + p('Enquanto isso, o Caso do dia continua chegando todos os dias, e a sua posição no ranking fica guardada.')
-    + botao_('Abrir a Rota', entrar_(v)) + '</td></tr>';
+    + botao_('Abrir a Rota', entrar_(v));
   var html = moldura_('tRanking', 'Conquista desbloqueada', corpo, rodapeMkt_(v[C.id]));
   var txt = corpo.replace(/<\/(p|tr)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n');
   return { html: html, txt: txt };
