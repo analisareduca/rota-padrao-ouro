@@ -4183,3 +4183,20 @@ function testeEscuroLuma() {
     + '<p style="margin:0;' + T + '">Abra no app do Gmail com o modo escuro ligado e me diga qual opção dá para ler.</p>' + A + B + C + '</td></tr></table></body></html>';
   MailApp.sendEmail({ to: 'luma.clara.costa@gmail.com', subject: '[TESTE] Qual opção dá para ler?', htmlBody: html, body: 'Teste do modo escuro', name: CFG.remetente });
 }
+
+/* 14/dez/2026: segundo teste do modo escuro, já com a moldura real do e-mail de leads */
+function testeEscuro2() {
+  var card = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:12px 14px;border:1px solid #C4A157;border-radius:12px"><p style="margin:0;' + FJ_ + ';font-size:15px;line-height:1.5;color:#0B0B0C">Maria Exemplo Souza<br>Biomedicina · MG · Laboratório</p></td></tr></table>';
+  var corpo = '<p style="margin:0 0 14px;text-align:center">2 cadastros novos na Rota Padrão Ouro.</p>' + card;
+  var base = moldura_('tLeads', 'Leads novos', corpo, 'Analisar Educa');
+  var V = {
+    '1 · igual ao de agora': blindaEscuro_(base),
+    '2 · light only': blindaEscuro_(base.replace('<meta name="color-scheme" content="light">', '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">')),
+    '3 · sem a cor no texto': blindaEscuro_(base).replace(/color:#0B0B0C;background-image/g, 'background-image'),
+    '4 · sem imagens': blindaEscuro_(base.replace(/<img[^>]*>/g, ''))
+  };
+  Object.keys(V).forEach(function (k) {
+    var inline = {}; String(V[k]).replace(/cid:([A-Za-z0-9_]+)/g, function (m, c) { try { inline[c] = img_(c); } catch (x) { } return m; });
+    MailApp.sendEmail({ to: 'luma.clara.costa@gmail.com', subject: '[TESTE ' + k + '] Leads novos', htmlBody: V[k], body: 'teste', name: CFG.remetente, inlineImages: inline });
+  });
+}
