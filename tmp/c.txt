@@ -2214,6 +2214,27 @@ function blocoEntrega_(bloco, linha) {
   return bloco('Entrega dos e-mails', L);
 }
 var SERV_IMG_ = /^(tCodigo|tConfirma|tBoas|tEstudo|tEstudoRota|tComunidade|tPontos|tPontosMes)$/;
+/* 14/dez/2026: blindagem contra o modo escuro do Gmail no celular (pedido da Luma, vale para TODO e-mail).
+   O app do Gmail (iPhone e Android) inverte as cores do fundo e do texto, mas não mexe nas imagens nem em background-image.
+   1) todo fundo vira também um degradê de uma cor só (o Gmail não inverte); 2) todo texto ganha a dupla camada
+   screen + difference, que desfaz a inversão (só age no Gmail, pelo seletor u + .body); 3) a cor do e-mail fica igual em qualquer tela. */
+function blindaEscuro_(html) {
+  html = String(html || ''); if (html.indexOf('gbs') >= 0) return html;
+  var css = '<style>u + .body .gbs{background:#000;mix-blend-mode:screen}u + .body .gbd{background:#000;mix-blend-mode:difference}</style>';
+  html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, css + '</head>') : css + html;
+  html = html.replace(/<body(?![^>]*class=)/i, '<body class="body"');
+  html = html.replace(/style="([^"]*)"/g, function (m, st) {
+    var c = st.match(/background(?:-color)?:\s*(#[0-9A-Fa-f]{3,6}|rgba?\([^)]*\))/); if (!c || /background-image/.test(st)) return m;
+    return 'style="' + st.replace(/;?\s*$/, '') + ';background-image:linear-gradient(' + c[1] + ',' + c[1] + ')"';
+  });
+  var embrulha = function (m, abre, dentro, fecha) {
+    if (!/\S/.test(dentro.replace(/<[^>]+>|&nbsp;/g, '')) || /<(img|table|div|p|ol|ul)\b/i.test(dentro)) return m;
+    return abre + '<span class="gbs"><span class="gbd">' + dentro + '</span></span>' + fecha;
+  };
+  html = html.replace(/(<(p|li|h[1-6])\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, function (m, a, t, d, f) { return embrulha(m, a, d, f); });
+  html = html.replace(/(<td\b[^>]*>)([^<]*?(?:<(?:span|a|b|strong|em|i|br)\b[^>]*>[^<]*?(?:<\/(?:span|a|b|strong|em|i)>)?[^<]*?)*)(<\/td>)/gi, embrulha);
+  return html;
+}
 function envia_(para, assunto, html, texto, imgs, anexos) {
   if (para && para !== '[EXEMPLO]' && mailRuim_(para)) { console.log('pulado (e-mail que volta): ' + para); return; }
   if (!umPorDia_(para, imgs)) { console.log('pulado (já recebeu 1 e-mail hoje): ' + assunto); throw new Error('LIMITE_DIA'); }
@@ -2221,6 +2242,7 @@ function envia_(para, assunto, html, texto, imgs, anexos) {
   var dono = (para === '[EXEMPLO]' && CFG.emailLuma) || CFG.emailAvisos || Session.getEffectiveUser().getEmail(), teste = PARA_TESTE_ || para === '[EXEMPLO]';   /* exemplos vão para o e-mail pessoal da Luma */
   var inline = {}, para2 = teste ? dono : para, assunto2 = (teste ? '[EXEMPLO] ' : '') + (COPIA_ ? '[Cópia · ' + (TIPO_NOME_[COPIA_.tipo] || COPIA_.tipo) + '] ' : '') + assunto;
   if (COPIA_) { html = html.replace('<td align="center" style="padding:28px 12px">', function (m) { return m + faixaCopia_(COPIA_); }); texto = faixaCopiaTxt_(COPIA_) + texto; }
+  html = blindaEscuro_(html);
   /* 14/dez/2026: só as imagens que o e-mail usa de verdade; imagem embutida que não aparece no texto o Gmail mostra como anexo */
   String(html).replace(/cid:([A-Za-z0-9_]+)/g, function (m, k) { if (!inline[k]) { try { inline[k] = img_(k); } catch (x) { } } return m; });
   var de = remetente_();
