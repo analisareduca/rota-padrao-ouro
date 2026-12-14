@@ -2229,6 +2229,8 @@ function blindaEscuro_(html) {
   });
   var embrulha = function (m, abre, dentro, fecha) {
     if (!/\S/.test(dentro.replace(/<[^>]+>|&nbsp;/g, '')) || /<(img|table|div|p|ol|ul)\b/i.test(dentro)) return m;
+    /* texto sobre fundo colorido (botão dourado): a camada de proteção apagaria o texto; fica sem ela (14/dez/2026) */
+    if (/background/i.test(abre) || /display:\s*inline-block/i.test(dentro)) return m;
     return abre + '<span class="gbs" style="display:block"><span class="gbd" style="display:block">' + dentro + '</span></span>' + fecha;
   };
   html = html.replace(/(<(p|li|h[1-6])\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, function (m, a, t, d, f) { return embrulha(m, a, d, f); });
