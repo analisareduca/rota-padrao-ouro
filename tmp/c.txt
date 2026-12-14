@@ -4148,4 +4148,14 @@ function enviaTemporada() {
   console.log('Enviados: ' + L.join(', '));
 }
 function agendaTemporada() { ScriptApp.newTrigger('enviaTemporada').timeBased().at(new Date('2026-12-15T19:00:00-03:00')).create(); }
+function listaGatilhos() { console.log(ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction() + ' · ' + t.getEventType(); }).join('\n') || 'nenhum'); }
+function migraGatilhos() {
+  var tem = function (f) { return ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === f; }); };
+  ['gatilhos', 'atualizaCasos', 'pontosCegos'].forEach(function (f) { if (!tem(f)) ScriptApp.newTrigger(f).timeBased().everyHours(1).create(); });
+  if (!tem('indicadores')) ScriptApp.newTrigger('indicadores').timeBased().everyDays(1).atHour(4).inTimezone(CFG.fuso).create();
+  if (!tem('resumoSemanal')) ScriptApp.newTrigger('resumoSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).inTimezone(CFG.fuso).create();
+  if (!tem('enviaTemporada') && new Date() < new Date('2026-12-15T19:00:00-03:00')) ScriptApp.newTrigger('enviaTemporada').timeBased().at(new Date('2026-12-15T19:00:00-03:00')).create();
+  console.log(Session.getEffectiveUser().getEmail() + '\n'); listaGatilhos();
+}
+function apagaMeusGatilhos() { ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); }); console.log(Session.getEffectiveUser().getEmail() + ': gatilhos apagados'); }
 function reenviaCasoDia() { postWhats_(new Date(), true); }
