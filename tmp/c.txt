@@ -2259,6 +2259,10 @@ function blindaEscuro_(html) {
      o app do Gmail no modo escuro não inverte degradê, então o texto continua escuro no fundo claro (e o fundo claro também continua) */
   html = String(html || ''); if (html.indexOf('gbt-ok') >= 0) return html;
   html = html.replace(/<style>u \+ \.body[^<]*<\/style>/g, '').replace(/<span class="gbs" style="display:block"><span class="gbd" style="display:block">([\s\S]*?)<\/span><\/span>/g, '$1');
+  /* 14/dez/2026 (teste 2 aprovado pela Luma): avisar ao Gmail que o e-mail é só claro */
+  html = html.replace(/<meta name="(?:color-scheme|supported-color-schemes)"[^>]*>/gi, '');
+  var meta = '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">';
+  html = /<head>/i.test(html) ? html.replace(/<head>/i, '<head>' + meta) : meta + html;
   html = html.replace(/<body(?![^>]*class=)/i, '<body class="body gbt-ok"');
   html = html.replace(/style="([^"]*)"/g, function (m, st) {
     var c = st.match(/background(?:-color)?:\s*(#[0-9A-Fa-f]{3,6}|rgba?\([^)]*\))/); if (!c || /background-image/.test(st)) return m;
