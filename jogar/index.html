@@ -2904,7 +2904,7 @@ function rankOl(o){var L=o.L,pos=o.pos,m=[],ini=Math.max(0,pos-3),fim=Math.min(L
  for(var i=ini;i<fim;i++)m.push(rkLi.call(ctx,L[i],i));
  L.forEach(function(r,i){if(r.al&&(i===0||(i>=ini&&i<fim)))temAl=true});
  var ac=pos>1?L[pos-2]:null,f=ac?ac.p-o.sc+1:0;
- return '<ol class="rank-l">'+m.join('')+'</ol>'+(temAl&&conta&&conta.aluno?'<p class="rk-leg">'+E360+' Aluno Expert em Assessoria Científica 360°</p>':'')+(ac?'<p class="jg-s">Faltam <b>'+(o.un==='xp'?milhar(f)+' de experiência':f+' '+(f===1?'paciente':'pacientes'))+'</b> para você chegar ao '+ord(pos-1)+' lugar.</p>':'<p class="jg-s">Você está no topo.</p>')+(o.un==='p'&&conta?'<button class="sec rk-sub" type="button" onclick="rkPlano(this)">Como subir no ranking</button>':'')}
+ return '<ol class="rank-l">'+m.join('')+'</ol>'+(temAl?'<p class="rk-leg">'+E360+' Aluno Expert em Assessoria Científica 360°</p>':'')+(ac?'<p class="jg-s">Faltam <b>'+(o.un==='xp'?milhar(f)+' de experiência':f+' '+(f===1?'paciente':'pacientes'))+'</b> para você chegar ao '+ord(pos-1)+' lugar.</p>':'<p class="jg-s">Você está no topo.</p>')+(o.un==='p'&&conta?'<button class="sec rk-sub" type="button" onclick="rkPlano(this)">Como subir no ranking</button>':'')}
 /* 07/dez/2026: plano de 3 passos personalizado (aluno x não aluno) */
 function habFraca(){var h=(conta&&conta.hab)||{},m=null;HAB.forEach(function(r){var x=h[r[0]];if(x&&x.err>0&&(!m||x.err>m.e))m={k:r[0],n:r[1],mod:r[2],e:x.err}});return m}
 function rkPlano(bt){var g=rankLista(placarRank(),listaArea(),'p'),ac=g.pos>1?g.L[g.pos-2]:null,f=ac?ac.p-g.sc+1:0,al=!!(conta&&conta.aluno),hf=habFraca(),dd=diasDe(),ds=dd&&dd.ult===diaN()-1?(+dd.n||0):0;
