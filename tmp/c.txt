@@ -2255,22 +2255,25 @@ var SERV_IMG_ = /^(tCodigo|tConfirma|tBoas|tEstudo|tEstudoRota|tComunidade|tPont
    1) todo fundo vira também um degradê de uma cor só (o Gmail não inverte); 2) todo texto ganha a dupla camada
    screen + difference, que desfaz a inversão (só age no Gmail, pelo seletor u + .body); 3) a cor do e-mail fica igual em qualquer tela. */
 function blindaEscuro_(html) {
-  html = String(html || ''); if (html.indexOf('gbs') >= 0) return html;
-  var css = '<style>u + .body .gbs{background:#000;mix-blend-mode:screen}u + .body .gbd{background:#000;mix-blend-mode:difference}</style>';
-  html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, css + '</head>') : css + html;
-  html = html.replace(/<body(?![^>]*class=)/i, '<body class="body"');
+  /* 14/dez/2026 (opção B, aprovada pela Luma no teste): o texto é pintado com um degradê da própria cor e recortado nas letras;
+     o app do Gmail no modo escuro não inverte degradê, então o texto continua escuro no fundo claro (e o fundo claro também continua) */
+  html = String(html || ''); if (html.indexOf('gbt-ok') >= 0) return html;
+  html = html.replace(/<style>u \+ \.body[^<]*<\/style>/g, '').replace(/<span class="gbs" style="display:block"><span class="gbd" style="display:block">([\s\S]*?)<\/span><\/span>/g, '$1');
+  html = html.replace(/<body(?![^>]*class=)/i, '<body class="body gbt-ok"');
   html = html.replace(/style="([^"]*)"/g, function (m, st) {
     var c = st.match(/background(?:-color)?:\s*(#[0-9A-Fa-f]{3,6}|rgba?\([^)]*\))/); if (!c || /background-image/.test(st)) return m;
     return 'style="' + st.replace(/;?\s*$/, '') + ';background-image:linear-gradient(' + c[1] + ',' + c[1] + ')"';
   });
-  var embrulha = function (m, abre, dentro, fecha) {
-    if (!/\S/.test(dentro.replace(/<[^>]+>|&nbsp;/g, '')) || /<(img|table|div|p|ol|ul)\b/i.test(dentro)) return m;
-    /* texto sobre fundo colorido (botão dourado): a camada de proteção apagaria o texto; fica sem ela (14/dez/2026) */
-    if (/background/i.test(abre) || /display:\s*inline-block/i.test(dentro)) return m;
-    return abre + '<span class="gbs" style="display:block"><span class="gbd" style="display:block">' + dentro + '</span></span>' + fecha;
+  var pinta = function (abre, padrao) {
+    var st = (abre.match(/style="([^"]*)"/) || [])[1];
+    if (st != null && /background/i.test(st)) return abre;   /* botão e cartão com fundo próprio: o texto fica como está */
+    var cor = ((st || '').match(/(?:^|;)\s*color:\s*(#[0-9A-Fa-f]{3,6})/) || [])[1] || padrao; if (!cor) return abre;
+    var add = 'background-image:linear-gradient(' + cor + ',' + cor + ');-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent';
+    return st != null ? abre.replace(/style="([^"]*)"/, function (m, x) { return 'style="' + x.replace(/;?\s*$/, '') + ';' + add + '"'; }) : abre.replace(/>$/, ' style="' + add + '">');
   };
-  html = html.replace(/(<(p|li|h[1-6])\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, function (m, a, t, d, f) { return embrulha(m, a, d, f); });
-  html = html.replace(/(<td\b[^>]*>)([^<]*?(?:<(?:span|a|b|strong|em|i|br)\b[^>]*>[^<]*?(?:<\/(?:span|a|b|strong|em|i)>)?[^<]*?)*)(<\/td>)/gi, embrulha);
+  html = html.replace(/<(p|li|h[1-6])\b[^>]*>/gi, function (m) { return pinta(m, '#0B0B0C'); });
+  html = html.replace(/<(span|b|strong|em|i|a)\b[^>]*style="(?:[^"]*;)?\s*color:[^"]*"[^>]*>/gi, function (m) { return pinta(m, null); });
+  html = html.replace(/<td\b[^>]*>(?=[^<]*[^\s<][^<]*<)/gi, function (m) { return pinta(m, '#0B0B0C'); });
   return html;
 }
 function envia_(para, assunto, html, texto, imgs, anexos) {
