@@ -2611,7 +2611,7 @@ function relatorioMes_(para, v, R, exemplo) {
   var mods = Object.keys(R.mods).map(function (m) { return [m, R.mods[m][0], R.mods[m][1]]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1] || b[1] / b[2] - a[1] / a[2]; }).slice(0, 3);
   var maxE = mods.length ? mods[0][1] : 1;
   var barra = function (x) {
-    var w = Math.max(8, Math.round(100 * x[1] / maxE)), nomeM = x[0].replace(/^Módulo (\d+) · /, 'Módulo $1 · ');
+    var w = Math.max(6, Math.round(100 * x[1] / x[2])), nomeM = x[0].replace(/^Módulo (\d+) · /, 'Módulo $1 · ');
     return '<p style="margin:0 0 6px;' + F + 'font-size:14px;line-height:1.4;' + BR + '">' + esc_(nomeM) + '</p>'
       + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td style="background:rgba(250,248,244,.08);border-radius:6px;height:10px;font-size:0;line-height:0"><div style="width:' + w + '%;height:10px;background:#C4A157;border-radius:6px;font-size:0;line-height:0">&nbsp;</div></td>'
       + '<td width="96" align="right" style="padding-left:10px;white-space:nowrap;' + F + 'font-size:12.5px;' + CR + '">' + x[1] + ' de ' + x[2] + ' casos</td></tr></table>';
