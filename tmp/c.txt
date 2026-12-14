@@ -2803,7 +2803,7 @@ async function pdfEstudo_(cid, nome, bb) {   /* o Drive é lido antes, fora da f
   var L = globalThis.PDFLib, d = await L.PDFDocument.load(bytesU8_(bb));
   d.registerFontkit(globalThis.fontkit);
   var f4 = await d.embedFont(bytesU8_(Utilities.base64Decode(JOST_.r)), { subset: true }), f5 = await d.embedFont(bytesU8_(Utilities.base64Decode(JOST_.m)), { subset: true });
-  var p = d.getPages(), t = 'Estudo exclusivo de ' + nome;
+  var p = d.getPages(), t = 'Estudo exclusivo para ' + nome;   /* 14/dez/2026: sem "material de aluno, não compartilhe" */
   p[0].drawText(nome, { x: 45.4, y: 57.1, size: 10.5, font: f5, color: L.rgb(250 / 255, 248 / 255, 244 / 255) });
   for (var i = 1; i < p.length; i++) { var w = f4.widthOfTextAtSize(t, 6.6); p[i].drawText(t, { x: (p[i].getWidth() - w) / 2, y: 28.5, size: 6.6, font: f4, color: L.rgb(11 / 255, 11 / 255, 12 / 255) }); }
   var out = await d.save({ useObjectStreams: false });
@@ -3682,3 +3682,7 @@ function pedirPermissoes() { ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL)
 
 /* teste manual do termômetro: um e-mail da régua pelo Brevo para a caixa da Analisar Educa */
 function testeEntrega() { testeCaixa_(); Utilities.sleep(60000); console.log('Caixa: ' + caixaTeste_()); }
+
+/* testes de 14/dez/2026 */
+function testeNota2() { var v = vazia_(); v[C.id] = 'EXEMPLO'; v[C.nome] = v[C.nomeJogo] = 'Luma'; envia_.livre = true; FORCA_BREVO_ = 1; try { emailNovos_('test-eyv28f2pq@srv1.mail-tester.com', v); } finally { FORCA_BREVO_ = 0; } }
+function testePdfNovo() { PDFS_.b41 = '1KhlvM_KWPjW52jekVcvq_wsAVieObybK'; var v = vazia_(); v[C.id] = 'EXEMPLO'; v[C.nome] = 'Luma Clara Martins Costa'; v[C.nomeJogo] = 'Luma'; emailPontos_('', v, [['b41', 1]], true, true); }
