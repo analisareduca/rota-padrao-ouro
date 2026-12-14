@@ -2583,16 +2583,84 @@ var PONTOS_ = {"a1": {"t": "Potássio de 7,8 com soro rosado", "mod": "Módulo 0
 function instalaPontos() {
   if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'pontosCegos'; })) ScriptApp.newTrigger('pontosCegos').timeBased().everyHours(1).create();
 }
+/* 14/dez/2026: boletim mensal de pontos cegos no formato de relatório (pedido da Luma): em vez de todos os casos,
+   um resumo do mês — onde a pessoa mais errou, o hábito que mais pegou e onde focar para se desenvolver */
+var FOCO_MOD_ = {
+  '02': 'o que o equipamento mostra antes do resultado: pipetagem, lavagem, cubetas, lâmpada e alarmes',
+  '03': 'automação além da bioquímica: eletrodos, imunoensaio, interfaceamento e sistemas',
+  '04': 'controle da qualidade: regras de Westgard, média e DP próprios e o que fazer quando o controle reprova',
+  '05': 'validação e verificação: lote novo, equipamento novo e comparação de métodos',
+  '06': 'investigar a causa raiz do resultado antes de decidir, etapa por etapa'
+};
+var HABITO_ = [
+  [/^liberar/, 'liberar o resultado antes de investigar a causa'],
+  [/^(recalibrar|calibrar)/, 'recalibrar para o controle voltar a passar'],
+  [/^repetir/, 'repetir a amostra até o resultado passar'],
+  [/^trocar/, 'trocar reagente ou lote sem achar a causa'],
+  [/^(manter|seguir|continuar)/, 'manter a rotina sem rever o que mudou'],
+  [/^(corrigir|aplicar|diluir|multiplicar|ajustar)/, 'corrigir o número em vez da causa'],
+  [/^(ampliar|aceitar|considerar)/, 'aceitar o resultado como normal sem checar o processo']
+];
+function relatorioMes_(para, v, R, exemplo) {
+  var nome = primeiro_(v[C.nomeJogo] || v[C.nome]) || 'aluno', id = String(v[C.id] || 'EXEMPLO');
+  var F = FJ_ + ';', CR = 'color:#EFE7DA;', OUR = 'color:#C4A157;', BR = 'color:#FAF8F4;';
+  var k = function (t, top) { return '<p style="margin:' + (top == null ? 30 : top) + 'px 0 12px;' + F + 'font-size:10.5px;font-weight:500;letter-spacing:.2em;' + OUR + '">' + t + '</p>'; };
+  var caixa = function (h) { return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td style="padding:20px 20px;background:rgba(250,248,244,.035);border:1px solid rgba(250,248,244,.14);border-radius:12px">' + h + '</td></tr></table>'; };
+  var ac = R.tot ? Math.round(100 * (R.tot - R.err) / R.tot) : 0;
+  var num = function (n, t) { return '<td width="33%" align="center" valign="top" style="padding:16px 6px;border:1px solid rgba(196,161,87,.45);border-radius:12px"><p style="margin:0;' + F + 'font-size:26px;font-weight:500;' + BR + '">' + n + '</p><p style="margin:4px 0 0;' + F + 'font-size:11.5px;line-height:1.35;' + CR + '">' + t + '</p></td>'; };
+  var mods = Object.keys(R.mods).map(function (m) { return [m, R.mods[m][0], R.mods[m][1]]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1] || b[1] / b[2] - a[1] / a[2]; }).slice(0, 3);
+  var maxE = mods.length ? mods[0][1] : 1;
+  var barra = function (x) {
+    var w = Math.max(8, Math.round(100 * x[1] / maxE)), nomeM = x[0].replace(/^Módulo (\d+) · /, 'Módulo $1 · ');
+    return '<p style="margin:0 0 6px;' + F + 'font-size:14px;line-height:1.4;' + BR + '">' + esc_(nomeM) + '</p>'
+      + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td style="background:rgba(250,248,244,.08);border-radius:6px;height:10px;font-size:0;line-height:0"><div style="width:' + w + '%;height:10px;background:#C4A157;border-radius:6px;font-size:0;line-height:0">&nbsp;</div></td>'
+      + '<td width="96" align="right" style="padding-left:10px;white-space:nowrap;' + F + 'font-size:12.5px;' + CR + '">' + x[1] + ' de ' + x[2] + ' casos</td></tr></table>';
+  };
+  var topo = mods[0], nTopo = topo ? (topo[0].match(/Módulo (\d+)/) || [])[1] : '', nomeTopo = topo ? topo[0].replace(/^Módulo \d+ · /, '') : '';
+  var hab = Object.keys(R.hab).sort(function (a, b) { return R.hab[b] - R.hab[a]; })[0];
+  var foco = [];
+  if (topo) foco.push('Rever o Módulo ' + nTopo + ' (' + nomeTopo + '), com atenção a ' + (FOCO_MOD_[nTopo] || 'como investigar antes de decidir') + '.');
+  if (hab) foco.push('Antes de decidir, perguntar o que mudou: equipamento, reagente, calibrador, controle ou amostra. É o que evita ' + hab + '.');
+  if (R.casos.length) foco.push('Voltar ao jogo e treinar de novo ' + (R.casos.length === 1 ? 'o caso que mais te pegou' : 'os ' + R.casos.length + ' casos que mais te pegaram') + ' (abaixo). O estudo completo de cada um você pede no próprio jogo.');
+  var etapa = function (n, t) { return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px"><tr><td width="34" valign="top"><div style="width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;background:#C4A157;color:#1C1A17;' + F + 'font-size:13px;font-weight:500">' + n + '</div></td><td valign="top" style="padding-top:3px;' + F + 'font-size:15px;line-height:1.6;' + CR + '">' + esc_(t) + '</td></tr></table>'; };
+  var corpo = '<tr><td align="center" style="padding:36px 22px 0"><img src="cid:expert" width="200" alt="Expert 360° em Assessoria Científica" style="display:block;width:200px;height:auto;border:0;margin:0 auto 24px">'
+    + '<img src="cid:tPontosMes" width="362" alt="Seus pontos cegos do mês" style="display:block;width:362px;max-width:100%;height:auto;border:0;margin:0 auto 14px">'
+    + '<p style="margin:0 auto;max-width:420px;' + F + 'font-size:15px;line-height:1.65;' + CR + '">Oi, ' + esc_(nome) + '. Este é o resumo do seu mês na Rota Padrão Ouro: onde você foi bem, onde mais tropeçou e onde focar para evoluir.</p></td></tr>'
+    + '<tr><td style="padding:26px 22px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="6" border="0" style="border-collapse:separate"><tr>'
+    + num(R.tot, 'casos decididos') + num(ac + '%', 'de acertos') + num(R.err, 'pontos cegos') + '</tr></table></td></tr>'
+    + (mods.length ? '<tr><td style="padding:0 22px">' + k('ONDE VOCÊ MAIS ERROU') + caixa(mods.map(barra).join('').replace(/margin:0 0 16px"><tr>(?![\s\S]*margin:0 0 16px)/, 'margin:0"><tr>')) + '</td></tr>' : '')
+    + (hab ? '<tr><td style="padding:0 22px">' + k('O HÁBITO QUE MAIS TE PEGOU') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="2" style="background:#C4A157;font-size:0">&nbsp;</td><td style="padding:4px 0 4px 16px"><p style="margin:0;' + F + 'font-size:18px;line-height:1.45;font-weight:500;' + BR + '">' + esc_(hab.charAt(0).toUpperCase() + hab.slice(1)) + '</p><p style="margin:8px 0 0;' + F + 'font-size:14.5px;line-height:1.6;' + CR + '">Foi a escolha mais frequente nos casos em que você errou. É a decisão de quem aperta o botão; quem faz assessoria estratégica investiga primeiro.</p></td></tr></table></td></tr>' : '')
+    + '<tr><td style="padding:0 22px">' + k('ONDE FOCAR ESTE MÊS') + foco.map(function (t, i) { return etapa(i + 1, t); }).join('') + '</td></tr>'
+    + (R.casos.length ? '<tr><td style="padding:0 22px">' + k('PARA TREINAR DE NOVO', 16) + caixa(R.casos.map(function (cid, i) { var c = PONTOS_[cid] || {}; return '<p style="margin:' + (i ? 12 : 0) + 'px 0 0;' + F + 'font-size:14.5px;line-height:1.45;' + BR + '"><span style="' + OUR + '">✓</span>&nbsp; ' + esc_(c.t || '') + '</p>'; }).join('')) + '</td></tr>' : '')
+    + '<tr><td style="padding:26px 22px 0">' + botao_('Treinar meus pontos cegos', entrar_(v)) + contato_(true) + '</td></tr>'
+    + '<tr><td align="center" style="padding:28px 22px 34px"><div style="width:80px;height:1px;background:#C4A157;margin:0 auto 18px;font-size:0;line-height:0">&nbsp;</div><img src="cid:expert" width="120" alt="Expert 360°" style="display:block;width:120px;height:auto;border:0;margin:0 auto 10px">'
+    + '<p style="margin:0;' + F + 'font-size:11.5px;line-height:1.6;' + CR + '">Você recebe este resumo porque estuda no Expert em Assessoria Científica 360°.<br>Um resumo por mês · <a href="' + (id !== 'EXEMPLO' ? linkSair_(id) : '#') + '" style="' + CR + 'text-decoration:underline">não quero mais receber</a></p></td></tr>';
+  var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head><body style="margin:0;padding:0;background:#1C1A17">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1C1A17" style="background:#1C1A17"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">' + corpo + '</table></td></tr></table></body></html>';
+  var txt = corpo.replace(/<br>/g, '\n').replace(/<\/(p|tr|li|div)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n');
+  envia_(exemplo ? '[EXEMPLO]' : para, 'Seus pontos cegos do mês · aluno Expert 360°', html, txt, ['tPontosMes', 'expert']);
+}
+function exemploBoletim() {
+  var v = vazia_(); v[C.id] = 'EXEMPLO'; v[C.nome] = v[C.nomeJogo] = 'Luma';
+  var mods = {}; Object.keys(PONTOS_).forEach(function (k) { mods[PONTOS_[k].mod] = mods[PONTOS_[k].mod] || [0, 0]; });
+  var M = Object.keys(mods); M.forEach(function (m) { mods[m] = [0, 0]; });
+  var mq = M.filter(function (m) { return /Módulo 04/.test(m); })[0], mt = M.filter(function (m) { return /Módulo 06/.test(m); })[0], ma = M.filter(function (m) { return /Módulo 02/.test(m); })[0];
+  if (mq) mods[mq] = [5, 14]; if (mt) mods[mt] = [3, 9]; if (ma) mods[ma] = [1, 11];
+  relatorioMes_('', v, { tot: 34, err: 9, mods: mods, hab: { 'recalibrar para o controle voltar a passar': 4, 'liberar o resultado antes de investigar a causa': 3 }, casos: ['b41', 'b40', 'b35'] }, true);
+}
 function pontosCegos() {
   var agora = new Date(), h = +Utilities.formatDate(agora, CFG.fuso, 'HH'); if (h !== horaEnvio_(+Utilities.formatDate(agora, CFG.fuso, 'u')) || +Utilities.formatDate(agora, CFG.fuso, 'd') !== 1) return;   /* 14/dez/2026: uma vez por mês, no dia 1 */
   var hoje = Utilities.formatDate(agora, CFG.fuso, 'yyyy-MM'), p = props_(), ALU = alunos_();
   var J = aba_('Jogadores'), nj = J.getLastRow() - 1; if (nj < 1) return;
   var V = J.getRange(2, 1, nj, COLS.length).getValues();
-  var E = aba_('Eventos'), ne = E.getLastRow() - 1, ini = Math.max(2, ne - 5000 + 2), ev = ne > 0 ? E.getRange(ini, 1, E.getLastRow() - ini + 1, 4).getValues() : [], err = {};
+  var E = aba_('Eventos'), ne = E.getLastRow() - 1, ini = Math.max(2, ne - 5000 + 2), ev = ne > 0 ? E.getRange(ini, 1, E.getLastRow() - ini + 1, 4).getValues() : [], err = {}, tot = {};
   ev.forEach(function (r) {
     if (String(r[2]) !== 'decisao' || !(r[0] instanceof Date) || agora.getTime() - r[0].getTime() > 31 * DIA_) return;
-    var d = String(r[3] || '').split('|'); if (d[1] !== 'erro' || !PONTOS_[d[0]]) return;
+    var d = String(r[3] || '').split('|'); if (!PONTOS_[d[0]]) return;
+    var t = tot[String(r[1])] = tot[String(r[1])] || { tot: 0, err: 0, mods: {}, hab: {} }, md = PONTOS_[d[0]].mod; t.tot++; t.mods[md] = t.mods[md] || [0, 0]; t.mods[md][1]++;
+    if (d[1] !== 'erro') return; t.err++; t.mods[md][0]++;
     var o = (d[3] || '').match(/^o(\d)$/); (err[String(r[1])] = err[String(r[1])] || []).push([d[0], o ? +o[1] : -1]);
+    var esc = o ? String(PONTOS_[d[0]].o[+o[1]] || '').toLowerCase() : ''; HABITO_.some(function (h) { if (h[0].test(esc)) { t.hab[h[1]] = (t.hab[h[1]] || 0) + 1; return true; } });
   });
   V.forEach(function (v) {
     var id = String(v[C.id] || ''), m = String(v[C.email] || '').trim().toLowerCase();
@@ -2602,8 +2670,9 @@ function pontosCegos() {
     if (p.getProperty('pc_' + id) === hoje) return;
     var px = jsonCel_(p.getProperty('px_' + id), {}), ja = px.d === hoje ? px.ids : [];
     var vis = {}, L = []; err[id].forEach(function (x) { if (ja.indexOf(x[0]) >= 0) return; if (!vis[x[0]]) { vis[x[0]] = { x: x, n: 0 }; L.push(vis[x[0]]); } vis[x[0]].n++; }); if (!L.length) return;
-    L = L.sort(function (a, b) { return b.n - a.n; }).slice(0, 5).map(function (o) { return o.x; });   /* os 5 casos que mais pegaram no mês */
-    try { emailPontos_(v[C.email], v, L); } catch (x) { console.error(x); return; } p.setProperty('pc_' + id, hoje);
+    L = L.sort(function (a, b) { return b.n - a.n; }).slice(0, 3).map(function (o) { return o.x; });   /* os 3 casos que mais pegaram no mês */
+    var R = tot[id]; R.casos = L.map(function (x) { return x[0]; });
+    try { relatorioMes_(v[C.email], v, R); } catch (x) { console.error(x); return; } p.setProperty('pc_' + id, hoje);
     evento_([[new Date(), id, 'email_pontos', 'pontos cegos: ' + L.map(function (x) { return x[0]; }).join(','), '', '']]);
   });
 }
@@ -3700,6 +3769,4 @@ function driveOk_(id) { try { DriveApp.getFileById(id).getName(); return true; }
 function pedirPermissoes() { ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL); console.log('Permissões ok'); }
 
 /* teste manual do termômetro: um e-mail da régua pelo Brevo para a caixa da Analisar Educa */
-/* exemplo do boletim mensal para a Luma */
-function exemploBoletim() { var v = vazia_(); v[C.id] = 'EXEMPLO'; v[C.nome] = v[C.nomeJogo] = 'Luma'; emailPontos_('', v, [['b41', 1], ['b40', 2], ['b35', 0]], true, false); }
 function testeEntrega() { testeCaixa_(); Utilities.sleep(60000); console.log('Caixa: ' + caixaTeste_()); }
