@@ -28,7 +28,7 @@ var CFG = {
   planilha: 'Rota Padrão Ouro · dados do jogo',
   linkJogo: 'https://rotapadraoouro.analisareduca.lumaclara.com.br/',
   linkPrivacidade: 'https://rotapadraoouro.analisareduca.lumaclara.com.br/privacidade.html',
-  remetente: 'Rota Padrão Ouro · Analisar Educa',
+  remetente: 'Analisar Educa',   /* 14/dez/2026: tudo sai com o nome da Analisar Educa */
   brevoNome: 'Analisar Educa',   // nome de quem envia pelo Brevo (14/dez/2026)
   brevoDe: 'contato@analisareduca.lumaclara.com.br',
   remetenteEmail: 'analisar.educa@gmail.com',
@@ -177,7 +177,7 @@ function doPost(e) {
   }
 }
 
-var ACOES = { confMail: confMail_, confMailOk: confMailOk_, trocaMail: trocaMail_, explica: explica_, formulario: formulario_, grade: grade_, intencao: intencao_, cadastro: cadastro_, codigo: pedeCodigo_, confirma: confirma_, entraZap: entraZap_, magico: magico_, sincroniza: sincroniza_, eventos: eventos_, exclui: exclui_, sair: sair_, descadastra: descadastra_, equipe: nomeEquipe_, clique: clique_, aluno: aluno_, simula: simula_, push: push_, aceita: aceita_, cliqueCamp: cliqueCamp_, enviaCaso: enviaCaso_ };
+var ACOES = { confMail: confMail_, confMailOk: confMailOk_, trocaMail: trocaMail_, explica: explica_, meusEstudos: meusEstudos_, estudoVer: estudoVer_, estudoPdf: estudoPdf_, formulario: formulario_, grade: grade_, intencao: intencao_, cadastro: cadastro_, codigo: pedeCodigo_, confirma: confirma_, entraZap: entraZap_, magico: magico_, sincroniza: sincroniza_, eventos: eventos_, exclui: exclui_, sair: sair_, descadastra: descadastra_, equipe: nomeEquipe_, clique: clique_, aluno: aluno_, simula: simula_, push: push_, aceita: aceita_, cliqueCamp: cliqueCamp_, enviaCaso: enviaCaso_ };
 
 /* ===== instalação: planilha, formatos, resumo semanal e e-mails de exemplo ===== */
 function instalar() { instala_(); }
@@ -499,6 +499,7 @@ function gatilhos() {
   if (h === CFG.horaLeads) { try { resumoDia_(agora); } catch (x) { console.error(x); } }   /* 14/dez/2026: leads novos, quentes e esperando conversa num e-mail só */
   if (h >= 8 && h <= 20) { try { postWhats_(agora, false); }   /* 08/dez/2026: se o envio das 8h falhar, tenta de hora em hora; postDia evita repetir */ catch (x) { console.error(x); } }
   if (h === CFG.horaLeads) { try { painel_(agora); } catch (x) { console.error(x); } }
+  if (h === CFG.horaLeads && dsem === 7) { try { testeCaixa_(); } catch (x) { console.error(x); } }   /* termômetro de entrega */
   if (h === CFG.horaLeads) { try { temperaturas_(agora); } catch (x) { console.error(x); } }
   var envioOk = h === horaEnvio_(dsem);
   /* prioridade: travou > carrinho > simulação > sequência > desafio > nutrição > intenção > varredura (plantão pela metade, funil, jogo) */
@@ -2160,11 +2161,11 @@ function botao_(txt, link) {
   return '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:22px auto 4px"><tr><td align="center" bgcolor="#C4A157" style="border-radius:6px;background:#C4A157;background-image:linear-gradient(180deg,#D0B06C,#C4A157 55%,#B38F46)">'
     + '<a href="' + link + '" style="display:inline-block;padding:11px 28px;' + FJ_ + ';font-size:16px;line-height:22px;font-weight:500;color:#0B0B0C;text-decoration:none;border-radius:6px">' + txt + '</a></td></tr></table>';
 }
-var CONTATO_TXT_ = 'Para os próximos e-mails não caírem no spam: adicione contato@analisareduca.lumaclara.com.br aos seus contatos. Se este e-mail estiver no spam ou em Promoções, marque como "Não é spam" ou mova para a Caixa de entrada.';
+var CONTATO_TXT_ = 'Para os próximos e-mails não caírem no spam: adicione analisar.educa@gmail.com e contato@analisareduca.lumaclara.com.br aos seus contatos. Se este e-mail estiver no spam ou em Promoções, marque como "Não é spam" ou mova para a guia Principal.';
 function contato_(escuro) {
   return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 0;border-collapse:separate"><tr><td style="padding:14px 16px;border:1px solid ' + (escuro ? 'rgba(250,248,244,.14)' : '#E3CC97') + ';border-radius:12px;background:' + (escuro ? 'rgba(250,248,244,.035)' : '#EFE7DA') + ';' + FJ_ + ';font-size:13.5px;line-height:1.55;color:' + (escuro ? '#EFE7DA' : '#0B0B0C') + '">'
     + '<p style="margin:0 0 4px;font-size:10.5px;font-weight:500;letter-spacing:.2em;' + (escuro ? 'color:#C4A157' : '') + '">PARA NÃO PERDER NENHUM E-MAIL</p>'
-    + 'Adicione <b style="font-weight:500">contato@analisareduca.lumaclara.com.br</b> aos seus contatos. Se este e-mail estiver no spam ou em Promoções, marque como "Não é spam" ou mova para a Caixa de entrada.</td></tr></table>';
+    + 'Adicione <b style="font-weight:500">analisar.educa@gmail.com</b> e <b style="font-weight:500">contato@analisareduca.lumaclara.com.br</b> aos seus contatos. Se este e-mail estiver no spam ou em Promoções, marque como "Não é spam" ou mova para a guia Principal.</td></tr></table>';
 }
 /* 10/dez/2026: no máximo 1 e-mail automático por pessoa por dia (dia de Brasília). Código, confirmação, boas-vindas,
    acesso à Comunidade, simulação pedida e explicação pedida saem sempre. Às 19h o mais importante sai primeiro
@@ -2182,6 +2183,37 @@ function umPorDia_(para, imgs) {
   if (!umPorDia_.limpo) { umPorDia_.limpo = 1; P.getKeys().forEach(function (x) { if (/^e1_\d{8}$/.test(x) && x !== k) P.deleteProperty(x); }); }
   return true;
 }
+var FORCA_BREVO_ = 0;
+/* 14/dez/2026: termômetro de entrega. Domingo às 18h vai um e-mail real da régua (pelo Brevo) para a caixa da Analisar Educa;
+   na segunda, o resumo conta em que aba do Gmail ele caiu, junto com os números do Brevo da semana. */
+function testeCaixa_() {
+  var v = vazia_(); v[C.id] = 'EXEMPLO'; v[C.nome] = v[C.nomeJogo] = 'Teste de entrega';
+  FORCA_BREVO_ = 1; try { emailNovos_(CFG.emailAvisos, v); } finally { FORCA_BREVO_ = 0; }
+  props_().setProperty('tcx', String(Date.now()));
+}
+function caixaTeste_() {
+  try {
+    var b = 'from:contato@analisareduca.lumaclara.com.br newer_than:3d', q = function (x) { return GmailApp.search(b + ' ' + x, 0, 1).length; };
+    return q('in:spam') ? 'Spam' : q('category:primary') ? 'Principal' : q('category:promotions') ? 'Promoções' : q('category:updates') ? 'Atualizações' : q('in:anywhere') ? 'outra aba' : 'não chegou';
+  } catch (x) { return 'sem leitura'; }
+}
+function entregaSemana_() {
+  var k = ''; try { k = PropertiesService.getScriptProperties().getProperty('BREVO_KEY') || ''; } catch (e) { }
+  if (!k) return null;
+  try {
+    var r = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/statistics/aggregatedReport?days=7', { headers: { 'api-key': k, accept: 'application/json' }, muteHttpExceptions: true });
+    return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null;
+  } catch (x) { return null; }
+}
+function blocoEntrega_(bloco, linha) {
+  var E = entregaSemana_(), cx = caixaTeste_(), pct = function (a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; };
+  var L = linha('Teste de domingo: chegou em', '<b>' + cx + '</b>');
+  if (E) L += linha('Enviados pelo Brevo', E.requests || 0) + linha('Entregues', (E.delivered || 0) + ' (' + pct(E.delivered || 0, E.requests || 0) + ')')
+    + linha('Abriram', pct(E.uniqueOpens || 0, E.delivered || 0)) + linha('Voltaram (devolvidos)', (E.hardBounces || 0) + (E.softBounces || 0))
+    + linha('Marcaram como spam', E.spamReports || 0) + linha('Pediram para sair', E.unsubscribed || 0);
+  return bloco('Entrega dos e-mails', L);
+}
+var SERV_IMG_ = /^(tCodigo|tConfirma|tBoas|tEstudo|tEstudoRota|tComunidade|tPontos)$/;
 function envia_(para, assunto, html, texto, imgs, anexos) {
   if (para && para !== '[EXEMPLO]' && mailRuim_(para)) { console.log('pulado (e-mail que volta): ' + para); return; }
   if (!umPorDia_(para, imgs)) { console.log('pulado (já recebeu 1 e-mail hoje): ' + assunto); throw new Error('LIMITE_DIA'); }
@@ -2193,7 +2225,11 @@ function envia_(para, assunto, html, texto, imgs, anexos) {
   var de = remetente_();
   var opA = { htmlBody: html, name: CFG.remetente, inlineImages: inline, from: de, replyTo: de }; if (anexos && anexos.length) opA.attachments = anexos;
   var opB = { to: para2, subject: assunto2, htmlBody: html, body: texto, name: CFG.remetente, inlineImages: inline }; if (anexos && anexos.length) opB.attachments = anexos;
-  if (enviaBrevo_(para2, assunto2, html, texto, anexos)) return;
+  /* 14/dez/2026: e-mails de serviço (código, confirmação, boas-vindas, estudos, acesso de compra) e os avisos para a Luma saem pelo Gmail,
+     com cara de mensagem pessoal (o Brevo grátis põe rastreamento e "Cancelar inscrição", e o Gmail joga em Promoções); o Brevo fica com a régua */
+  var serv = !FORCA_BREVO_ && ((imgs || []).some(function (k) { return SERV_IMG_.test(k); }) || (anexos && anexos.length) || para2 === CFG.emailLuma || para2 === 'luma.clara.costa@gmail.com' || para2 === CFG.emailAvisos);
+  var gq = 0; try { gq = MailApp.getRemainingDailyQuota(); } catch (x) { }
+  if (!(serv && gq > (para2 === 'luma.clara.costa@gmail.com' || para2 === CFG.emailAvisos ? 25 : 3)) && enviaBrevo_(para2, assunto2, html, texto, anexos)) return;
   if (de) GmailApp.sendEmail(para2, assunto2, texto, opA);
   else MailApp.sendEmail(opB);
 }
@@ -2286,7 +2322,7 @@ function emailResumo_(r, exemplo) {
     + bloco('Quem chegou · estados', lista(r.ufs, 'Ninguém novo nesta semana'))
     + bloco('Quem chegou · profissões', lista(r.profs, 'Ninguém novo nesta semana'))
     + (function () { try { var I = indicadores(); return I.length ? bloco('Indicadores por ação (efeito dos e-mails)', I.map(function (x) { return linha(esc_(x[0]) + '<br><span style="font-size:12px">' + x[2] + ' enviados · ' + x[4] + ' voltaram · ' + x[5] + ' com plantão</span>', x[6] + ' · ' + x[7]); }).join('')) : ''; } catch (x) { return ''; } })()
-    + (exemplo ? '' : medSemana_())
+    + (exemplo ? '' : medSemana_()) + (function () { try { return blocoEntrega_(bloco, linha); } catch (x) { return ''; } })()
     + botao_('Abrir a planilha', r.planilha)
     + '<p style="margin:14px 0 0;text-align:center;font-size:12px">E-mails que ainda podem sair hoje: ' + r.cota + '.</p>';
   var rod = 'Resumo automático da Rota Padrão Ouro, toda segunda-feira às 8h.<br>Analisar Educa';
@@ -2343,12 +2379,12 @@ function emailBoasVindas_(para, v, exemplo) {
   var t4 = 'Chame colegas pelo botão de convite do jogo: os pacientes que eles protegerem somam com os seus no ranking da equipe.';
   var t5 = v[C.mkt] === 'Sim' ? 'Sem lotar sua caixa: são no máximo 2 e-mails por semana, só quando houver algo que faça sentido para o seu jogo.' : '';
   var t5h = t5.replace('2 e-mails', '<span style="white-space:nowrap">2 e-mails</span>');
-  var corpo = '<p style="margin:0 0 20px;padding:8px 12px;border-top:1px solid #E3CC97;border-bottom:1px solid #E3CC97;text-align:center;font-size:12.5px;line-height:1.5">Para não perder nossos e-mails, adicione <b style="font-weight:500">analisar.educa@gmail.com</b> aos contatos. Se este chegou no spam, marque "Não é spam".</p>' + p_(oi) + p_(t1) + '<p style="margin:0">' + t2 + '</p>' + botao_('Voltar ao jogo', entrar_(v))
+  var corpo = '<p style="margin:0 0 20px;padding:8px 12px;border-top:1px solid #E3CC97;border-bottom:1px solid #E3CC97;text-align:center;font-size:12.5px;line-height:1.5"><b style="font-weight:500">Para não perder nenhum estudo:</b> responda este e-mail com um “OK”. Assim o seu e-mail entende que as mensagens da Rota são importantes e entrega na guia Principal.</p>' + p_(oi) + p_(t1) + '<p style="margin:0">' + t2 + '</p>' + botao_('Voltar ao jogo', entrar_(v))
     + p_(t3, ';text-align:center;font-size:14px;margin-top:16px') + p_(t4, ';text-align:center;font-size:14px') + (t5 ? p_(t5h, ';text-align:center;font-size:14px') : '')
     + '<p style="margin:22px 0 0;text-align:center">' + T.bom + '</p>';
   var rod = 'Você recebeu este e-mail porque criou sua conta na Rota Padrão Ouro.<br><a href="' + CFG.linkPrivacidade + '" style="color:#0B0B0C">Privacidade</a> · Analisar Educa';
   var html = moldura_('tBoas', 'Boas-vindas à Rota', corpo, rod);
-  var txt = (nome ? 'Oi, ' + nome + '!' : 'Oi!') + '\n\n' + t1 + '\n\n' + t2 + '\nVoltar ao jogo: ' + entrar_(v) + '\n\n' + t3 + '\n\n' + t4 + (t5 ? '\n\n' + t5 : '') + '\n\n' + T.bom + '\n\n' + CONTATO_TXT_
+  var txt = 'Para não perder nenhum estudo: responda este e-mail com um “OK”.\n\n' + (nome ? 'Oi, ' + nome + '!' : 'Oi!') + '\n\n' + t1 + '\n\n' + t2 + '\nVoltar ao jogo: ' + entrar_(v) + '\n\n' + t3 + '\n\n' + t4 + (t5 ? '\n\n' + t5 : '') + '\n\n' + T.bom + '\n\n' + CONTATO_TXT_
     + '\n\nVocê recebeu este e-mail porque criou sua conta na Rota Padrão Ouro.\nPrivacidade: ' + CFG.linkPrivacidade;
   envia_(exemplo ? '[EXEMPLO]' : para, (nome ? nome + ', sua' : 'Sua') + ' conta na Rota Padrão Ouro está pronta', html, txt, ['tBoas']);
 }
@@ -2570,6 +2606,34 @@ function pontosCegos() {
   });
 }
 /* 07/dez/2026: o aluno pede, no jogo, a explicação completa de um caso por e-mail, e recebe na hora (até 15 por dia) */
+/* 14/dez/2026: Meus estudos — segunda entrega dentro do jogo: a lista dos estudos que a pessoa recebeu, o essencial e o PDF */
+function estudosDe_(id) {
+  var E = aba_('Eventos'), ne = E.getLastRow() - 1, vis = {}; if (ne < 1) return [];
+  E.getRange(Math.max(2, ne - 30000), 1, Math.min(ne, 30001), 5).getValues().forEach(function (e) {
+    if (String(e[1]) !== id) return; var tp = String(e[2]), ds = String(e[3] || ''), ids = [];
+    if (tp === 'email_explica' || tp === 'email_pontos') ids = ds.slice(ds.lastIndexOf(':') + 1).split(',');
+    else if (tp === 'estudo_gratis') ids = [String(e[4] || '')];
+    ids.forEach(function (x) { x = String(x).trim(); if (x && (PONTOS_[x] || ESTUDO_PUB_[x])) vis[x] = e[0] instanceof Date ? e[0].getTime() : 0; });
+  });
+  return Object.keys(vis).sort(function (a, b) { return vis[b] - vis[a]; }).map(function (x) {
+    var c = PONTOS_[x] || {}, pub = ESTUDO_PUB_[x];
+    return { id: x, t: String(c.t || (pub && pub.t) || 'Estudo do caso'), q: vis[x] ? Utilities.formatDate(new Date(vis[x]), CFG.fuso, 'dd/MM') : '',
+      pdf: PDFS_[x] ? 'exp' : (pub ? CFG.linkJogo + 'estudo/estudo-rota-' + x + '.pdf' : ''), ess: !!c.resumo };
+  });
+}
+function meusEstudos_(d) { var a = auth_(d.tk); if (!a) return { ok: false, erro: 'token' }; return { ok: true, L: estudosDe_(a.id) }; }
+function estudoVer_(d) {
+  var a = auth_(d.tk); if (!a) return { ok: false, erro: 'token' };
+  var id = String(d.id || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8), c = PONTOS_[id];
+  if (!c || !estudosDe_(a.id).some(function (x) { return x.id === id; })) return { ok: false, erro: 'caso' };
+  return { ok: true, t: c.t, resumo: c.resumo || '', certa: c.certa || '', pratica: c.pratica || '', check: c.check || [], mod: c.mod || '' };
+}
+function estudoPdf_(d) {
+  var a = auth_(d.tk); if (!a) return { ok: false, erro: 'token' };
+  var id = String(d.id || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8);
+  if (!PDFS_[id] || !estudosDe_(a.id).some(function (x) { return x.id === id; })) return { ok: false, erro: 'caso' };
+  try { return { ok: true, b64: Utilities.base64Encode(DriveApp.getFileById(PDFS_[id]).getBlob().getBytes()), nome: 'Estudo-' + id + '.pdf' }; } catch (x) { return { ok: false, erro: 'drive' }; }
+}
 function explica_(d) {
   var a = auth_(d.tk); if (!a) return { ok: false, erro: 'token' };
   var id = String(d.id || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8); if (!PONTOS_[id]) return { ok: false, erro: 'caso' };
