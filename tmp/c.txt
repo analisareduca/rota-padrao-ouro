@@ -2635,7 +2635,7 @@ function relatorioMes_(para, v, R, exemplo) {
   var mods = Object.keys(R.mods).map(function (m) { return [m, R.mods[m][0], R.mods[m][1]]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1] || b[1] / b[2] - a[1] / a[2]; }).slice(0, 3);
   var maxE = mods.length ? mods[0][1] : 1;
   var barra = function (x) {
-    var w = Math.max(6, Math.round(100 * x[1] / x[2])), nomeM = x[0].replace(/^Módulo (\d+) · /, 'Módulo $1 · ');
+    var w = Math.max(6, Math.round(100 * x[1] / x[2])), nomeM = x[0].replace(/^Módulo \d+ · /, '');   /* só o tema: as aulas ainda não estão todas gravadas (14/dez/2026) */
     return '<p style="margin:0 0 6px;' + F + 'font-size:14px;line-height:1.4;' + BR + '">' + esc_(nomeM) + '</p>'
       + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td style="background:rgba(250,248,244,.08);border-radius:6px;height:10px;font-size:0;line-height:0"><div style="width:' + w + '%;height:10px;background:#C4A157;border-radius:6px;font-size:0;line-height:0">&nbsp;</div></td>'
       + '<td width="96" align="right" style="padding-left:10px;white-space:nowrap;' + F + 'font-size:12.5px;' + CR + '">' + x[1] + ' de ' + x[2] + ' casos</td></tr></table>';
@@ -2643,7 +2643,7 @@ function relatorioMes_(para, v, R, exemplo) {
   var topo = mods[0], nTopo = topo ? (topo[0].match(/Módulo (\d+)/) || [])[1] : '', nomeTopo = topo ? topo[0].replace(/^Módulo \d+ · /, '') : '';
   var hab = Object.keys(R.hab).sort(function (a, b) { return R.hab[b] - R.hab[a]; })[0];
   var foco = [];
-  if (topo) foco.push('Rever o Módulo ' + nTopo + ' (' + nomeTopo + '), com atenção a ' + (FOCO_MOD_[nTopo] || 'como investigar antes de decidir') + '.');
+  if (topo) foco.push('Ponto de atenção em ' + nomeTopo + ': ' + (FOCO_MOD_[nTopo] || 'como investigar antes de decidir') + '.');
   if (hab) foco.push('Antes de decidir, perguntar o que mudou: equipamento, reagente, calibrador, controle ou amostra. É o que evita ' + hab + '.');
   if (R.casos.length) foco.push('Voltar ao jogo e treinar de novo ' + (R.casos.length === 1 ? 'o caso que mais te pegou' : 'os ' + R.casos.length + ' casos que mais te pegaram') + ' (abaixo). O estudo completo de cada um você pede no próprio jogo.');
   var etapa = function (n, t) { return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px"><tr><td width="34" valign="top"><div style="width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;background:#C4A157;color:#1C1A17;' + F + 'font-size:13px;font-weight:500">' + n + '</div></td><td valign="top" style="padding-top:3px;' + F + 'font-size:15px;line-height:1.6;' + CR + '">' + esc_(t) + '</td></tr></table>'; };
