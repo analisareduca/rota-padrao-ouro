@@ -3891,7 +3891,7 @@ function preMarca(t){try{var ap=LS.get('rpo3.ap','');if(SRV.on&&ap)api('eventos'
 /* 13/dez/2026: quem entra no jogo direto cadastra logo no início; jogar antes do cadastro só vale para quem vem do Caso do dia (ou já começou) */
 try{if(/[?&]de=caso/.test(location.search))sessionStorage.setItem('rpo3.deCaso','1')}catch(e){}
 function deCaso(){try{return sessionStorage.getItem('rpo3.deCaso')==='1'||!!LS.get('rpo3.pre',null)}catch(e){return false}}
-function prePode(){return !conta&&!Object.keys(contas()).length&&!!D[PRE_ID]&&!LS.get('rpo3.duelo',null)&&!window.RPO_CONV&&deCaso()}
+function prePode(){return !conta&&!Object.keys(contas()).length&&!!D[PRE_ID]&&!LS.get('rpo3.duelo',null)&&!window.RPO_CONV}
 function preI(){var i=+LS.get('rpo3.preI',0)||0;return Math.min(i,PRE_LISTA.length-1)}
 function preFix(){try{if(D.bE){D.bE.titulo='Alarme da cubeta <em>com a fila cheia</em>';if(D.bE.cli&&D.bE.cli[2].indexOf('25')<0)D.bE.cli[2]=D.bE.cli[2].replace('Posso continuar?','Já rodamos 25 pacientes desde o alarme. Posso continuar?')}if(D.bM&&D.bM.cli&&D.bM.cli[2].indexOf('urina')<0)D.bM.cli[2]=D.bM.cli[2].replace(/(\.)(\s*O kit)/,'. Um deles contou que a urina ficou escura.$2')}catch(e){}}
 function preAvImg(){var a=LS.get('rpo3.avPre','');if(!a)return '';if(PRE_ASS&&a.indexOf('LAB_')===0)a=a.replace('LAB_','ASS_');if(!PRE_ASS&&a.indexOf('ASS_')===0)a=a.replace('ASS_','LAB_');return '/av/th_'+a+'.jpg'}
