@@ -2147,7 +2147,18 @@ window.addEventListener('pagehide',despedida);
 (function(){var n=0;function lg(t){if(n++>=6)return;try{ev('erro_jogo',String(t).slice(0,190))}catch(e){}}
  window.addEventListener('error',function(e){lg((e.message||'erro')+' @'+(e.lineno||0)+':'+(e.colno||0))});
  window.addEventListener('unhandledrejection',function(e){var r=e.reason;lg('promessa: '+((r&&r.message)||r))});
- try{var g=document.getElementById('gl');g.addEventListener('webglcontextlost',function(e){e.preventDefault();lg('3D perdido · '+Math.round(performance.now()/1000)+'s');try{localStorage.setItem('rpo3.perdeu3d',String((+(localStorage.getItem('rpo3.perdeu3d')||0))+1))}catch(x){}try{syncAgenda(300)}catch(x){}},false);g.addEventListener('webglcontextrestored',function(){lg('3D voltou');try{salva()}catch(x){}setTimeout(function(){location.reload()},400)},false)}catch(e){}
+ try{var g=document.getElementById('gl');g.addEventListener('webglcontextlost',function(e){e.preventDefault();lg('3D perdido · '+Math.round(performance.now()/1000)+'s');try{localStorage.setItem('rpo3.perdeu3d',String((+(localStorage.getItem('rpo3.perdeu3d')||0))+1))}catch(x){}try{syncAgenda(300)}catch(x){}},false);/* 23/dez/2026: o 3D agora volta no mesmo lugar, sem recarregar o jogo inteiro (recarregar gastava a memória toda de novo e o 3D caía outra vez); só recarrega se ele não voltar, e no máximo 1 vez por minuto */
+  var REC={tm:0};window.RPO_3D=REC;
+  function podeRec(){var u=0;try{u=+(sessionStorage.getItem('rpo3.rec3d')||0)}catch(x){}return Date.now()-u>60000}
+  function recarrega(){if(!podeRec())return false;try{sessionStorage.setItem('rpo3.rec3d',String(Date.now()))}catch(x){}try{if(J.tela==='jogo'&&J.trilha)salva()}catch(x){}lg('3D recarregado');try{despedida()}catch(x){}setTimeout(function(){location.reload()},400);return true}
+  function vigia(){clearTimeout(REC.tm);REC.tm=setTimeout(function(){if(!R.getContext().isContextLost())return;if(document.hidden){vigia();return}recarrega()},5000)}
+  g.addEventListener('webglcontextlost',function(){REC.caiu=true;vigia()},false);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&REC.caiu)vigia()});
+  g.addEventListener('webglcontextrestored',function(){clearTimeout(REC.tm);setTimeout(function(){try{
+    if(R.getContext().isContextLost())return;
+    Object.keys(MUNDOS).forEach(function(k){var M=MUNDOS[k];if(M&&M.env){var pm=new T.PMREMGenerator(R);M.env=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}});
+    if(J.mundo)modoReal(!!J.mundo.real);FPSM.feito=true;GRAF='leve';aplicaLeve(true);if(J.mundo)visualLab();J.parado3d=0;R.render(cena,cam);REC.caiu=false;REC.ok=(REC.ok||0)+1;lg('3D voltou')
+   }catch(x){lg('3D não voltou: '+((x&&x.message)||x));recarrega()}},60)},false)}catch(e){}
 })();
 /* quem abre o jogo (mesmo sem conta) conta no funil da semana, sem dado pessoal: só um número aleatório deste aparelho */
 function abriuJogo(){var ap=LS.get('rpo3.ap',null);if(!ap){ap=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);LS.set('rpo3.ap',ap)}if(!SRV.on)return;/* 29/nov/2026: quem abre o convite de um colega conta para quem convidou (1 vez por aparelho) */var cv='',kc=window.RPO_CONV;if(kc&&kc!==(conta&&conta.codigo)&&!LS.get('rpo3.convAb.'+kc,0)){cv=' · conv:'+kc;LS.set('rpo3.convAb.'+kc,1)}try{api('eventos',{ap:ap,tk:(conta&&conta.tk)||'',ev:[[Date.now(),'abriu','ap:'+ap+' · '+origemDe()+' · '+uaCurto()+cv,'','']]}).catch(function(){})}catch(e){}}
@@ -3058,6 +3069,9 @@ function quadro(dt,agora){if(CI.on)introQuadro(dt);if(HC.on)historiaQuadro(dt);
   if(J.tela==='jogo')radar()}
  J.quadro=(J.quadro||0)+1;if(document.hidden)return;var leve=J.tela!=='jogo'&&J.tela!=='tTitulo'&&J.tela!=='tFase'&&J.tela!=='intro';if(J.pausa&&J.tela!=='jogo')leve=true;
  if(MOBILE&&!LEVE_ON&&!J.prPoupa&&performance.now()>720000){J.prPoupa=1;try{R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));ajusta()}catch(e){}}   /* 12/dez/2026: sessões longas no celular gastam menos memória de vídeo */
+ /* 23/dez/2026: em celular com pouca memória (ou que já perdeu o 3D), as telas de menu mostram o cenário parado: o 3D descansa enquanto a pessoa lê */
+ if(window.RPO_3D&&RPO_3D.caiu)return;
+ if(leve&&(MEM_BAIXA||LEVE_ON)&&!CI.on&&!HC.on){var ch=J.tela+'|'+(J.mundo?J.mundo.nome:'')+'|'+window.innerWidth+'x'+window.innerHeight;if(ch!==J.ch3d){J.ch3d=ch;J.parado3d=0}J.parado3d=(J.parado3d||0)+1;if(J.parado3d>90)return}else J.ch3d='';
  if(!leve||J.quadro%(J.pausa?6:3)===0)R.render(cena,cam)}
 
 /* página de entrada: depois do crachá, abre sozinho o caminho que a pessoa escolheu lá */
