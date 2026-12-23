@@ -37,11 +37,11 @@ var texCidade=cv(1024,512,function(g,w,h){var s=g.createLinearGradient(0,0,0,h);
  g.fillStyle='rgba(238,241,242,.35)';g.fillRect(0,0,w,h)});
 var texTeclado=cv(512,360,function(g,w,h){g.fillStyle='#C9CDD1';g.fillRect(0,0,w,h);g.fillStyle='#2A2D31';for(var r=0;r<5;r++)for(var c=0;c<14;c++){rr(g,22+c*33,26+r*40,28,30,4);g.fill()}
  rr(g,150,232,212,30,4);g.fill();g.fillStyle='#B9BEC3';rr(g,170,275,172,78,8);g.fill()});
-var texQuadro=cv(1024,576,function(g,w,h){g.fillStyle='#FBFBF9';g.fillRect(0,0,w,h);g.fillStyle='#2A2D31';g.font='italic 500 44px Jost';g.fillText('Visitas da semana',48,82);
- g.font='italic 400 36px Jost';['ter · Laboratório Vitta','qui · Lab Express 24h','sex · Treinamento de CQ, 14h'].forEach(function(t,i){g.fillText(t,64,150+i*58)});
+var texQuadro=cv(1024,576,function(g,w,h){g.fillStyle='#FBFBF9';g.fillRect(0,0,w,h);g.fillStyle='#2A2D31';g.font='500 44px Jost';g.fillText('Visitas da semana',48,82);
+ g.font='400 36px Jost';['ter · Laboratório Vitta','qui · Lab Express 24h','sex · Treinamento de CQ, 14h'].forEach(function(t,i){g.fillText(t,64,150+i*58)});
  g.strokeStyle='#2A2D31';g.lineWidth=3;g.beginPath();g.moveTo(48,100);g.lineTo(420,104);g.stroke();
- g.font='italic 500 40px Jost';g.fillStyle='#2A2D31';g.fillText('Meta: resolver no 1º contato',48,400);g.strokeStyle='#C4A157';g.beginPath();g.moveTo(48,418);g.lineTo(600,424);g.stroke();
- g.fillStyle='#2A2D31';g.font='italic 400 32px Jost';g.fillText('investigar antes de trocar o kit',64,470);g.fillText('pedir os controles e o lote',64,512)});
+ g.font='500 40px Jost';g.fillStyle='#2A2D31';g.fillText('Meta: resolver no 1º contato',48,400);g.strokeStyle='#C4A157';g.beginPath();g.moveTo(48,418);g.lineTo(600,424);g.stroke();
+ g.fillStyle='#2A2D31';g.font='400 32px Jost';g.fillText('investigar antes de trocar o kit',64,470);g.fillText('pedir os controles e o lote',64,512)});
 var texPainel=cv(1024,576,function(g,w,h){g.fillStyle=OW;g.fillRect(0,0,w,h);g.fillStyle=PQ;g.fillRect(0,0,w,70);g.fillStyle=OW;g.font='500 30px Jost';g.textBaseline='middle';g.fillText('Painel da assessoria científica',32,36);g.fillStyle=G;g.fillRect(0,68,w,3);
  var kp=[['23','chamados hoje'],['78%','resolvidos no 1º contato'],['26 min','tempo médio'],['4','visitas na semana']];
  kp.forEach(function(k,i){var x=28+i*246;g.fillStyle='#fff';rr(g,x,96,228,140,14);g.fill();g.strokeStyle='#E3DACB';g.lineWidth=2;g.stroke();g.fillStyle=PQ;g.font='600 56px "Cormorant Garamond"';g.fillText(k[0],x+20,150);g.fillStyle=K;g.font='400 21px Jost';g.fillText(k[1],x+20,206)});
