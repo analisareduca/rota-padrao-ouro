@@ -18,7 +18,7 @@
     + '#rpoApp b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:21px;line-height:1.15}#rpoApp b em{color:#C4A157}'
     + '#rpoApp p{margin:2px 0 0;font-size:13.5px;line-height:1.4}#rpoApp .bt{display:block;width:100%;margin-top:12px;border:0;border-radius:8px;padding:12px;font:500 15.5px Jost,Arial,sans-serif;color:#0B0B0C;background:linear-gradient(180deg,#D0B06C,#C4A157 55%,#B38F46);cursor:pointer}'
     + '#rpoApp .no{display:block;width:100%;margin-top:6px;border:0;background:none;font:400 14px Jost,Arial,sans-serif;color:#0B0B0C;padding:6px;cursor:pointer}'
-    + '#rpoApp ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.55}#rpoApp ol span{display:inline-block;border:1px solid #E3CC97;border-radius:6px;padding:0 6px;margin:0 2px}';
+    + '#rpoApp ol{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.55}#rpoApp ol span{display:inline-block;border:1px solid #E3CC97;border-radius:7px;padding:0 6px;margin:0 2px}';
   function mostra() {
     if (document.getElementById('rpoApp') || document.getElementById('rpoPush') || (!pedido && !safari)) return;
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
