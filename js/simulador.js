@@ -107,7 +107,9 @@ function gasta(n) { J.min += n; pintaHora(); const e = $('#hrM'); e.textContent 
 const LET = ['Amostra', 'Lote e reagentes', 'Equipamento', 'Médico e clínica']; let CAD = [[], [], [], []], PASSOS = [];
 function anota(i, t) { if (CAD[i].includes(t)) return; CAD[i].push(t); PASSOS.push(i); SONS.pista(); aviso(LET[i], t); pintaCad(); }
 function pintaCad() { $('#cad').querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', CAD[i].length > 0)); }
-const htmlCad = () => LET.map((n, i) => '<div class="cd"><b>' + n + '</b>' + (CAD[i].length ? CAD[i].map(t => '<p>' + esc(t) + '</p>').join('') : '<p class="vz">Ainda não investigado</p>') + '</div>').join('');
+let CONC = ['', '', '', '']; function anotaMudo(i, t) { if (CAD[i].includes(t)) return; CAD[i].push(t); PASSOS.push(i); pintaCad(); }
+function conclui(i, t) { CONC[i] = t; pintaCad(); }
+const htmlCad = () => LET.map((n, i) => '<div class="cd"><b>' + n + (CONC[i] ? ' · ' + esc(CONC[i].toLowerCase()) : '') + '</b>' + (CAD[i].length ? CAD[i].map(t => '<p>' + esc(t) + '</p>').join('') : '<p class="vz">Ainda não investigado</p>') + '</div>').join('');
 $('#cad').onclick = () => { if (J.posto || !J.on) return; ac(); SONS.toque(); J.posto = 'cad'; F('<p class="q">Caderno da investigação</p>' + htmlCad(), ['Voltar']).then(sai); };
 /* ---- missão e espera de chegada ---- */
 function missao(t, k) { ZONA = null; $('#mT').textContent = t; J.obj = k || null; }
@@ -166,7 +168,7 @@ try { const m = location.search.match(/[?&]c=([A-Za-z0-9]{4,12})/), C = contaR()
 function recibo(t, c, v, pac) { const C = contaR(); if (recF[t + c]) return recF[t + c]; { try { const L = lsR('rpo3.simFeitos', []); L.push({ t, c, v, p: pac, e: C ? C.email : '', em: Date.now() }); localStorage.setItem('rpo3.simFeitos', JSON.stringify(L.slice(-60))); } catch (e) {} }
   let ja = C && C.sim && C.sim[t + ':' + c] ? C.sim[t + ':' + c].p || 0 : 0; lsR('rpo3.simFeitos', []).slice(0, -1).forEach(x => { if (x.t === t && x.c === c && (!x.e || (C && x.e === C.email))) ja = Math.max(ja, x.p); });
   const n = Math.max(0, pac - ja); return recF[t + c] = { n, conta: !!C, bt: C ? 'Levar para o ranking' : 'Criar meu crachá', url: C ? '/jogar/' : '/jogar/?cadastro', tx: !C ? 'Crie o seu crachá na Rota para guardar este resultado e entrar no ranking.' : n ? (n === 1 ? '1 paciente novo entra' : n + ' pacientes novos entram') + ' no seu ranking quando você voltar para a Rota.' : 'No ranking vale o seu melhor resultado em cada causa. Desta vez, ele continua o mesmo.' }; }
-window.SIM = { cartela, desenha, CN, recibo, linkC, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, zeraCad: () => { CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
+window.SIM = { cartela, desenha, CN, recibo, linkC, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, anotaMudo, conclui, zeraCad: () => { CONC = ['', '', '', '']; CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
 /* ---- início ---- */
 (async () => {
   const ba = $('.ba i'), pr = k => { ba.style.width = k * 100 + '%'; };
