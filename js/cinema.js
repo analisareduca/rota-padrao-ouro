@@ -6,12 +6,12 @@
 const T = window.THREE; if (!T) return;
 /* a distância de cada ponto vai no canal alfa das peças opacas: é dela que sai o foco da lente */
 const ZM = 14;
-T.ShaderChunk.encodings_fragment += '\n#ifdef FOCO_Z\n gl_FragColor.a = sqrt( clamp( ( 1.0 / gl_FragCoord.w ) / ' + ZM.toFixed(1) + ', 0.0, 1.0 ) );\n#endif\n';
+T.ShaderChunk.encodings_fragment += '\n#ifdef FOCO_Z\n #ifdef PESSOA\n gl_FragColor.a = 0.0;\n#else\n gl_FragColor.a = sqrt( clamp( ( 1.0 / gl_FragCoord.w ) / ' + ZM.toFixed(1) + ', 0.0, 1.0 ) );\n#endif\n#endif\n';
 const visto = new WeakSet();
-function prepara(m) { if (visto.has(m)) return; visto.add(m); if (m.transparent) { if (m.blending === T.NormalBlending) { m.blending = T.CustomBlending; m.blendEquation = T.AddEquation; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; } } else { m.defines = Object.assign({}, m.defines, { FOCO_Z: 1 }); m.needsUpdate = true; } }
+function prepara(m) { if (visto.has(m)) return; visto.add(m); if (m.transparent) { if (m.blending === T.NormalBlending) { m.blending = T.CustomBlending; m.blendEquation = T.AddEquation; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; } } else { m.defines = Object.assign({}, m.defines, m.skinning ? { FOCO_Z: 1, PESSOA: 1 } : { FOCO_Z: 1 }); m.needsUpdate = true; } }
 const olha = o => { const m = o.material; if (m) Array.isArray(m) ? m.forEach(prepara) : prepara(m); };
 const VS = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const COC = 'uniform vec4 fz;float coc(float a){float z=a*a*' + ZM.toFixed(1) + ';return clamp(max((z-fz.x-fz.y)/fz.z,(fz.x-z-.45*fz.x)/(.4*fz.x)),0.,1.)*fz.w;}';
+const COC = 'uniform vec4 fz;float coc(float a){float z=a*a*' + ZM.toFixed(1) + ';return clamp((z-fz.x-fz.y)/fz.z,0.,1.)*fz.w;}';
 function cria(R, cena, cam, op) {
   op = op || {}; const gl2 = R.capabilities.isWebGL2, F = { d: 2.4, folga: 1.2, faixa: 5, max: .55 }, A = { d: 2.4, folga: 1.2, faixa: 5, max: .55 };
   let ok = gl2 && !op.leve, RT, q1, q2, b1, b2, w = 0, h = 0;
@@ -33,7 +33,8 @@ void main(){vec4 s=texture2D(t,v);vec4 q=texture2D(f,v);vec3 c=mix(s.rgb,q.rgb/m
  c+=vec3(.034,.026,.014)*(1.-l)*(1.-l);                  /* sombra quente, nunca preta pura */
  c*=mix(vec3(1.),vec3(1.015,1.,.962),l);                   /* luz de fim de tarde */
  vec2 p=(v-.5)*vec2(min(as,1.25),min(1./as,1.35));float r=smoothstep(.34,.98,length(p)*1.25);c*=1.-.46*vin*r;
- gl_FragColor=vec4(c,1.);}`, C);
+ /* as pessoas ficam com a luz e a cor originais (pedido da Luma, 28/dez) */
+ gl_FragColor=vec4(mix(s.rgb,c,smoothstep(.02,.12,s.a)),1.);}`, C);
   const alvo = (a, b, x) => new T.WebGLRenderTarget(a, b, Object.assign({ minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat, type: T.UnsignedByteType, depthBuffer: false, stencilBuffer: false, generateMipmaps: false }, x || {}));
   const solta = () => [RT, q1, q2, b1, b2].forEach(x => x && x.dispose());
   function redim() {

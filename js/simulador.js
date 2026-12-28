@@ -21,7 +21,6 @@ let W3 = null;
 const CN = window.CINE ? CINE.cria(R, cena, cam, { leve: LEVE || /[?&]semcinema/.test(location.search) }) : null; let POE = null;
 const desenha = () => { if (CN) CN.desenha(); else R.render(cena, cam); };
 const FOCOS = { ini: { d: 2.7, folga: 1.2, faixa: 6, max: .6 }, anda: { d: 2.4, folga: 2.2, faixa: 7, max: .5 } };
-function sol() { const v = SALA === 'E' ? [-.86, .22, .42] : [-.42, .24, -1], l = new T.DirectionalLight(0xffd9a0, 1.7), c = new T.HemisphereLight(0xfff0da, 0x4a4034, .06); l.position.set(...v); cena.add(l, c); }
 /* ---- lugares da sala: p = onde a pessoa para; m = marcador; cam = enquadramento de perto ---- */
 const CFG = window.SIMCFG || {}, SALA = CFG.sala || 'P', CH = CFG.chave || 'estado';
 const LUG = CFG.LUG || {
@@ -170,10 +169,9 @@ window.SIM = { cartela, desenha, CN, recibo, linkC, J, LUG, NPC, EU, F, E, ir, s
   const ba = $('.ba i'), pr = k => { ba.style.width = k * 100 + '%'; };
   try {
     pr(.12); const s = LS.get(CH) || {}, av = id => new Promise(ok => AV3.carrega(id, '/av/', ok));
-    const ok = await LAB3D.prepara(SALA); if (!ok) throw Error('sem sala'); pr(.6); W3 = LAB3D.cria(SALA, R); cena.add(W3.G); cena.environment = W3.env; sol(); if (CN && CN.ligado) W3.G.traverse(o => { const m = o.material; if (m && m.name === 'EXT_cidade' && !m.userData.cn) { m.userData.cn = 1; m.color.setRGB(4.2, 3.8, 3.2); } }); if (window.CINE && !CALMO && !LEVE) { POE = CINE.poeira(W3.lim, 90); cena.add(POE); } CAIXAS = W3.col; LIM = W3.lim; CAML = W3.camLim; CAIXAS.forEach(c => { c.alto = c.z0 === 1.76 || (c.x1 - c.x0 < .72 && c.z1 - c.z0 > 3); });
+    const ok = await LAB3D.prepara(SALA); if (!ok) throw Error('sem sala'); pr(.6); W3 = LAB3D.cria(SALA, R); cena.add(W3.G); cena.environment = W3.env; if (CN && CN.ligado) W3.G.traverse(o => { const m = o.material; if (m && m.name === 'EXT_cidade' && !m.userData.cn) { m.userData.cn = 1; m.color.setRGB(4.2, 3.8, 3.2); } }); if (window.CINE && !CALMO && !LEVE) { POE = CINE.poeira(W3.lim, 90); cena.add(POE); } CAIXAS = W3.col; LIM = W3.lim; CAML = W3.camLim; CAIXAS.forEach(c => { c.alto = c.z0 === 1.76 || (c.x1 - c.x0 < .72 && c.z1 - c.z0 > 3); });
     EU.id = s.av || new URLSearchParams(location.search).get('av') || CFG.av || 'LAB_F01'; EU.A = await av(EU.id); if (!EU.A) throw Error('sem avatar'); EU.root = EU.A.root; cena.add(EU.root); EU.root.rotation.y = EU.ang; pr(.8);
     { const res = { LAB_M01: 'LAB_M16', LAB_F03: 'LAB_F01', LAB_F08: 'LAB_F15', ASS_M01: 'ASS_M16', ASS_F03: 'ASS_F15', ASS_F08: 'ASS_F01' }; for (const k in NPC) if (NPC[k].id === EU.id) NPC[k].id = res[EU.id] || NPC[k].id; } for (const k in NPC) { const n = NPC[k]; n.A = await av(n.id); if (n.A) { cena.add(n.A.root); n.A.root.rotation.y = n.ang; n.A.pose({}, 0); } }
-    if (CN && CN.ligado) { const baixa = (o, k) => o && o.traverse(q => { [].concat(q.material || []).forEach(m => { if (m.isMeshStandardMaterial && !m.userData.cn) { m.userData.cn = 1; m.envMapIntensity *= k; } }); }); baixa(EU.root, .42); for (const k in NPC) baixa(NPC[k].A && NPC[k].A.root, .54); }
     fazMarcas(); if (!TOQUE) { const d = $('#dica'); d.textContent = 'W, A, S, D ou setas para andar. Arraste para girar.'; d.classList.add('pc'); }
     redim(); addEventListener('resize', redim); pintaHora(); if (ABER) poseAber(0); camera(0, true); R.compile(cena, cam); pr(1); quadro(); $('#ini').classList.remove('car'); $('.ba').hidden = true; window.PLANTAO.abre(); window.__pronto = 1;
   } catch (e) { console.error(e); $('#iT').textContent = 'A sala em 3D não abriu neste aparelho. Confira a internet e tente de novo.'; $('.ba').hidden = true; const b = $('#bI'); b.hidden = false; b.textContent = 'Voltar para a Rota'; b.onclick = () => { location.href = '/jogar/'; }; }
