@@ -1427,7 +1427,7 @@ body.tranq #cron,body.tranq #hDv,body.tranq .dvp,body.tranq #tTm,body.tranq .fb-
 <script src="/js/av.js"></script>
 <script src="/js/labreal.js"></script>
 <script src="/js/labportes.js"></script>
-<script src="/js/lab3d.js"></script>
+<script src="/js/lab3d.js?v=2"></script>
 <script src="/js/faculdade.js"></script>
 <script src="/js/escritorio.js"></script>
 <script>
@@ -1875,7 +1875,7 @@ function povoaAv(){if(povoaAv.feito||!REAL||!MUNDOS.cidade)return;povoaAv.feito=
   if(P.x!=null){A.root.position.set(q.cx+P.x,0,z);A.root.rotation.y=P.ang;peds.push({m:A.root,parado:true,t:r()*9})}
   else{var seg={z:z,a:q.cx+P.a,b:q.cx+P.b,hor:true};peds.push({m:A.root,seg:seg,s:seg.a+r()*(seg.b-seg.a),dir:r()<.5?1:-1,v:1.05+r()*.35})}})})}
 /* prepara o laboratório e os avatares enquanto a pessoa faz o cadastro */
-function aquece(){if(aquece.feito||!REAL)return;aquece.feito=true;try{var p3=porteAtual();if(tem3D(p3))setTimeout(function(){LAB3D.prepara(p3)},1200)}catch(e){}setTimeout(function(){preAv('analista');setTimeout(function(){if(MEM_BAIXA){try{temLabK(porteAtual())}catch(e){}return}if(!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}setTimeout(function(){temLabK('P')},2500)},1500)},300)}
+function aquece(){if(aquece.feito||!REAL)return;aquece.feito=true;try{var p3=porteAtual();if(tem3D(p3))setTimeout(function(){LAB3D.prepara(p3)},1200)}catch(e){}setTimeout(function(){preAv('analista');setTimeout(function(){if(MEM_BAIXA){try{temLabK(porteAtual())}catch(e){}return}if(!MUNDOS.lab){MUNDOS.lab=labPorte('G');MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}setTimeout(function(){temLabK('P')},2500)},1500)},300)}
 function fovBase(){return J.mundo&&J.mundo.real?(window.innerWidth<window.innerHeight?64:50):FOVB}
 
 /* ===== estado do jogo ===== */
@@ -2315,8 +2315,10 @@ $('#persOutra').addEventListener('click',function(){ac();LS.del('rpo3.sessao');c
 [['fLogin','e3'],['fCodigo','e5']].forEach(function(x){$('#'+x[0]).addEventListener('input',function(){$('#'+x[1]).textContent=''})});
 function recomendado(){if(!conta)return'analista';if(conta.ass==='Sim'||conta.ass==='Ainda não, mas quero')return'assessoria';return'analista'}
 function primeiroNome(n){var p=String(n||'').trim().split(/\s+/)[0]||'';return p.charAt(0).toUpperCase()+p.slice(1)}
-function abrePers(){$('#persDias').innerHTML=(J.simMsg?'<p class="sim-ok" role="status">'+J.simMsg+'</p>':'')+htmlDiasCurto();J.simMsg='';$('#persK').textContent=conta&&conta.nome?'Olá, '+primeiroNome(conta.nome):'Rota Padrão Ouro';/* 29/nov/2026: atualização do jogo nunca apaga o progresso de ninguém */if(conta&&conta.vp!==3){conta.vp=3;salvaConta(conta)}var rec=recomendado();$('#persL').innerHTML=['analista','assessoria'].map(function(t){var p=prog(t);return '<button class="pc" type="button" data-t="'+t+'"><span class="pc-ic">'+IC[t]+'</span><span><b>'+FASE[t].nomeP+'</b><small>'+(t==='analista'?'Plantões no laboratório: bancada, equipamentos e liberação de laudos.':'Expedientes com chamados remotos e visitas de carro aos clientes.')+'</small><span class="pc-t">'+(t==='analista'?'Plantão':'Expediente')+'</span>'+statusTrilha(t)+'</span>'+(t===rec?'<span class="rec">Recomendado para você</span>':'')+'</button>'}).join('');
- $$('#persL .pc').forEach(function(b){b.addEventListener('click',function(){SFX.toque();var t=b.getAttribute('data-t');entraTrilha(t,function(){if(REAL)abreAv(t);else comeca(t)})})});mostra('tPers');hud(false)}
+function abrePers(){$('#persDias').innerHTML=(J.simMsg?'<p class="sim-ok" role="status">'+J.simMsg+'</p>':'')+htmlDiasCurto();J.simMsg='';$('#persK').textContent=conta&&conta.nome?'Olá, '+primeiroNome(conta.nome):'Rota Padrão Ouro';/* 29/nov/2026: atualização do jogo nunca apaga o progresso de ninguém */if(conta&&conta.vp!==3){conta.vp=3;salvaConta(conta)}var rec=recomendado();$('#persL').innerHTML=['analista','assessoria'].map(function(t){var p=prog(t);return '<button class="pc" type="button" data-t="'+t+'"><span class="pc-ic">'+IC[t]+'</span><span><b>'+FASE[t].nomeP+'</b><small>'+(t==='analista'?'Plantões no laboratório: bancada, equipamentos e liberação de laudos.':'Expedientes com chamados remotos e visitas de carro aos clientes.')+'</small><span class="pc-t">'+(t==='analista'?'Plantão':'Expediente')+'</span>'+statusTrilha(t)+'</span>'+(t===rec?'<span class="rec">Recomendado para você</span>':'')+'</button>'}).join('')+(conta&&plDe('analista')>=3?'<button class="pc" type="button" id="persRot"><span class="pc-ic">'+IC.analista+'</span><span><b>Rotina do dia</b><small>Quatro casos por plantão, com testes rápidos e point of care. Os casos e as causas mudam sempre.</small><span class="pc-t">Simulador em 3D</span><span class="feito">Conta para o seu ranking</span></span></button>':'');
+ /* 28/dez/2026: rotina sem fim, liberada depois de 3 plantões */
+ if($('#persRot'))$('#persRot').onclick=function(){SFX.toque();ev('simulador_3d','Abriu a rotina do dia em 3D');setTimeout(function(){location.href='/simulador/rotina.html'+(conta&&conta.av&&conta.av.analista?'?av='+encodeURIComponent(conta.av.analista):'')},350)};
+ $$('#persL .pc[data-t]').forEach(function(b){b.addEventListener('click',function(){SFX.toque();var t=b.getAttribute('data-t');entraTrilha(t,function(){if(REAL)abreAv(t);else comeca(t)})})});mostra('tPers');hud(false)}
 function abreAv(t){J.avT=t;try{var sp=LS.get('rpo3.sexoPre','');if(conta&&!conta.sexo&&(sp==='f'||sp==='m')){conta.sexo=sp;salvaConta(conta)}}catch(e){}$('#avK').textContent=FASE[t].nomeP;$('#avOk').textContent=t==='analista'?'Começar o plantão':'Começar o expediente';
  mostraAvs(t);   /* 12/dez/2026: sem pergunta de gênero; todos os avatares numa grade só */
  mostra('tAv');hud(false);$('#tAv').scrollTop=0}
@@ -2360,7 +2362,7 @@ function st(id,o,y){var e=document.getElementById(id);e.style.opacity=o<.002?'0'
 function somIntro(f){if(AC&&AC.state==='running'&&som)f()}
 function introInicia(){musica('intro','luz');CI.on=true;CI.t=0;CI.i=-1;CI.som=-1;CI.mundo=null;$$('.tela').forEach(function(t){t.classList.remove('on')});J.tela='intro';hud(false);J.camModo='intro';cv.style.transition='none';$('#intro').classList.add('on');
  /* o laboratório e os personagens das cenas carregam enquanto a cidade aparece */
- if(REAL){setTimeout(function(){if(!MEM_BAIXA&&!MUNDOS.lab){MUNDOS.lab=labReal();MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}},350);
+ if(REAL){setTimeout(function(){if(!MEM_BAIXA&&!MUNDOS.lab){MUNDOS.lab=labPorte('G');MUNDOS.lab.G.visible=false;cena.add(MUNDOS.lab.G)}},350);
   var poe=function(){if(CI.on&&CI.mundo==='lab'){poeNpcs();introSomb()}};
   var L=npcsLab();carregaAv(L[2],function(){poe();carregaAv(V2.id,function(){});L.forEach(function(id){carregaAv(id,poe)})})}}
 /* os vilões aparecem como sombra: não são uma pessoa, são o que qualquer profissional pode virar */
@@ -2418,7 +2420,7 @@ function irTitulo(){limpa();J.pausa=true;hud(false);carrega('cidade');luz('tarde
 /* ===== mundo, jogador e carro ===== */
 /* 9/dez/2026: em celular com pouca memória, ao trocar de laboratório, apaga da memória o laboratório anterior (ele é montado de novo se precisar) */
 function soltaLabs(nome){if(!MEM_BAIXA)return;['labP','labM','lab'].forEach(function(k){var M=MUNDOS[k];if(k===nome||!M)return;var avs=[];M.G.traverse(function(o){if(o!==M.G&&(o.userData&&o.userData.av||o===jogador))avs.push(o)});avs.forEach(function(o){if(o.parent)o.parent.remove(o)});cena.remove(M.G);M.G.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){for(var q in m){var v=m[q];if(v&&v.isTexture)v.dispose()}m.dispose()})});delete MUNDOS[k];if(J.comp)delete J.comp[k]})}
-function carrega(nome){soltaLabs(nome);['P','M','G'].forEach(function(p){if((LAB_K[p]||'lab')===nome)troca3D(p,nome)});if(!MUNDOS[nome]){MUNDOS[nome]=nome==='cidade'?mundoCidade():(nome==='faculdade'&&window.FACULDADE)?window.FACULDADE(THREE,R):(nome==='labP'?labPorte('P'):(nome==='labM'?labPorte('M'):(REAL?labReal():mundoLab())));if(nome==='cidade')povoa(MUNDOS[nome]);cena.add(MUNDOS[nome].G)}
+function carrega(nome){soltaLabs(nome);['P','M','G'].forEach(function(p){if((LAB_K[p]||'lab')===nome)troca3D(p,nome)});if(!MUNDOS[nome]){MUNDOS[nome]=nome==='cidade'?mundoCidade():(nome==='faculdade'&&window.FACULDADE)?window.FACULDADE(THREE,R):(nome==='labP'?labPorte('P'):labPorte(nome==='labM'?'M':'G'));if(nome==='cidade')povoa(MUNDOS[nome]);cena.add(MUNDOS[nome].G)}
  Object.keys(MUNDOS).forEach(function(k){MUNDOS[k].G.visible=k===nome});J.mundo=MUNDOS[nome];luz(J.mundo.nome==='lab'?(J.mundo.real?'labReal':'lab'):(nome==='escritorio'?'escritorio':'dia'));modoReal(!!J.mundo.real);document.body.classList.toggle('na-mesa',nome==='escritorio');visualLab()}
 /* ===== visual rodada 1 (aprovada em 23/nov/2026): só nos laboratórios realistas ===== */
 function visualLab(){var M=J.mundo,lab=!!(M&&M.real&&M.nome==='lab');document.body.classList.toggle('vin',lab&&GRAF!=='leve'&&!M.bak);if(!lab||M.bak)return;
@@ -3151,9 +3153,9 @@ function avisoTrilha(t,tipo,go){var pt=ptDe(t),pts=ptsDe(t),c=$('#avisoC'),h='',
  /* 28/dez/2026: enquanto o próximo não chega, o plantão novo em 3D */
  var sm=t==='assessoria'?['/simulador/assessoria.html','Um dia na assessoria','Atenda um chamado, treine um cliente, fale com a fábrica em inglês e prove se o erro é do produto.','Jogar o expediente em 3D']:['/simulador/','Plantão das 7h','Receba o plantão, prepare os equipamentos, ensine quem chegou agora e descubra por que o potássio subiu. A causa muda a cada vez.','Jogar o plantão em 3D'];
  h+='<div class="sim-av"><p class="kx">Novidade para você</p><p class="sim-t">'+sm[1]+'</p><p class="jg-s">'+sm[2]+'</p></div>';
- h+='<div class="lista-bt"><button class="btn" type="button" id="avisoSim">'+sm[3]+'</button><button class="link" type="button" id="avisoVolta">Voltar</button></div>';
+ h+='<div class="lista-bt"><button class="btn" type="button" id="avisoSim">'+sm[3]+'</button>'+(t==='assessoria'?'':'<button class="sec" type="button" id="avisoRot">Jogar a rotina do dia</button>')+'<button class="link" type="button" id="avisoVolta">Voltar</button></div>';
  c.innerHTML=h;mostra('tAviso');hud(false);$('#tAviso').scrollTop=0;
- $('#avisoSim').onclick=function(){SFX.toque();ev('simulador_3d',t==='assessoria'?'Abriu o expediente em 3D':'Abriu o plantão em 3D');setTimeout(function(){location.href=sm[0]},350)};$('#avisoVolta').onclick=function(){SFX.toque();abrePers()}}
+ $('#avisoSim').onclick=function(){SFX.toque();ev('simulador_3d',t==='assessoria'?'Abriu o expediente em 3D':'Abriu o plantão em 3D');setTimeout(function(){location.href=sm[0]},350)};if($('#avisoRot'))$('#avisoRot').onclick=function(){SFX.toque();ev('simulador_3d','Abriu a rotina do dia em 3D');setTimeout(function(){location.href='/simulador/rotina.html'},350)};$('#avisoVolta').onclick=function(){SFX.toque();abrePers()}}
 function fimTextos(){var t=J.trilha,pl=plDe(t),n=casosDaVez().length,b=$('#bProx'),bo=$('#bOutro'),i=Math.max(0,pl-1),k=i%PL_FASE+1;$('#fD').textContent=n+'/'+n;
  $('#fProg').textContent='Fase '+faseDoPl(i)+' · '+k+' de '+PL_FASE+' '+ptsDe(t)+' nesta fase';
  if(!b)return;b.onclick=null;b.disabled=true;b.className='sec esc';if(bo)bo.className='btn';
@@ -3363,10 +3365,10 @@ function porteDoCap(cap){return cap<=2?'P':(cap<=4?'M':'G')}
 function porteAtual(){return J.porteTeste||porteDoCap(capAtual())}
 function labDaVez(){return LAB_K[porteAtual()]}
 function tem3D(p){return !!(REAL&&window.LAB3D&&LAB3D.tem(p))}
-function labPorte(p){if(tem3D(p)&&LAB3D.pronto(p)){try{return LAB3D.cria(p,R)}catch(e){console.error(e)}}if(!REAL||!window.LABPORTE)return REAL?labReal():mundoLab();try{return window.LABPORTE(T,R,p)}catch(e){console.error(e);return labReal()}}
+function labPorte(p){if(tem3D(p)&&LAB3D.pronto(p)){try{return LAB3D.cria(p,R)}catch(e){console.error(e)}}if(p==='G')return REAL?labReal():mundoLab();if(!REAL||!window.LABPORTE)return REAL?labReal():mundoLab();try{return window.LABPORTE(T,R,p)}catch(e){console.error(e);return labReal()}}
 /* se a sala nova chegou depois da antiga, troca na próxima vez em que a pessoa entrar */
 function troca3D(p,k){var M=MUNDOS[k];if(!M||M.bak||M===J.mundo||!tem3D(p)||!LAB3D.pronto(p))return;if(jogador&&jogador.parent===M.G)M.G.remove(jogador);(J.npcs||[]).forEach(function(n){if(n.A.root.parent===M.G)M.G.remove(n.A.root)});cena.remove(M.G);M.G.traverse(function(o){if(o.geometry&&!(o.userData&&o.userData.av)&&!o.isSkinnedMesh)o.geometry.dispose()});delete MUNDOS[k];if(J.comp)delete J.comp[k]}
-function temLabK(p){var k=LAB_K[p]||'lab';troca3D(p,k);if(!MUNDOS[k]){MUNDOS[k]=k==='lab'?(REAL?labReal():mundoLab()):labPorte(p);MUNDOS[k].G.visible=false;cena.add(MUNDOS[k].G)}return k}
+function temLabK(p){var k=LAB_K[p]||'lab';troca3D(p,k);if(!MUNDOS[k]){MUNDOS[k]=labPorte(p);MUNDOS[k].G.visible=false;cena.add(MUNDOS[k].G)}return k}
 function mundoKey(){var r='cidade';Object.keys(MUNDOS).forEach(function(k){if(MUNDOS[k]===J.mundo)r=k});return r}
 /* contas da assessoria: quem começa na assessoria cuida de um laboratório por vez; quem migra do laboratório cuida do Lab Express e também do Vitta, até a coordenação */
 function contasAss(cap,ci){cap=cap||capAtual();if(conta&&conta.transf){ci=ci==null?cargoIdx():ci;return ci>=4?['G']:['M','P']}return[porteDoCap(cap)]}
