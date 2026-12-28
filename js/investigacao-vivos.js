@@ -79,7 +79,7 @@ gluc: {
   base: [
     { ded: ['Perguntar como o dedo foi preparado', 1, 'Lavado com água e sabão e bem seco.'], got: ['Perguntar como a gota foi colhida', 1, 'Gota cheia, sem apertar o dedo.'], ide: ['Conferir de quem é a medida', 1, 'Leito, nome e hora conferem.'] },
     { tir: ['Abrir o frasco de tiras', 1, 'Aberto há 3 semanas, com data no rótulo e tampa firme. No prazo.'], ctl: ['Passar a solução controle', 3, 'Dentro da faixa impressa no frasco.'], lot: ['Comparar o lote da tira com o aparelho', 1, 'Confere.'] },
-    { mem: ['Ver a memória do aparelho', 2, 'Cada paciente com um valor, sem padrão.'], lim: ['Ler os limites do aparelho na instrução de uso', 2, 'Glicose de 20 a 600 mg/dL. Hematócrito de 20% a 65%.'], out: ['Comparar com a glicose do laboratório', 2, '@tela'], rep: ['Repetir a medida, do mesmo jeito', 2, k => 'Deu ' + (+k + 4) + ' mg/dL.'] },
+    { mem: ['Ver a memória do aparelho', 2, 'Cada paciente com um valor, sem padrão.'], lim: ['Ler os limites do aparelho na instrução de uso', 2, 'Glicose de 20 a 600 mg/dL. Hematócrito de 20% a 65%.'], out: ['Comparar com a glicose do laboratório', 2, '@tela'], rep: ['Repetir a medida, pelo mesmo procedimento', 2, k => 'Deu ' + (+k + 4) + ' mg/dL.'] },
     { est: ['Perguntar como o paciente está', 2, 'Bem, sem sede e sem outros sintomas.'], ped: ['Ler o prontuário', 2, 'Sem diagnóstico de diabetes.'], hto: ['Ver o último hemograma', 1, 'De ontem: hematócrito de 38%.'] }],
   causa: {
     tira: { certo: [0, 1, null, 1], tir: ['Sem data de abertura no rótulo. A tampa não fecha. A equipe acha que faz uns 5 meses.', 1], ctl: ['Fora da faixa impressa no frasco. Repetida: fora de novo.', 1], mem: ['Os três pacientes anteriores da enfermaria também passaram de 190 mg/dL.', 1], est: ['Bem, sem sede e sem outros sintomas.', 1] },
@@ -118,7 +118,7 @@ leuc: {
     { ant: ['Procurar resultados anteriores', 1, 'Há 5 meses, 6,9 mil/µL.'], ped: ['Ler o pedido', 1, 'Check-up.'], lig: ['Ligar para o paciente ou para quem pediu', 5, 'Está bem, sem febre.'] }],
   causa: {
     eritro: { certo: [0, 0, 1, 1], ala: ['Interferência na contagem de leucócitos.', 1], lam: ['Muitas células vermelhas com núcleo: 60 para cada 100 leucócitos.', 1], ped: ['Doença falciforme, em crise.', 1], ant: ['Há 2 meses, 14 mil/µL.', 1], lig: 'Internado, com dor. Sem febre.' },
-    arras: { certo: [0, 0, 1, 1], lam: ['Poucos leucócitos. Não combina com a contagem.', 1], fila: ['Outro paciente, 318 mil/µL. Passou logo antes.', 1], rep: ['Deu 7,9 mil/µL.', 1], ant: ['Há 5 meses, 6,9 mil/µL.', 1], lig: ['Está bem, sem febre.', 1] },
+    arras: { certo: [0, 0, 1, 1], lam: ['Poucos leucócitos. Incompatível com a contagem.', 1], fila: ['Outro paciente, 318 mil/µL. Passou logo antes.', 1], rep: ['Deu 7,9 mil/µL.', 1], ant: ['Há 5 meses, 6,9 mil/µL.', 1], lig: ['Está bem, sem febre.', 1] },
     real: { certo: [0, 0, 0, 0], lam: 'Predomínio de células grandes, jovens, com nucléolo.', ped: 'Cansaço e manchas roxas há duas semanas.', lig: 'Febre desde ontem. A gengiva sangra.', ant: 'Nenhum hemograma anterior.' } } },
 tprr: {
   base: [
@@ -147,7 +147,7 @@ prou: {
     { olho: ['Ler a mesma tira a olho', 1, 'Igual à leitora.'], viz: ['Ver as urinas de antes e de depois', 2, 'Proteína negativa nas outras.'], out: ['Ver o resto da tira e o sedimento', 6, '@tela'], lim: ['Conferir a limpeza da leitora', 1, 'Limpa ontem, no fim da rotina.'] },
     { sin: ['Perguntar se o paciente tem sintomas', 3, 'Nenhum.'], ped: ['Ler o pedido', 1, 'Check-up.'], ant: ['Procurar resultados anteriores', 1, 'Há um ano, proteína negativa.'] }],
   causa: {
-    alca: { certo: [null, 0, null, 1], out: ['@tela', 1], ped: ['Acompanhamento. Usa um remédio que alcaliniza a urina.', 1], ant: ['Há um ano, proteína negativa.', 1] },
+    alca: { certo: [null, 0, null, 1], out: ['@tela', 1], ped: ['Acompanhamento. Usa um medicamento que alcaliniza a urina.', 1], ant: ['Há um ano, proteína negativa.', 1] },
     suja: { certo: [0, 1, 1, 1], ctl: ['O positivo deu certo. O negativo saiu com proteína 1+.', 1], olho: ['A olho, negativa. Na leitora, 2+.', 1], viz: ['Seis seguidas com proteína.', 1], lim: ['Último registro há 11 dias.', 1], ant: ['Há um ano, proteína negativa.', 1] },
     real: { certo: [0, 0, 0, 0], vis: 'Amarela, com espuma que não desfaz.', sin: 'Rosto inchado de manhã há uma semana.', ped: 'Investigação de inchaço.', ant: 'Nenhum exame anterior.' } } },
 negt: {
