@@ -2928,7 +2928,9 @@ function meusPac(){if(!conta)return J.pac||0;return meuPacT('analista')+meuPacT(
 var CVP={a:100,b:100,max:10};
 function cvEtapa(x){var n=+x.pcs||0;if(n<0)return -1;if(!n){var p=(x&&x.prog)||{};n=((p.analista&&p.analista.feito)||(p.assessoria&&p.assessoria.feito))?1:0}return n>=3?2:n>=1?1:0}
 function ptsConvite(){if(!conta)return 0;if(SRV.on)return +(((SRV.dados||{}).rk||{}).cv||{}).p||0;var L=convidados(conta).map(cvEtapa).sort(function(a,b){return b-a}).slice(0,CVP.max);return L.reduce(function(t,e){return t+(e>0?CVP.a:0)+(e>1?CVP.b:0)},0)}
-function placarRank(){return pacArea()+ptsConvite()}
+/* os pontos entram no ranking da área em que a pessoa mais protegeu pacientes */
+function ptsArea(){var a=SRV.on?((((SRV.dados||{}).rk||{}).cv||{}).a||kArea()):kArea();return a===kArea()?ptsConvite():0}
+function placarRank(){return pacArea()+ptsArea()}
 function posicao(sc){var n=1;listaArea().forEach(function(r){if(r[2]>sc)n++});return n}
 function ord(n){return n+'º'}
 function rankPainel(){var b=$('#hRank');if(!b)return;b.style.display='';var rcH=null;try{rcH=rankColegas()}catch(e){}if(rcH){b.innerHTML='<b>'+ord(rcH.pos)+'</b> entre colegas';return}if(!rankAberto(kArea())){b.innerHTML='';b.style.display='none';return}b.style.display='';var pos=posicao(placarRank());b.innerHTML='<b>'+ord(pos)+'</b> '+areaEm();
@@ -2960,7 +2962,7 @@ function htmlRanking(){var sc=placarRank(),g=rankLista(sc,listaArea(),'p'),temG=
  var h='<div class="rk-abas">'+(rc?'<button type="button" class="on" data-aba="c">Colegas</button>':'')+'<button type="button"'+(rc?'':' class="on"')+' data-aba="g">'+areaNome()+'</button>'+(conta?'<button type="button" data-aba="e">Disputa de equipes</button>':'')+(temG?'<button type="button" data-aba="l">Liga</button><button type="button" data-aba="a">Geral</button>':'')+(conta&&conta.aluno?'<button type="button" data-aba="t">Turma do Expert</button>':'')+'</div>'
   +(rc?'<div class="rk-aba" data-aba="c"><h3>Você está em <em>'+ord(rc.pos)+'</em> lugar entre os seus colegas</h3>'+rankOl(rc).replace(/<button class="sec rk-(sub|cv)"[^<]*<\/button>/g,'')+'<p class="jg-s">Você e quem entrou pela sua equipe, pelos pacientes protegidos. Chame mais colegas para disputar com você.</p></div>':'')
   +'<div class="rk-aba" data-aba="g"'+(rc?' hidden':'')+'>'+(abA?'<h3>Você está em <em>'+ord(g.pos)+'</em> lugar '+areaEm()+'</h3>':rkEspera(kA))
-  +(abA?rankOl(g):'')+'<p class="jg-s">Pontos = pacientes que você protegeu + pontos de convite.'+(ptsConvite()?' Os seus: '+milhar(pacArea())+' + '+milhar(ptsConvite())+'.':'')+'</p></div>';
+  +(abA?rankOl(g):'')+'<p class="jg-s">Pontos = pacientes que você protegeu + pontos de convite.'+(ptsArea()?' Os seus: '+milhar(pacArea())+' + '+milhar(ptsArea())+'.':'')+'</p></div>';
  if(conta)h+='<div class="rk-aba" data-aba="e" hidden>'+htmlEquipes()+'</div>';
  if(temG)h+='<div class="rk-aba" data-aba="l" hidden>'+htmlLiga()+'</div>';
  if(temG){var a=rankLista(xpDe(),listaXP(),'xp'),abX=rankAberto('xp');h+='<div class="rk-aba" data-aba="a" hidden>'+(abX?'<h3>Você está em <em>'+ord(a.pos)+'</em> lugar no geral</h3>':rkEspera('xp'))+'<p class="jg-s">No geral, laboratório e assessoria entram juntos, e conta a experiência, a mesma régua para as duas áreas. Cada colega que entra na sua equipe soma 150.</p>'+(abX?rankOl(a):'')+'</div>'}
@@ -3022,7 +3024,7 @@ function htmlConvite(){var cv=convidados(conta).map(function(x){return{n:pnome(x
   +'<div class="cvp-r"><div><b>+100</b><span>quando conclui o 1º plantão</span></div><div><b>+100</b><span>quando conclui o 3º plantão</span></div></div>'
   +'<button class="btn" type="button" data-wa="1">Convidar colegas</button>';
  if(cv.length)h+='<div class="cvp-t"><span>'+(pts?'Você já ganhou <b>'+milhar(pts)+' pontos</b>':'Ainda sem pontos de convite')+'</span><span>'+ok+' de '+CVP.max+'</span></div><ul>'+cv.slice(0,12).map(function(x){return '<li><span><b>'+esc(x.n||'Colega')+'</b>'+(x.e===2?'3 plantões concluídos':x.e===1?'1º plantão concluído · falta o 3º':x.e<0?'Não conta para os pontos':'Entrou · falta o 1º plantão')+'</span>'+(x.e<0?'':x.e===2?'<i>+200</i>':'<button type="button" class="link" data-lemb="'+esc(x.n||'')+'" data-et="'+x.e+'">'+(x.e?'+100 · ':'')+'Lembrar</button>')+'</li>'}).join('')+'</ul>';
- return h+'<p class="cvp-n">Valem até '+CVP.max+' colegas por pessoa, cada um com o próprio cadastro. Cadastro repetido não conta.</p></section>'}
+ return h+'<p class="cvp-n">Valem até '+CVP.max+' colegas por pessoa, cada um com o próprio cadastro. Cadastro repetido não conta. Os pontos entram no ranking da área em que você mais joga.</p></section>'}
 function msgLembra(n,e){return 'Oi'+(n?', '+n:'')+'! '+(e?'Vi que você já concluiu o 1º plantão na Rota Padrão Ouro. O próximo já está aberto, e quero ver até onde você chega:':'O seu crachá da Rota Padrão Ouro está pronto, só falta o 1º plantão. Leva uns 10 minutos e dá para parar e voltar quando quiser:')+'\n'+linkEquipe()}
 function htmlEquipe(desafio){var novos=premioEquipe(),cv=convidados(conta),n=cv.length,vg='',ini=function(nm){return(String(nm||'?').trim().charAt(0)||'?').toUpperCase()};
  vg+='<div class="vaga cheia"><span>'+ini(conta.nome)+'</span>Você</div>';
