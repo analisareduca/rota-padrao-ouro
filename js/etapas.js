@@ -65,5 +65,5 @@ X: {a17:[['a','Aspecto do soro','Leitoso.']],a18:[['m','Amostra seguinte da fila
 /* achado comum quando o caso não traz nada para a etapa */
 G: {lab:{a:['Tubo, volume e identificação','Volume suficiente. Nome e código conferem.'],l:['Lotes, validade e controles','Mesmos lotes, no prazo. Controles dentro da faixa.'],e:['Alarmes e manutenção','Nenhum alarme. Manutenção em dia.'],m:['Histórico e contato','Nada que explique o problema.']},
  ass:{a:['Como estão as amostras?','Volume suficiente, e a identificação confere.'],l:['O lote mudou? E os controles?','O mesmo lote, com os controles dentro.'],e:['O equipamento deu algum alarme?','Nenhum.'],m:['Os médicos contaram mais alguma coisa?','Nada além do que eu já disse.']}},
-N: {a:'Amostra',l:'Reagentes e controles',e:'Equipamento',m:'Paciente e histórico'}
+N: {a:'Amostra',l:'Reagentes e controles',e:'Equipamento',m:'Dados clínicos'}
 };

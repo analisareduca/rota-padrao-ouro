@@ -1472,7 +1472,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 <script src="/js/labreal.js"></script>
 <script src="/js/labportes.js"></script>
 <script src="/js/lab3d.js?v=5"></script>
-<script src="/js/etapas.js?v=1"></script>
+<script src="/js/etapas.js?v=2"></script>
 <script src="/js/faculdade.js"></script>
 <script src="/js/escritorio.js"></script>
 <script>
@@ -4797,14 +4797,14 @@ function etapas(c,id){var d=D[id];if(!c||!d||!ETP(id))return;var P=$('.pistas',c
  (function(){var h=0;String(id).split('').forEach(function(k){h=h*31+k.charCodeAt(0)>>>0});$$('.pis',P).map(function(b,i){return [(h*(i+3)*2654435761>>>0)%97,b]}).sort(function(a,b){return a[0]-b[0]}).forEach(function(x){P.appendChild(x[1])})})();
  P.classList.add('et-p');R.classList.add('et-r');if(lb&&lb.classList.contains('des-l'))lb.classList.add('et-off');var dt=$('.dica-t',c);if(dt)dt.textContent=d.perguntas?'O cliente só conta o problema. Pergunte por etapas, até entender a causa. Cada paciente que a sua decisão protege entra na sua contagem.':'Você só tem o problema. Investigue por etapas, até entender a causa. Cada paciente que a sua decisão protege entra na sua contagem.';
  var N=document.createElement('div');N.className='et-n';N.innerHTML=or.map(function(z,i){return '<button type="button" data-k="'+i+'">'+ETD.N[z]+'</button>'}).join('');P.parentNode.insertBefore(N,P);
- var Q=document.createElement('p');Q.className='et-q';P.parentNode.insertBefore(Q,P);var B=document.createElement('div');B.className='et-b';B.innerHTML='<button type="button" class="btn" data-s="1"></button><button type="button" class="sec" data-s="2">Já sei o que fazer</button>';R.parentNode.insertBefore(B,R.nextSibling);var s1=B.firstChild,s2=B.lastChild;
+ var Q=document.createElement('p');Q.className='et-q';P.parentNode.insertBefore(Q,P);var B=document.createElement('div');B.className='et-b';B.innerHTML='<button type="button" class="btn" data-s="1"></button><button type="button" class="sec" data-s="2">Já tenho a conduta</button>';R.parentNode.insertBefore(B,R.nextSibling);var s1=B.firstChild,s2=B.lastChild;
  function conta1(z){return $$('.pis[data-e="'+z+'"][aria-pressed="true"]',P).length}
  function pinta(rola){$$('.rv',R).forEach(function(r){if(!r.getAttribute('data-e'))r.setAttribute('data-e',or[cur]);r.hidden=dec?r.classList.contains('cob'):r.getAttribute('data-e')!==or[cur];if(!dec)r.classList.remove('min')});
   $$('.pis',P).forEach(function(b){b.hidden=!!dec||b.getAttribute('data-e')!==or[cur]});P.classList.toggle('et-off',!!dec||!$$('.pis[data-e="'+or[cur]+'"][aria-pressed="false"]',P).length);
   $$('button',N).forEach(function(b,i){b.classList.toggle('v',conta1(or[i])>0);b.setAttribute('aria-current',!dec&&i===cur?'true':'false')});
   var resta=$$('.pis[data-e="'+or[cur]+'"][aria-pressed="false"]',P).length,tot=$$('.pis[aria-pressed="true"]',P).length;
-  Q.textContent=dec?'O que você descobriu:':(d.perguntas?(resta?'O que você quer perguntar?':'O cliente já respondeu tudo desta etapa.'):(resta?'O que você quer verificar?':'Nada mais para verificar nesta etapa.'));
-  s1.textContent=dec?'Voltar a investigar':(cur<3?'Seguir para '+ETD.N[or[cur+1]].toLowerCase():'Decidir o que fazer');s1.className=dec?'sec':'btn';s1.disabled=!dec&&!conta1(or[cur]);s2.classList.toggle('et-off',!!dec||cur===3||!tot);
+  Q.textContent=dec?'Achados da investigação:':(d.perguntas?(resta?'O que você quer perguntar?':'O cliente já respondeu tudo desta etapa.'):(resta?'O que você quer verificar?':'Nada mais para verificar nesta etapa.'));
+  s1.textContent=dec?'Voltar a investigar':(cur<3?'Seguir para '+ETD.N[or[cur+1]].toLowerCase():'Definir a conduta');s1.className=dec?'sec':'btn';s1.disabled=!dec&&!conta1(or[cur]);s2.classList.toggle('et-off',!!dec||cur===3||!tot);
   O.classList.toggle('et-off',!dec);if(ok)ok.classList.toggle('et-off',!dec);if(dica)dica.classList.toggle('et-off',!dec);
   if(rola){var e=N;try{e.scrollIntoView({block:'start',behavior:'smooth'})}catch(x){}}}
  $$('.pis',P).forEach(function(b){b.addEventListener('click',function(){var r=$$('.rv',R).filter(function(x){return !x.classList.contains('cob')}).pop(),t=r&&r.querySelector('b');if(r&&!r.getAttribute('data-e')&&t&&r.classList.contains('cl'))t.textContent=b.childNodes[0].textContent;setTimeout(function(){pinta()},0)})});

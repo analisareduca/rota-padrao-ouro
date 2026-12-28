@@ -42,7 +42,7 @@ glic: {
     espu: { certo: [null, 0, 1, 1], sor: ['Amarelo-claro, com espuma na superfície.', 1], out: ['@tela', 1], rep: [k => 'Deu ' + (+k + 19) + ' mg/dL. Antes, ' + k + '.', 1], ant: ['No ano passado: 90 mg/dL.', 1], lig: ['Está bem, sem nenhum sintoma.', 1] } } },
 cont: {
   tit: ['Frasco do controle', 'Lotes, calibração e alvos', 'Analisador de bioquímica', 'O que está esperando'],
-  perg: [['O frasco do controle está confiável?', ['Está', 'Não está']], ['Lotes, calibração e alvos estão certos?', ['Estão', 'Não estão']], null, ['Dá para liberar pacientes agora?', ['Dá', 'Não dá']]],
+  perg: [['O frasco do controle está adequado para uso?', ['Adequado', 'Inadequado']], ['Lote, calibração e valores-alvo estão conformes?', ['Conformes', 'Não conformes']], null, ['A rotina pode ser liberada agora?', ['Pode', 'Não pode']]],
   agora: ['Comece pelo frasco do controle', 'Agora, lotes, calibração e alvos', 'Agora, o equipamento', 'Agora, o que está esperando, no computador'],
   base: [
     { pre: ['Ler a etiqueta do frasco', 1, 'Preparado ontem às 7h, 5,0 mL de água reagente, com assinatura.'], vis: ['Olhar o frasco', 1, 'Líquido homogêneo, sem espuma e sem pó no fundo.'], con: ['Ver onde o frasco passou a noite', 1, 'Na geladeira, fechado, dentro da estabilidade depois de preparado.'] },
@@ -88,7 +88,7 @@ gluc: {
     real: { certo: [0, 0, 0, 0], est: 'Com muita sede, vômitos e respiração rápida.', ped: 'Diabetes tipo 1. Sem insulina desde ontem.' } } },
 trap: {
   tit: ['Coleta e aplicação', 'Kit, tampão e conservação', 'O teste', 'Registro e contato'],
-  perg: [['A amostra foi colhida e aplicada como devia?', ['Foi', 'Não foi']], ['O kit estava em condições de uso?', ['Estava', 'Não estava']], ['Dá para confiar nesta leitura?', ['Dá', 'Não dá']], ['Você já sabe o suficiente sobre a pessoa?', ['Já', 'Ainda falta']]],
+  perg: [['Coleta e aplicação seguiram a instrução de uso?', ['Seguiram', 'Não seguiram']], ['O kit está conforme para uso?', ['Conforme', 'Não conforme']], ['A leitura do teste é válida?', ['Válida', 'Inválida']], ['Os dados clínicos do paciente estão completos?', ['Completos', 'Incompletos']]],
   agora: ['Comece pela coleta e pela aplicação', 'Agora, o kit', 'Agora, o teste de perto', 'Agora, o registro, no computador'],
   base: [
     { swa: ['Perguntar como o swab foi colhido', 1, 'Nas duas narinas, com as voltas que a instrução pede.'], got: ['Perguntar quantas gotas foram aplicadas', 1, 'Quatro gotas, contadas.'], ide: ['Conferir de quem é o cassete', 1, 'Nome e hora escritos no cassete conferem.'] },

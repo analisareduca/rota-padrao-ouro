@@ -104,13 +104,13 @@ const hora = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + Strin
 function pintaHora() { $('#hr').textContent = hora(J.min); }
 function gasta(n) { J.min += n; pintaHora(); const e = $('#hrM'); e.textContent = '+' + n + ' min'; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
 /* ---- caderno da investigação ---- */
-const LET = ['Amostra', 'Lote e reagentes', 'Equipamento', 'Médico e clínica']; let CAD = [[], [], [], []], PASSOS = [];
+const LET = ['Amostra', 'Reagentes e controles', 'Equipamento', 'Dados clínicos']; let CAD = [[], [], [], []], PASSOS = [];
 function anota(i, t) { if (CAD[i].includes(t)) return; CAD[i].push(t); PASSOS.push(i); SONS.pista(); aviso(LET[i], t); pintaCad(); }
 function pintaCad() { $('#cad').querySelectorAll('i').forEach((e, i) => e.classList.toggle('on', CAD[i].length > 0)); }
 let CONC = ['', '', '', '']; function anotaMudo(i, t) { if (CAD[i].includes(t)) return; CAD[i].push(t); PASSOS.push(i); pintaCad(); }
 function conclui(i, t) { CONC[i] = t; pintaCad(); }
 const htmlCad = () => LET.map((n, i) => '<div class="cd"><b>' + n + (CONC[i] ? ' · ' + esc(CONC[i].toLowerCase()) : '') + '</b>' + (CAD[i].length ? CAD[i].map(t => '<p>' + esc(t) + '</p>').join('') : '<p class="vz">Ainda não investigado</p>') + '</div>').join('');
-$('#cad').onclick = () => { if (J.posto || !J.on) return; ac(); SONS.toque(); J.posto = 'cad'; F('<p class="q">Caderno da investigação</p>' + htmlCad(), ['Voltar']).then(sai); };
+$('#cad').onclick = () => { if (J.posto || !J.on) return; ac(); SONS.toque(); J.posto = 'cad'; F('<p class="q">Registro da investigação</p>' + htmlCad(), ['Voltar']).then(sai); };
 /* ---- missão e espera de chegada ---- */
 function missao(t, k) { ZONA = null; $('#mT').textContent = t; J.obj = k || null; }
 let CHEGA = null;

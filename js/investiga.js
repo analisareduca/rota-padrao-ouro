@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 const S = window.SIM, { F, J, SONS, esc } = S, $ = s => document.querySelector(s);
-const PERG = [['A amostra serve para este exame?', ['Serve', 'Não serve']], ['Reagentes e controles sustentam este resultado?', ['Sustentam', 'Não sustentam']], ['O equipamento mediu bem?', ['Mediu bem', 'Algo atrapalhou a medida']], ['O resultado combina com a pessoa?', ['Combina', 'Não combina']]];
+const PERG = [['A amostra está adequada para este exame?', ['Adequada', 'Inadequada']], ['Reagentes, calibração e controles estão conformes?', ['Conformes', 'Não conformes']], ['A leitura do equipamento é confiável?', ['Confiável', 'Não confiável']], ['O resultado é compatível com o quadro clínico e o histórico?', ['Compatível', 'Incompatível']]];
 const AGORA = ['Comece pela amostra', 'Agora, reagentes e controles', 'Agora, o equipamento', 'Agora, o histórico e o contato, no computador'];
 document.head.insertAdjacentHTML('beforeend', '<style>.inv{display:grid;gap:8px}.inv button{display:flex;justify-content:space-between;gap:12px;align-items:baseline;width:100%;text-align:left;min-height:44px;padding:10px 14px;border:1px solid rgba(28,26,23,.22);background:#fff}.inv button u{flex:none;text-decoration:none;font-size:13px}.inv>div{padding:10px 14px;border:1px solid #EFE7DA;border-radius:7px;background:#FAF8F4}.inv>div b{display:block;font-weight:500;font-size:14px}.inv>div p{margin-top:3px}.inv>div table{margin-top:6px}.inv>div.novo{border-color:#C4A157;background:#EFE7DA}.op .esc{border-color:#C4A157;background:#EFE7DA}</style>');
 /* escolha sem certo ou errado na tela */
@@ -18,7 +18,7 @@ function nova(I) {
   /* uma etapa: devolve true se a pessoa fechou a etapa */
   N.etapa = async i => {
     const L = I.k[i]; let ult = '';
-    if (i > N.e && !Object.keys(N.v[i]).length) { const g = await F('<p class="q">Antes de seguir</p><h2>Ficou algo para trás</h2><p>Ainda sem resposta: ' + S.LET[N.e].toLowerCase() + '. Olhar aqui primeiro custa tempo, porque você pode ter que voltar.</p>', ['Voltar e fechar aquela etapa', 'Olhar aqui mesmo assim']); if (g === 0) return false; S.gasta(5); }
+    if (i > N.e && !Object.keys(N.v[i]).length) { const g = await F('<p class="q">Antes de seguir</p><h2>Etapa em aberto</h2><p>Ainda sem conclusão: ' + S.LET[N.e].toLowerCase() + '. Olhar aqui primeiro custa tempo, porque você pode ter que voltar.</p>', ['Voltar e fechar aquela etapa', 'Olhar aqui mesmo assim']); if (g === 0) return false; S.gasta(5); }
     for (;;) {
       const ab = L.filter(x => N.v[i][x[0]]).length;
       const r = await new Promise(ok => {
@@ -29,7 +29,7 @@ function nova(I) {
       });
       if (r === 0) return false;
       if (r === 1) {
-        const p = perg(i), z = await Q('<p class="q">' + I.tit[i][0] + '</p><h2>' + p[0] + '</h2><p>Decida com o que você viu até aqui.</p>', [p[1][0], p[1][1], 'Ainda não sei'], 'Anotar no caderno', false);
+        const p = perg(i), z = await Q('<p class="q">' + I.tit[i][0] + '</p><h2>' + p[0] + '</h2><p>Decida com o que você viu até aqui.</p>', [p[1][0], p[1][1], 'Ainda não sei'], 'Registrar', false);
         N.c[i] = z; S.conclui(i, [p[1][0], p[1][1], 'Ainda não sei'][z]); return true;
       }
       const t = typeof r[3] === 'function' ? r[3]() : r[3]; N.v[i][r[0]] = t; ult = r[0]; S.gasta(r[2]); S.anotaMudo(i, r[1] + ': ' + (/^</.test(t) ? 'conferido na tela' : t)); if (I.ao) I.ao(r[0], i); SONS.pista();
