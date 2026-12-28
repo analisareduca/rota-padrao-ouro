@@ -2,7 +2,7 @@
    Se o aparelho for fraco ou o arquivo não chegar, o jogo continua com a sala anterior. */
 (function(){
 'use strict';
-var T=window.THREE,R=null,BASE='/lab3d/',V='?v=3',K_LUZ=5,K_ENV=14,CH={},MOB=Math.min(innerWidth,innerHeight)<700,
+var T=window.THREE,R=null,BASE='/lab3d/',V='?v=4',K_LUZ=5,K_ENV=14,CH={},MOB=Math.min(innerWidth,innerHeight)<700,
  FRACO=/[?&#]sem3d/.test(location.href)||(navigator.deviceMemory||8)<=2||(function(){try{var c=document.createElement('canvas').getContext('webgl2');return !c}catch(e){return true}})(),
  LEVE=(navigator.deviceMemory||8)<=4,AN=4;
 var P3=function(x,y,z){return new T.Vector3(x,z,-y)};
