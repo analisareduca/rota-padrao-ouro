@@ -152,7 +152,7 @@ function passo(dt, t) {
   if (!J.on) { poseAber(t); EU.root.updateMatrixWorld(true); }
   W3.esteira(t); W3.sombras(roots); camera(dt); tuboQuadro(dt, t); marcas(t); if (!(qd++ % 4)) mapa(t);
 }
-function quadro() { requestAnimationFrame(quadro); if (window.__para) return; const bruto = rel.getDelta(), dt = Math.min(bruto, .05); if (document.hidden || !EU.root) return; passo(dt, rel.elapsedTime); desenha(); if (POE) POE.userData.anda(dt, rel.elapsedTime); lento = lento * .96 + (bruto > .034 ? .04 : 0); if (lento > .6 && qd > 90 && DPR > .8) { DPR = Math.max(.8, DPR - .2); R.setPixelRatio(DPR); redim(); lento = 0; qd = 0; } }
+function quadro() { requestAnimationFrame(quadro); if (window.__para) return; const bruto = rel.getDelta(), dt = Math.min(bruto, .05); if (document.hidden || !EU.root) return; passo(dt, rel.elapsedTime); desenha(); if (POE) POE.userData.anda(dt, rel.elapsedTime); lento = lento * .96 + (bruto > .034 ? .04 : 0); if (lento > .6 && qd > 120 && DPR <= .8 && CN && CN.ligado) { CN.desliga(); lento = 0; qd = 0; } if (lento > .6 && qd > 90 && DPR > .8) { DPR = Math.max(.8, DPR - .2); R.setPixelRatio(DPR); redim(); lento = 0; qd = 0; } }
 canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 /* recibo do plantão: fica no aparelho até a pessoa abrir a Rota, que soma os pontos na conta dela */
 const lsR = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
