@@ -13,7 +13,7 @@ const cod = L => L.map(x => x[0] === 'c' ? 'c' + FS.indexOf(x[1]).toString(36) +
 function decod(t) { const L = []; for (let i = 0; i < t.length;) { if (t[i] === 'c') { const f = FS[parseInt(t[i + 1], 36)], c = f && Object.keys(C[f].c)[parseInt(t[i + 2], 36)]; if (!c) return null; L.push(['c', f, c]); i += 3; } else if (t[i] === 'e') { const n = parseInt(t[i + 1], 36); if (!EV[n]) return null; L.push(['e', n]); i += 2; } else return null; } return L.length && L.length < 9 ? L : null; }
 function sorteia() {
   const e = EST(), v = e.vistos || {}, ult = e.ult || [], novo = f => Object.keys(C[f].c).filter(c => !v[f + c]).length;
-  const peso = f => (ult.includes(f) ? 0 : 10) + Math.min(3, novo(f)) + Math.random() * 3, L = FS.slice().sort((a, b) => peso(b) - peso(a)), out = []; const set = {};
+  const peso = f => (ult.includes(f) ? 0 : 10) + (novo(f) ? 2 : 0) + Math.random() * 3, L = FS.map(f => [peso(f) + (C[f].s === 'tr' || C[f].s === 'uri' ? .6 : 0), f]).sort((a, b) => b[0] - a[0]).map(x => x[1]), out = []; const set = {};
   for (const f of L) if (!set[C[f].s] && out.length < 4) { out.push(f); set[C[f].s] = 1; }
   const caso = f => { const cs = Object.keys(C[f].c), n = cs.filter(c => !v[f + c]), a = n.length ? n : cs.slice().sort((x, y) => v[f + x].v - v[f + y].v).slice(0, 2); return ['c', f, um(a)]; };
   const casos = mist(out).map(caso), evs = mist(EV.map((_, i) => i).filter(i => !(e.ev || []).includes(i))).slice(0, 2); return [casos[0], ['e', evs[0]], casos[1], casos[2], ['e', evs[1]], casos[3]];
