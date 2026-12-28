@@ -11,9 +11,9 @@ window.CASO_ETAPAS = {
   [['Abrir os controles do PSA', 'PSA total e PSA livre dentro.'], ['Conferir o lote do reagente', 'O mesmo do mês passado, no prazo.']],
   [['Ler os alarmes', 'Nenhum.'], ['Comparar com os outros postos', 'Mediana de 19%, no mesmo equipamento.']],
   [['Comparar o PSA total', 'Igual ao do mês passado.'], ['Ver o perfil dos doze', 'Idades variadas, sem mudança no tipo de paciente.']]] },
-'Infecção urinária com cultura negativa': { p: 'Mulher de 26 anos, com ardência ao urinar há 2 dias. A urina tipo 1 veio com 350.000 leucócitos/mL (valor de referência: até 10.000). A urocultura não cresceu em 48 horas.', k: [
-  [['Conferir se é a mesma urina', 'Sim, o mesmo frasco para os dois exames.'], ['Ver quando a urina foi semeada', 'Logo depois da coleta.'], ['Ler a ficha da coleta', 'Uma pergunta ficou sem resposta: remédios em uso.']],
-  [['Ver o controle do meio de cultura', 'A cepa de controle cresceu.'], ['Conferir as tiras de urina', 'No prazo, com os controles dentro.']],
+'Infecção urinária com cultura negativa': { p: 'Mulher de 26 anos, com ardência ao urinar há 2 dias. A urina tipo 1 veio com 350.000 leucócitos/mL (valor de referência: até 10.000). A urocultura não teve crescimento bacteriano em 48 horas.', k: [
+  [['Conferir se é a mesma urina', 'Sim, o mesmo frasco para os dois exames.'], ['Ver quando a urina foi semeada', 'Logo depois da coleta.'], ['Ler a ficha da coleta', 'O campo “medicamentos em uso” está em branco.']],
+  [['Ver o controle do meio de cultura', 'A cepa de controle cresceu no mesmo lote do meio de cultura.'], ['Conferir as tiras de urina', 'No prazo, com os controles dentro.']],
   [['Ver as outras uroculturas do dia', 'Cresceram normalmente, na mesma estufa.'], ['Ver o resto da urina tipo 1', 'Nitrito positivo.']],
   [['Perguntar dos sintomas', 'A ardência começou há 2 dias. Hoje está um pouco melhor.'], ['Procurar exames anteriores', 'Nenhuma urocultura no sistema.']]] },
 'Beta-hCG que não dobrou em 48 horas': { p: 'Gestante de 5 semanas: beta-hCG de 2.060 mUI/mL na quinta e de 2.680 no sábado (não gestante: abaixo de 5). O esperado era subir pelo menos 40%. Já se fala em perda da gestação.', k: [
