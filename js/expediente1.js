@@ -92,7 +92,8 @@ async function fimTela(v, novo, ant, vistos) {
 }
 const clampa = x => Math.max(0, Math.min(1, x)), CENAS = [cena1, cena2, cena3, cena4, cena5, cena6];
 const salva = i => LS.set(CH, Object.assign(LS.get(CH) || {}, { cena: i, min: J.min, P: Object.assign({}, P), av: S.EU.id }));
-async function roda(i) { soma(0); for (; i < CENAS.length; i++) { salva(i); await CENAS[i](); } await fim(); }
+const TITS = ['A agenda do dia', 'A ALT que não combina', 'O treinamento do Laboratório Sol', 'A chamada em inglês', 'Uma suspeita de erro de produto', 'O fim do dia'];
+async function roda(i) { soma(0); for (; i < CENAS.length; i++) { salva(i); await S.cartela('Cena ' + (i + 1) + ' de ' + CENAS.length, TITS[i]); await CENAS[i](); } await fim(); }
 window.PLANTAO = { P, CENAS, CAUSAS, nota, roda, abre() {
   const s = LS.get(CH) || {}, tem = s.cena > 0 && s.P, b = $('#bI'), c = $('#bR'), vai = i => { $('#ini').style.opacity = 0; setTimeout(() => { $('#ini').hidden = true; }, 450); $('#hud').hidden = false; J.on = true; S.passo(.016, 0); roda(i); };
   $('#iT').textContent = tem ? 'Você parou no meio do expediente. Tudo o que fez continua guardado.' : 'Atenda, investigue à distância, treine, teste e prove. Cada cena leva de 3 a 8 minutos e salva sozinha.'; b.hidden = false; b.textContent = tem ? 'Continuar de onde parei' : 'Começar o expediente';

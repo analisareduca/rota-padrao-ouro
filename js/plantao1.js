@@ -122,7 +122,8 @@ async function fimTela(v, novo, ant, vistos) {
 }
 const CENAS = [cena1, cena2, cena3, cena4, cena5, cena6];
 const salva = i => LS.set('estado', Object.assign(LS.get('estado') || {}, { cena: i, min: J.min, P: Object.assign({}, P), av: S.EU.id }));
-async function roda(i) { $('#nP').textContent = P.pac; if (P.pac === 1) $('#tP').textContent = 'paciente protegido'; for (; i < CENAS.length; i++) { salva(i); await CENAS[i](); } await fim(); }
+const TITS = ['Receba o plantão', 'Antes do primeiro tubo', 'O primeiro dia de Lívia', 'Um resultado que não combina', 'O analisador volta da preventiva', 'A conversa com a coordenação'];
+async function roda(i) { $('#nP').textContent = P.pac; if (P.pac === 1) $('#tP').textContent = 'paciente protegido'; for (; i < CENAS.length; i++) { salva(i); await S.cartela('Cena ' + (i + 1) + ' de ' + CENAS.length, TITS[i]); await CENAS[i](); } await fim(); }
 window.PLANTAO = { P, CENAS, CAUSAS, nota, roda, abre() {
   const s = LS.get('estado') || {}, tem = s.cena > 0 && s.P, b = $('#bI'), c = $('#bR'), vai = i => { document.getElementById('ini').style.opacity = 0; setTimeout(() => { document.getElementById('ini').hidden = true; }, 450); $('#hud').hidden = false; J.on = true; S.passo(0.016, 0); roda(i); };
   $('#iT').textContent = tem ? 'Você parou no meio do plantão. Tudo o que fez continua guardado.' : 'Receba o plantão, prepare o laboratório e responda pelo que sai daqui. Cada cena leva de 3 a 8 minutos e salva sozinha.'; b.hidden = false; b.textContent = tem ? 'Continuar de onde parei' : 'Começar o plantão';

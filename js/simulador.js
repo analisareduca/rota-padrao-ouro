@@ -17,6 +17,11 @@ const SONS = { toque: () => nota(620, .08, .035), pista: () => [660, 880, 1175].
 const canvas = $('#gl'), LEVE = (navigator.deviceMemory || 8) <= 4, R = new T.WebGLRenderer({ canvas, antialias: !LEVE, powerPreference: 'high-performance' }), cena = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .03, 40);
 R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .70; cena.background = new T.Color(0xcfe0ec); let DPR = Math.min(devicePixelRatio || 1, LEVE ? 1.25 : TOQUE ? 1.6 : 2); R.setPixelRatio(DPR);
 let W3 = null;
+/* ---- cinema: a mesma luz da abertura no simulador inteiro ---- */
+const CN = window.CINE ? CINE.cria(R, cena, cam, { leve: LEVE || /[?&]semcinema/.test(location.search) }) : null; let POE = null;
+const desenha = () => { if (CN) CN.desenha(); else R.render(cena, cam); };
+const FOCOS = { ini: { d: 2.7, folga: 1.2, faixa: 6, max: .6 }, anda: { d: 2.4, folga: 2.2, faixa: 7, max: .5 } };
+function sol() { const v = SALA === 'E' ? [-.86, .22, .42] : [-.42, .24, -1], l = new T.DirectionalLight(0xffd9a0, 1.7), c = new T.HemisphereLight(0xfff0da, 0x4a4034, .06); l.position.set(...v); cena.add(l, c); }
 /* ---- lugares da sala: p = onde a pessoa para; m = marcador; cam = enquadramento de perto ---- */
 const CFG = window.SIMCFG || {}, SALA = CFG.sala || 'P', CH = CFG.chave || 'estado';
 const LUG = CFG.LUG || {
@@ -39,23 +44,34 @@ const livre = (x, z) => { for (const c of CAIXAS) { const dx = x - clamp(x, c.x0
 /* ---- marcadores ---- */
 const MK = {};
 function fazMarcas() { const an = new T.MeshBasicMaterial({ color: 0xb07a14, transparent: true, opacity: .6, depthWrite: false, side: T.DoubleSide }); for (const k in LUG) { const l = LUG[k], r = new T.Mesh(new T.RingGeometry(.25, .3, 48), an.clone()); r.rotation.x = -Math.PI / 2; r.position.set(l.p[0], .012, l.p[1]); cena.add(r); const b = document.createElement('button'); b.className = 'mk'; b.textContent = l.n; b.setAttribute('aria-label', 'Ir até: ' + l.n); b.onclick = () => { ac(); SONS.toque(); J.alvo = { k, t: 0 }; dicaFora(); }; $('#mks').append(b); MK[k] = { r, b }; } }
+/* ---- plano de abertura: a pessoa contra a janela, como na abertura da Rota ---- */
+const ABER = CFG.aber || { P: { p: [-.35, -1.05], g: 3.75, c: [-.62, 1.30] }, M: { p: [-.55, -1.32], g: 3.75, c: [-.9, .85] }, G: { p: [-2.45, -3.0], g: 3.75, c: [-2.7, -.75] }, E: { p: [-.95, -.15], g: -1.05, c: [1.45, .25] } }[SALA];
+function poseAber(t) { if (!ABER) return; EU.root.visible = true; EU.root.position.set(ABER.p[0], 0, ABER.p[1]); EU.root.rotation.y = ABER.g; EU.A.pose({ hd: -.05 }, t); EU.root.updateMatrixWorld(true); }
 /* ---- câmera ---- */
+let ENTRA = 0; /* 0 = tela de abertura; depois, segundos desde que o plantão começou */
 const CAM = { p: new T.Vector3(), l: new T.Vector3(), f: 58, ox: 0, oy: 0 }, V1 = new T.Vector3(), V2 = new T.Vector3(); let folga = { x: 0, y: 0 };
 function camAndar() {
-  const em = innerWidth / innerHeight < .8, d = em ? 2.45 : 2.35, h = (em ? 1.76 : 1.60) + J.pit * 1.1, fx = Math.sin(J.yaw), fz = Math.cos(J.yaw); let k = 1;
+  const em = innerWidth / innerHeight < .8, ab = J.on ? 0 : 1, lenta = CALMO ? 0 : Math.sin(rel.elapsedTime * .16), d = (em ? 2.45 : 2.35) + ab * (em ? .75 : .2) - ab * .5 * (CALMO ? 0 : 1 - Math.exp(-rel.elapsedTime * .09)), h = (em ? 1.76 : 1.60) + J.pit * 1.1 - ab * .1, fx = Math.sin(J.yaw), fz = Math.cos(J.yaw); let k = 1;
   const cheio = (x, z) => { if (x < CAML[0] || x > CAML[1] || z < CAML[2] || z > CAML[3]) return true; for (const c of CAIXAS) if (c.alto && x > c.x0 - .12 && x < c.x1 + .12 && z > c.z0 - .12 && z < c.z1 + .12) return true; return false; };
   for (; k > .25; k -= .05) if (!cheio(EU.x - fx * d * k, EU.z - fz * d * k)) break;
-  const lado = (em ? .36 : .20) * k; V1.set(EU.x - fx * d * k - fz * lado, h + (1 - k) * .28, EU.z - fz * d * k + fx * lado); V2.set(EU.x + fx * .9 - fz * lado, 1.2 - J.pit * .35 - (1 - k) * .1, EU.z + fz * .9 + fx * lado); EU.root.visible = k > .42; return em ? 64 : 52;
+  const lado = ((em ? .36 : .20) + ab * (em ? .12 : .12) + ab * lenta * .1) * k; V1.set(EU.x - fx * d * k - fz * lado, h + (1 - k) * .28, EU.z - fz * d * k + fx * lado); V2.set(EU.x + fx * .9 - fz * lado, 1.2 - J.pit * .35 - (1 - k) * .1, EU.z + fz * .9 + fx * lado); EU.root.visible = k > .42; return ab ? (em ? 62 : 42) : em ? 60 : 49;
 }
 function camPosto(c) { const as = innerWidth / innerHeight, f = 34, tv = Math.tan(f * Math.PI / 360), th = tv * as, D = Math.max(c.w / 2 / (th * (1 - folga.x)), c.h / 2 / (tv * (1 - folga.y))) * 1.05; V2.copy(P3(...c.a)); V1.copy(V2).addScaledVector(P3(...c.d).normalize(), D); if (V1.y > 2.6) V1.y = 2.6; V1.x = clamp(V1.x, CAML[0] + .05, CAML[1] - .05); V1.z = clamp(V1.z, CAML[2] - .3, CAML[3] + .1); return f; }
 function camConversa(n) { const a = Math.atan2(n.x - EU.x, n.z - EU.z), em = innerWidth / innerHeight < .8; V2.set(n.x, 1.50 - folga.y * .1, n.z); V1.set(EU.x - Math.sin(a) * .15 + Math.cos(a) * .30, 1.58, EU.z - Math.cos(a) * .15 - Math.sin(a) * .30); return em ? 50 : 38; }
 function camera(dt, ja) {
+  if (!J.on && ABER) { const em = innerWidth < 820, t = rel.elapsedTime, k = CALMO ? .5 : 1 - Math.exp(-t * .07), A = ABER, q = CALMO ? 0 : Math.sin(t * .16) * .05; const f0 = em ? 56 : 40; V1.set(A.c[0], 1.5, A.c[1]); V2.set(A.p[0], 1.36, A.p[1]); V1.lerp(V2, k * .14); V1.y = 1.5; const an = Math.atan2(V2.x - V1.x, V2.z - V1.z) + Math.atan((em ? .24 : .10) * Math.tan(f0 * Math.PI / 360) * innerWidth / innerHeight) + q * .35, D0 = Math.hypot(V2.x - V1.x, V2.z - V1.z); V2.set(V1.x + Math.sin(an) * D0, 1.40, V1.z + Math.cos(an) * D0); CAM.p.copy(V1); CAM.l.copy(V2); CAM.f = f0; CAM.ox = em ? 0 : -.34; CAM.oy = em ? .30 : 0; cam.fov = f0; cam.position.copy(V1); cam.lookAt(V2); cam.setViewOffset(innerWidth, innerHeight, innerWidth * CAM.ox / 2, innerHeight * CAM.oy / 2, innerWidth, innerHeight); cam.updateMatrixWorld(); if (CN) CN.foco({ d: 2.3, folga: .5, faixa: 3, max: .8 }, 1); return; }
+  if (J.on && !ENTRA) { ENTRA = .01; ja = true; }
   let f; const c = J.posto && LUG[J.posto] && LUG[J.posto].cam, n = J.posto && NPC[J.posto];
   if (c) { f = camPosto(c); EU.root.visible = false; } else if (n && n.A) { f = camConversa(n); EU.root.visible = false; } else f = camAndar();
-  const s = ja ? 1 : 1 - Math.exp(-dt * (c || n || J.volta > 0 ? 5.5 : 9)); if (J.volta > 0) J.volta -= dt; CAM.p.lerp(V1, s); CAM.l.lerp(V2, s); CAM.f += (f - CAM.f) * s; CAM.ox += (folga.x - CAM.ox) * s; CAM.oy += (folga.y - CAM.oy) * s;
-  cam.fov = CAM.f; cam.position.copy(CAM.p); cam.lookAt(CAM.l); cam.setViewOffset(innerWidth, innerHeight, innerWidth * CAM.ox / 2, innerHeight * CAM.oy / 2, innerWidth, innerHeight); cam.updateMatrixWorld();
+  /* movimento de grua: entra devagar em cada plano, sem corte seco */
+  if (J.on && ENTRA < 9) ENTRA += dt; const s = ja ? 1 : 1 - Math.exp(-dt * (ENTRA > 0 && ENTRA < 3 ? 1.5 + ENTRA * 1.6 : c || n || J.volta > 0 ? 4.2 : 9)); if (J.volta > 0) J.volta -= dt;
+  const ab = J.on ? 0 : 1, em = innerWidth < 820, fx = ab ? (em ? 0 : -.34) : folga.x, fy = ab ? (em ? .30 : 0) : folga.y; CAM.p.lerp(V1, s); CAM.l.lerp(V2, s); CAM.f += (f - CAM.f) * s; CAM.ox += (fx - CAM.ox) * s; CAM.oy += (fy - CAM.oy) * s;
+  if (CN) { const D = CAM.p.distanceTo(V2); CN.foco(ab ? FOCOS.ini : c ? { d: D, folga: .55, faixa: 2.6, max: .95 } : n && n.A ? { d: D, folga: .55, faixa: 3, max: .95 } : FOCOS.anda, ja ? 1 : Math.min(1, dt * 3)); }
+  cam.fov = CAM.f; cam.position.copy(CAM.p); cam.lookAt(CAM.l);
+  /* respiração da câmera na mão, quase imperceptível */
+  if (!CALMO) { const t = rel.elapsedTime, q = c ? .35 : 1; cam.rotateX(Math.sin(t * .83) * .0011 * q); cam.rotateY(Math.sin(t * .61 + 1.3) * .0014 * q); } cam.setViewOffset(innerWidth, innerHeight, innerWidth * CAM.ox / 2, innerHeight * CAM.oy / 2, innerWidth, innerHeight); cam.updateMatrixWorld();
 }
-function redim() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; medeFicha(); }
+function redim() { R.setSize(innerWidth, innerHeight, false); if (CN) CN.redim(); cam.aspect = innerWidth / innerHeight; medeFicha(); }
 /* ---- tubo na mão ---- */
 const TB = { L: [] };
 const mm = (c, r, x) => new T.MeshStandardMaterial(Object.assign({ color: new T.Color(c).convertSRGBToLinear(), roughness: r, metalness: 0 }, x || {})), torno = (p, s = 40) => new T.LatheGeometry(p.map(q => new T.Vector2(q[0], q[1])), s);
@@ -78,6 +94,9 @@ function F(h, bot) { return new Promise(ok => { abre(h + '<div class="bt"></div>
 function E(h, ops, bt = 'Continuar', cons) { return new Promise(ok => { const or = ops.map((_, i) => i).sort(() => Math.random() - .5); abre(h + '<div class="op"></div>'); const o = fic.querySelector('.op'); or.forEach(i => { const b = document.createElement('button'); b.className = 'g'; b.textContent = ops[i]; b.dataset.i = i; b.onclick = () => { ac(); o.querySelectorAll('button').forEach(q => { q.disabled = true; if (+q.dataset.i === 0) q.classList.add('ce'); else if (+q.dataset.i === i) q.classList.add('er'); }); i ? SONS.erro() : SONS.certo(); if (cons) { const p = document.createElement('p'); p.className = 'cons'; p.textContent = cons[i]; fic.append(p); } const c = document.createElement('button'); c.className = 'b'; c.textContent = bt; c.onclick = () => { SONS.toque(); ok(i); }; fic.append(c); medeFicha(); fic.scrollTop = 1e4; if (!TOQUE) c.focus({ preventScroll: true }); }; o.append(b); }); medeFicha(); }); }
 function sai() { tubos(); J.volta = .9; J.posto = null; fic.hidden = true; $('#hud').classList.remove('foco'); $('#mks').hidden = false; $('#dica').hidden = false; folga = { x: 0, y: 0 }; }
 let avT; function aviso(a, b = '') { const e = $('#av'); e.querySelector('b').textContent = a; e.querySelector('span').textContent = b; e.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => e.classList.remove('on'), 2600); }
+/* ---- letreiro de cena: o quadro fecha em faixas, como na abertura, e o título entra ---- */
+let salaTom = null; function ambiente() { if (!AC || salaTom) return; try { const n = AC.sampleRate * 3, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); let u = 0; for (let i = 0; i < n; i++) { u = (u + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = u * 3; } for (let i = 0; i < 4000; i++) { const k = i / 4000; d[i] = d[i] * k + d[n - 4000 + i] * (1 - k); } const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / AC.sampleRate; f.type = 'lowpass'; f.frequency.value = 320; g.gain.value = SOM ? .035 : 0; s.connect(f).connect(g).connect(AC.destination); s.start(); salaTom = g; } catch (e) {} }
+function cartela(k, t, s) { return new Promise(ok => { const e = document.createElement('div'); e.className = 'cart'; e.innerHTML = '<i></i><i></i><div><p>' + esc(k) + '</p><u></u><h2>' + esc(t) + '</h2>' + (s ? '<span>' + esc(s) + '</span>' : '') + '</div>'; document.body.append(e); const ant = J.posto; J.posto = 'cart'; $('#hud').classList.add('foco'); ambiente(); [196, 294].forEach((f, i) => nota(f, 1.6, .03, i * .12)); let fim = 0; const vai = () => { if (fim) return; fim = 1; e.classList.add('sai'); if (J.posto === 'cart') J.posto = ant; if (fic.hidden) $('#hud').classList.remove('foco'); setTimeout(() => e.remove(), window.__para ? 0 : 520); ok(); }; e.onclick = vai; setTimeout(vai, window.__para ? 0 : CALMO ? 1800 : 2700); }); }
 /* ---- relógio do plantão ---- */
 const hora = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(Math.floor(m) % 60).padStart(2, '0');
 function pintaHora() { $('#hr').textContent = hora(J.min); }
@@ -94,7 +113,7 @@ let CHEGA = null;
 function ir(k, t) { missao(t, k); J.livres = { [k]: 1 }; return new Promise(ok => { CHEGA = q => { if (q === k) { CHEGA = null; ok(); } }; }); }
 function entra(k) { if (!J.livres || !J.livres[k] || !CHEGA) return; J.alvo = null; J.posto = k; EU.vel = 0; IN.x = IN.y = 0; soltaJoy(); SONS.toque(); const n = NPC[k]; if (n) { EU.ang = Math.atan2(n.x - EU.x, n.z - EU.z); EU.root.rotation.y = EU.ang; } CHEGA(k); }
 $('#acao').onclick = () => { ac(); if (J.perto) entra(J.perto); };
-$('#som').onclick = () => { SOM = !SOM; ac(); $('#sO').setAttribute('d', SOM ? 'M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12' : 'M17 9l5 6M22 9l-5 6'); $('#som').setAttribute('aria-label', SOM ? 'Desligar o som' : 'Ligar o som'); };
+$('#som').onclick = () => { SOM = !SOM; ac(); if (salaTom) salaTom.gain.value = SOM ? .035 : 0; $('#sO').setAttribute('d', SOM ? 'M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12' : 'M17 9l5 6M22 9l-5 6'); $('#som').setAttribute('aria-label', SOM ? 'Desligar o som' : 'Ligar o som'); };
 /* ---- controles ---- */
 const joy = { id: null }, arr = { id: null }, tec = {}; let dicaOn = true;
 function dicaFora() { if (dicaOn) { dicaOn = false; $('#dica').classList.add('f'); } } function soltaJoy() { joy.id = null; IN.x = IN.y = 0; $('#joy').style.display = 'none'; }
@@ -129,10 +148,11 @@ function marcas(t) {
 const rel = new T.Clock(); let lento = 0, qd = 0, segs = 0;
 function passo(dt, t) {
   if (J.on && !J.posto) { segs += dt; if (segs > 4) { segs = 0; J.min += 1; pintaHora(); } }
-  anda(dt); const roots = [EU.root]; for (const k in NPC) { const n = NPC[k]; if (!n.A) continue; const r = n.A.root; r.visible = !n.fora && (J.posto === k || !J.posto || !(LUG[J.posto] && LUG[J.posto].cam)) && Math.hypot(CAM.p.x - n.x, CAM.p.z - n.z) > .4; if (n.fora) continue; const d = Math.hypot(EU.x - n.x, EU.z - n.z), al = d < 2.2 ? Math.atan2(EU.x - n.x, EU.z - n.z) : n.ang; r.rotation.y += adif(al, r.rotation.y) * Math.min(1, dt * 3); n.A.pose(J.posto === k ? { mov: 'R', uaR: -.32, faR: -1.0 } : (n.pose || {}), t + n.x * 3); r.position.set(n.x, 0, n.z); r.updateMatrixWorld(true); roots.push(r); }
+  anda(dt); const roots = [EU.root]; for (const k in NPC) { const n = NPC[k]; if (!n.A) continue; const r = n.A.root; r.visible = !n.fora && J.on && (J.posto === k || !J.posto || !(LUG[J.posto] && LUG[J.posto].cam)) && Math.hypot(CAM.p.x - n.x, CAM.p.z - n.z) > .4; if (n.fora) continue; const d = Math.hypot(EU.x - n.x, EU.z - n.z), al = d < 2.2 ? Math.atan2(EU.x - n.x, EU.z - n.z) : n.ang; r.rotation.y += adif(al, r.rotation.y) * Math.min(1, dt * 3); n.A.pose(J.posto === k ? { mov: 'R', uaR: -.32, faR: -1.0 } : (n.pose || {}), t + n.x * 3); r.position.set(n.x, 0, n.z); r.updateMatrixWorld(true); roots.push(r); }
+  if (!J.on) { poseAber(t); EU.root.updateMatrixWorld(true); }
   W3.esteira(t); W3.sombras(roots); camera(dt); tuboQuadro(dt, t); marcas(t); if (!(qd++ % 4)) mapa(t);
 }
-function quadro() { requestAnimationFrame(quadro); if (window.__para) return; const bruto = rel.getDelta(), dt = Math.min(bruto, .05); if (document.hidden || !EU.root) return; passo(dt, rel.elapsedTime); R.render(cena, cam); lento = lento * .96 + (bruto > .034 ? .04 : 0); if (lento > .6 && qd > 90 && DPR > .8) { DPR = Math.max(.8, DPR - .2); R.setPixelRatio(DPR); redim(); lento = 0; qd = 0; } }
+function quadro() { requestAnimationFrame(quadro); if (window.__para) return; const bruto = rel.getDelta(), dt = Math.min(bruto, .05); if (document.hidden || !EU.root) return; passo(dt, rel.elapsedTime); desenha(); if (POE) POE.userData.anda(dt, rel.elapsedTime); lento = lento * .96 + (bruto > .034 ? .04 : 0); if (lento > .6 && qd > 90 && DPR > .8) { DPR = Math.max(.8, DPR - .2); R.setPixelRatio(DPR); redim(); lento = 0; qd = 0; } }
 canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 /* recibo do plantão: fica no aparelho até a pessoa abrir a Rota, que soma os pontos na conta dela */
 const lsR = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -144,17 +164,18 @@ try { const m = location.search.match(/[?&]c=([A-Za-z0-9]{4,12})/), C = contaR()
 function recibo(t, c, v, pac) { const C = contaR(); if (recF[t + c]) return recF[t + c]; { try { const L = lsR('rpo3.simFeitos', []); L.push({ t, c, v, p: pac, e: C ? C.email : '', em: Date.now() }); localStorage.setItem('rpo3.simFeitos', JSON.stringify(L.slice(-60))); } catch (e) {} }
   let ja = C && C.sim && C.sim[t + ':' + c] ? C.sim[t + ':' + c].p || 0 : 0; lsR('rpo3.simFeitos', []).slice(0, -1).forEach(x => { if (x.t === t && x.c === c && (!x.e || (C && x.e === C.email))) ja = Math.max(ja, x.p); });
   const n = Math.max(0, pac - ja); return recF[t + c] = { n, conta: !!C, bt: C ? 'Levar para o ranking' : 'Criar meu crachá', url: C ? '/jogar/' : '/jogar/?cadastro', tx: !C ? 'Crie o seu crachá na Rota para guardar este resultado e entrar no ranking.' : n ? (n === 1 ? '1 paciente novo entra' : n + ' pacientes novos entram') + ' no seu ranking quando você voltar para a Rota.' : 'No ranking vale o seu melhor resultado em cada causa. Desta vez, ele continua o mesmo.' }; }
-window.SIM = { recibo, linkC, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, zeraCad: () => { CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
+window.SIM = { cartela, desenha, CN, recibo, linkC, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, zeraCad: () => { CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
 /* ---- início ---- */
 (async () => {
   const ba = $('.ba i'), pr = k => { ba.style.width = k * 100 + '%'; };
   try {
     pr(.12); const s = LS.get(CH) || {}, av = id => new Promise(ok => AV3.carrega(id, '/av/', ok));
-    const ok = await LAB3D.prepara(SALA); if (!ok) throw Error('sem sala'); pr(.6); W3 = LAB3D.cria(SALA, R); cena.add(W3.G); cena.environment = W3.env; CAIXAS = W3.col; LIM = W3.lim; CAML = W3.camLim; CAIXAS.forEach(c => { c.alto = c.z0 === 1.76 || (c.x1 - c.x0 < .72 && c.z1 - c.z0 > 3); });
+    const ok = await LAB3D.prepara(SALA); if (!ok) throw Error('sem sala'); pr(.6); W3 = LAB3D.cria(SALA, R); cena.add(W3.G); cena.environment = W3.env; sol(); if (CN && CN.ligado) W3.G.traverse(o => { const m = o.material; if (m && m.name === 'EXT_cidade' && !m.userData.cn) { m.userData.cn = 1; m.color.setRGB(4.2, 3.8, 3.2); } }); if (window.CINE && !CALMO && !LEVE) { POE = CINE.poeira(W3.lim, 90); cena.add(POE); } CAIXAS = W3.col; LIM = W3.lim; CAML = W3.camLim; CAIXAS.forEach(c => { c.alto = c.z0 === 1.76 || (c.x1 - c.x0 < .72 && c.z1 - c.z0 > 3); });
     EU.id = s.av || new URLSearchParams(location.search).get('av') || CFG.av || 'LAB_F01'; EU.A = await av(EU.id); if (!EU.A) throw Error('sem avatar'); EU.root = EU.A.root; cena.add(EU.root); EU.root.rotation.y = EU.ang; pr(.8);
     { const res = { LAB_M01: 'LAB_M16', LAB_F03: 'LAB_F01', LAB_F08: 'LAB_F15', ASS_M01: 'ASS_M16', ASS_F03: 'ASS_F15', ASS_F08: 'ASS_F01' }; for (const k in NPC) if (NPC[k].id === EU.id) NPC[k].id = res[EU.id] || NPC[k].id; } for (const k in NPC) { const n = NPC[k]; n.A = await av(n.id); if (n.A) { cena.add(n.A.root); n.A.root.rotation.y = n.ang; n.A.pose({}, 0); } }
+    if (CN && CN.ligado) { const baixa = (o, k) => o && o.traverse(q => { [].concat(q.material || []).forEach(m => { if (m.isMeshStandardMaterial && !m.userData.cn) { m.userData.cn = 1; m.envMapIntensity *= k; } }); }); baixa(EU.root, .42); for (const k in NPC) baixa(NPC[k].A && NPC[k].A.root, .54); }
     fazMarcas(); if (!TOQUE) { const d = $('#dica'); d.textContent = 'W, A, S, D ou setas para andar. Arraste para girar.'; d.classList.add('pc'); }
-    redim(); addEventListener('resize', redim); pintaHora(); camera(0, true); R.compile(cena, cam); pr(1); quadro(); $('#ini').classList.remove('car'); $('.ba').hidden = true; window.PLANTAO.abre(); window.__pronto = 1;
+    redim(); addEventListener('resize', redim); pintaHora(); if (ABER) poseAber(0); camera(0, true); R.compile(cena, cam); pr(1); quadro(); $('#ini').classList.remove('car'); $('.ba').hidden = true; window.PLANTAO.abre(); window.__pronto = 1;
   } catch (e) { console.error(e); $('#iT').textContent = 'A sala em 3D não abriu neste aparelho. Confira a internet e tente de novo.'; $('.ba').hidden = true; const b = $('#bI'); b.hidden = false; b.textContent = 'Voltar para a Rota'; b.onclick = () => { location.href = '/jogar/'; }; }
 })();
 })();
