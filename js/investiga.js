@@ -38,6 +38,8 @@ function nova(I) {
   /* etapa bem feita: conclusão certa e apoiada no que a pessoa abriu */
   N.ok = i => { const z = I.certo[i], ab = I.k[i].filter(x => N.v[i][x[0]]); if (z === null) return ab.length > 0 && N.c[i] !== null && N.c[i] !== 2; if (N.c[i] !== z) return false; return z ? ab.some(x => x[4]) : ab.length > 1; };
   N.pontos = () => [0, 1, 2, 3].reduce((s, i) => s + (N.ok(i) ? 1 : 0), 0);
+  /* decidir no escuro: menos de três etapas concluídas não passa de 50 na nota */
+  N.teto = v => N.c.filter(z => z === null || z === 2).length > 1 ? Math.min(50, v) : v;
   N.faltam = () => S.LET.filter((_, i) => N.c[i] === null);
   return N;
 }
