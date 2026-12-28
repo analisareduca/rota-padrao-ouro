@@ -61,5 +61,7 @@ void main(){vec4 s=texture2D(t,v);vec4 q=texture2D(f,v);vec3 c=mix(s.rgb,q.rgb/m
 function poeira(L, n) { const g = new T.BufferGeometry(), p = new Float32Array(n * 3), s = []; for (let i = 0; i < n; i++) { p[i * 3] = L[0] + Math.random() * (L[1] - L[0]); p[i * 3 + 1] = .7 + Math.random() * 1.7; p[i * 3 + 2] = L[2] + Math.random() * (L[3] - L[2]); s.push([Math.random() * 6, .02 + Math.random() * .035]); } g.setAttribute('position', new T.BufferAttribute(p, 3));
   const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,240,214,1)'); r.addColorStop(1, 'rgba(255,240,214,0)'); x.fillStyle = r; x.fillRect(0, 0, 32, 32);
   const o = new T.Points(g, new T.PointsMaterial({ size: .011, map: new T.CanvasTexture(c), transparent: true, opacity: .34, depthWrite: false, toneMapped: false })); o.frustumCulled = false; o.userData.anda = (dt, t) => { for (let i = 0; i < n; i++) { p[i * 3 + 1] += Math.sin(t * .3 + s[i][0]) * s[i][1] * dt; p[i * 3] += Math.cos(t * .21 + s[i][0]) * s[i][1] * dt * .7; } g.attributes.position.needsUpdate = true; }; return o; }
-window.CINE = { cria, poeira };
+/* peça transparente em primeiro plano (tubo na mão): marca a distância dela, para o desfoque do fundo não apagar o vidro */
+let MSC = null; function perto(geo) { if (!MSC) { MSC = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.ZeroFactor, blendDst: T.OneFactor }); MSC.blendSrcAlpha = T.OneFactor; MSC.blendDstAlpha = T.ZeroFactor; MSC.defines = { FOCO_Z: 1 }; } const o = new T.Mesh(geo, MSC); o.renderOrder = -5; return o; }
+window.CINE = { cria, poeira, perto };
 })();
