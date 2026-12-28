@@ -138,10 +138,13 @@ canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 const lsR = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
 const contaR = () => { const cs = lsR('rpo3.contas', {}), m = lsR('rpo3.sessao', '') || lsR('rpo3.ultimo', ''); return m && cs[m] ? cs[m] : null; };
 const recF = {};
+/* 28/dez/2026: o desafio leva o código de quem chamou (vale pontos de convite), e quem chega por ele entra na equipe */
+const linkC = u => { const C = contaR(); return C && C.codigo ? u + (u.includes('?') ? '&' : '?') + 'c=' + C.codigo : u; };
+try { const m = location.search.match(/[?&]c=([A-Za-z0-9]{4,12})/), C = contaR(); if (m && !C) localStorage.setItem('rpo3.convite', JSON.stringify(m[1].toUpperCase())); } catch (e) {}
 function recibo(t, c, v, pac) { const C = contaR(); if (recF[t + c]) return recF[t + c]; { try { const L = lsR('rpo3.simFeitos', []); L.push({ t, c, v, p: pac, e: C ? C.email : '', em: Date.now() }); localStorage.setItem('rpo3.simFeitos', JSON.stringify(L.slice(-60))); } catch (e) {} }
   let ja = C && C.sim && C.sim[t + ':' + c] ? C.sim[t + ':' + c].p || 0 : 0; lsR('rpo3.simFeitos', []).slice(0, -1).forEach(x => { if (x.t === t && x.c === c && (!x.e || (C && x.e === C.email))) ja = Math.max(ja, x.p); });
   const n = Math.max(0, pac - ja); return recF[t + c] = { n, conta: !!C, bt: C ? 'Levar para o ranking' : 'Criar meu crachá', url: C ? '/jogar/' : '/jogar/?cadastro', tx: !C ? 'Crie o seu crachá na Rota para guardar este resultado e entrar no ranking.' : n ? (n === 1 ? '1 paciente novo entra' : n + ' pacientes novos entram') + ' no seu ranking quando você voltar para a Rota.' : 'No ranking vale o seu melhor resultado em cada causa. Desta vez, ele continua o mesmo.' }; }
-window.SIM = { recibo, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, zeraCad: () => { CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
+window.SIM = { recibo, linkC, J, LUG, NPC, EU, F, E, ir, sai, entra, missao, anota, gasta, aviso, tubos, htmlCad, espera, LS, SONS, hora, esc, LET, get W3() { return W3; }, tela: (n, f) => { const x = W3.telas[n]; if (x) x.pinta(f); }, agua: (e, v) => W3.estadoRO(e, v), passo, R, cena, cam, livreJa: (L, t) => { J.livres = L; missao(t); return new Promise(ok => { CHEGA = q => { CHEGA = null; ok(q); }; }); }, cad: () => CAD, passos: () => PASSOS, zeraCad: () => { CAD = [[], [], [], []]; PASSOS = []; pintaCad(); }, medeFicha, abre };
 /* ---- início ---- */
 (async () => {
   const ba = $('.ba i'), pr = k => { ba.style.width = k * 100 + '%'; };
