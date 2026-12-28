@@ -109,6 +109,69 @@ urin: {
   causa: {
     para: { certo: [1, 0, 0, 1], hor: ['Colhida ontem às 19h, em casa. Chegou hoje às 7h, sem gelo.', 1], vis: 'Amarela, bem turva.', sin: ['Sem ardor e sem febre.', 1] },
     umid: { certo: [0, 1, 1, 1], pot: ['No prazo, mas sem a tampa. Ficou assim desde a noite.', 1], ctl: ['O positivo deu positivo. O negativo também.', 1], viz: ['As cinco últimas deram nitrito positivo.', 1], vis: 'Amarela, límpida.', sin: ['Sem ardor e sem febre. As outras quatro também.', 1] },
-    real: { certo: [0, 0, 0, 0], sin: 'Ardor para urinar e febre desde ontem.', ped: 'Suspeita de infecção urinária.', uro: 'Sim, colhida junto, antes do antibiótico.' } } }
+    real: { certo: [0, 0, 0, 0], sin: 'Ardor para urinar e febre desde ontem.', ped: 'Suspeita de infecção urinária.', uro: 'Sim, colhida junto, antes do antibiótico.' } } },
+leuc: {
+  base: [
+    { inv: ['Inclinar o tubo e olhar contra a luz', 1, 'Escorre livre, sem coágulo.'], vol: ['Conferir volume e etiqueta', 1, 'Cheio até a marca. Nome e código conferem.'], hor: ['Ver a hora da coleta', 1, 'Colhido há 1 hora.'] },
+    HEMA_L,
+    { ala: ['Ler os alarmes desta amostra', 1, 'Leucócitos altos.'], lam: ['Fazer e olhar a lâmina', 8, 'Leucócitos em número compatível com a contagem.'], fila: ['Ver a amostra que passou antes', 1, 'Outro paciente, 7,2 mil/µL.'], rep: ['Repetir a amostra', 4, k => 'Deu ' + k + ' mil/µL outra vez.'] },
+    { ant: ['Procurar resultados anteriores', 1, 'Há 5 meses, 6,9 mil/µL.'], ped: ['Ler o pedido', 1, 'Check-up.'], lig: ['Ligar para o paciente ou para quem pediu', 5, 'Está bem, sem febre.'] }],
+  causa: {
+    eritro: { certo: [0, 0, 1, 1], ala: ['Interferência na contagem de leucócitos.', 1], lam: ['Muitas células vermelhas com núcleo: 60 para cada 100 leucócitos.', 1], ped: ['Doença falciforme, em crise.', 1], ant: ['Há 2 meses, 14 mil/µL.', 1], lig: 'Internado, com dor. Sem febre.' },
+    arras: { certo: [0, 0, 1, 1], lam: ['Poucos leucócitos. Não combina com a contagem.', 1], fila: ['Outro paciente, 318 mil/µL. Passou logo antes.', 1], rep: ['Deu 7,9 mil/µL.', 1], ant: ['Há 5 meses, 6,9 mil/µL.', 1], lig: ['Está bem, sem febre.', 1] },
+    real: { certo: [0, 0, 0, 0], lam: 'Predomínio de células grandes, jovens, com nucléolo.', ped: 'Cansaço e manchas roxas há duas semanas.', lig: 'Febre desde ontem. A gengiva sangra.', ant: 'Nenhum hemograma anterior.' } } },
+tprr: {
+  base: [
+    { inv: ['Inclinar o tubo devagar', 1, 'Escorre livre, sem coágulo.'], vol: ['Conferir o volume até a marca', 1, 'Na marca.'], fic: ['Ler a ficha da coleta', 2, 'Punção no braço, sem dificuldade. Citrato a 3,2%.'] },
+    { ctl: ['Abrir os controles de TP', 2, 'Dois níveis às 7h, dentro de 2 desvios padrão.'], rea: ['Conferir a tromboplastina: lote, validade e ISI', 2, 'No prazo. O ISI cadastrado é o do lote.'], mis: ['Olhar o frasco em uso', 1, 'Líquido uniforme.'], ctr: ['Passar o controle de TP agora', 6, 'Dois níveis dentro da faixa.'] },
+    { ala: ['Ler os alarmes desta amostra', 1, 'Nenhum alarme.'], viz: ['Comparar com os outros TP da corrida', 2, 'Na faixa habitual de cada paciente.'], out: ['Ver o resto do coagulograma', 1, '@tela'], rep: ['Repetir esta amostra', 6, k => 'Deu ' + k + ' de novo.'] },
+    { med: ['Procurar medicamentos no pedido', 1, 'Nenhum anticoagulante.'], ant: ['Procurar resultados anteriores', 1, 'Há um ano, INR de 1,0.'], lig: ['Ligar para o paciente ou para quem pediu', 5, 'Pré-operatório. Sem nenhum sangramento.'] }],
+  causa: {
+    coag: { certo: [1, 0, 0, 1], inv: ['Um fio escuro acompanha o plasma quando o tubo inclina.', 1], fic: 'Punção demorada, com troca de agulha. Citrato a 3,2%.', out: ['@tela', 1], ant: ['Há um ano, INR de 1,0.', 1], lig: ['Pré-operatório. Sem nenhum sangramento.', 1] },
+    reag: { certo: [0, 1, 1, 1], mis: ['Depósito no fundo. O agitador do frasco está desligado.', 1], ctr: ['Os dois níveis acima de +3 desvios padrão.', 1], viz: ['Todos os TP da última hora estão mais longos.', 1], ant: ['Há um ano, INR de 1,0.', 1], lig: ['Pré-operatório. Sem nenhum sangramento.', 1] },
+    real: { certo: [0, 0, 0, 0], med: 'Varfarina há 3 anos. Começou um antibiótico na semana passada.', ant: 'Há um mês, INR de 2,7.', lig: 'A gengiva sangra desde ontem.' } } },
+crea: {
+  base: [
+    { sor: ['Olhar o soro no tubo', 1, 'Amarelo-claro, límpido.'], hor: ['Ver a hora da coleta', 1, 'Colhido há 50 minutos e já centrifugado.'], tub: ['Conferir tubo e etiqueta', 1, 'Tubo com gel. Nome e código conferem.'] },
+    { ctl: ['Abrir os controles de creatinina', 2, 'Dois níveis dentro de 2 desvios padrão.'], cal: ['Conferir o calibrador: lote e valor digitado', 2, 'O valor digitado é o do rótulo.'], ifu: ['Ler a instrução de uso do reagente', 3, 'Método de Jaffé cinético. Corpos cetônicos em grande quantidade podem elevar o resultado.'] },
+    { ala: ['Ler os alarmes desta amostra', 1, 'Nenhum alarme.'], viz: ['Comparar com as outras creatininas da corrida', 2, 'Na faixa habitual do setor.'], out: ['Ver os outros exames da mesma amostra', 1, '@tela'], rep: ['Repetir esta amostra', 8, k => 'Deu ' + k + ' mg/dL de novo.'] },
+    { ant: ['Procurar resultados anteriores', 1, 'Há 4 meses, 0,8 mg/dL.'], ped: ['Ler o pedido', 1, 'Check-up.'], lig: ['Ligar para o paciente ou para quem pediu', 5, 'Está bem, sem nenhuma queixa.'] }],
+  causa: {
+    ceto: { certo: [null, 0, null, 1], ped: ['Pronto atendimento. Diabetes tipo 1, com cetoacidose.', 1], out: ['@tela', 1], lig: ['Respiração rápida e hálito de fruta. Está urinando muito.', 1], ant: ['Há 4 meses, 0,8 mg/dL.', 1] },
+    calb: { certo: [0, 1, 1, 1], ctl: ['Os dois níveis acima de +3 desvios padrão desde a calibração.', 1], cal: ['Lote novo, calibrado hoje. No rótulo, 2,04. Na tela, 4,02.', 1], viz: ['Todas perto do dobro do habitual.', 1], ant: ['Há 4 meses, 0,9 mg/dL.', 1], lig: ['Está bem, sem nenhuma queixa.', 1] },
+    real: { certo: [0, 0, 0, 0], ant: 'Há 3 meses, 4,1 mg/dL. Há um ano, 2,6.', ped: 'Doença renal crônica.', lig: 'Inchaço, enjoo e quase não urina há dois dias.' } } },
+prou: {
+  base: [
+    { hor: ['Comparar as horas da coleta e da chegada', 1, 'Colhida há 40 minutos.'], fra: ['Perguntar como foi colhida e em que frasco', 2, 'Jato médio, em frasco próprio.'], vis: ['Olhar a urina', 1, 'Amarela, límpida.'] },
+    { pot: ['Olhar o pote de tiras', 1, 'No prazo, bem fechado.'], ctl: ['Passar os controles positivo e negativo', 4, 'Os dois deram o esperado.'], ifu: ['Ler a instrução de uso das tiras', 3, 'Urina muito alcalina pode dar proteína falsamente positiva.'] },
+    { olho: ['Ler a mesma tira a olho', 1, 'Igual à leitora.'], viz: ['Ver as urinas de antes e de depois', 2, 'Proteína negativa nas outras.'], out: ['Ver o resto da tira e o sedimento', 6, '@tela'], lim: ['Conferir a limpeza da leitora', 1, 'Limpa ontem, no fim da rotina.'] },
+    { sin: ['Perguntar se o paciente tem sintomas', 3, 'Nenhum.'], ped: ['Ler o pedido', 1, 'Check-up.'], ant: ['Procurar resultados anteriores', 1, 'Há um ano, proteína negativa.'] }],
+  causa: {
+    alca: { certo: [null, 0, null, 1], out: ['@tela', 1], ped: ['Acompanhamento. Usa um remédio que alcaliniza a urina.', 1], ant: ['Há um ano, proteína negativa.', 1] },
+    suja: { certo: [0, 1, 1, 1], ctl: ['O positivo deu certo. O negativo saiu com proteína 1+.', 1], olho: ['A olho, negativa. Na leitora, 2+.', 1], viz: ['Seis seguidas com proteína.', 1], lim: ['Último registro há 11 dias.', 1], ant: ['Há um ano, proteína negativa.', 1] },
+    real: { certo: [0, 0, 0, 0], vis: 'Amarela, com espuma que não desfaz.', sin: 'Rosto inchado de manhã há uma semana.', ped: 'Investigação de inchaço.', ant: 'Nenhum exame anterior.' } } },
+negt: {
+  tit: ['Coleta e aplicação', 'Kit, tampão e conservação', 'O teste', 'Registro e contato'],
+  perg: [['Coleta e aplicação seguiram a instrução de uso?', ['Seguiram', 'Não seguiram']], ['O kit está conforme para uso?', ['Conforme', 'Não conforme']], ['A leitura do teste é válida?', ['Válida', 'Inválida']], ['O resultado exclui a infecção neste paciente?', ['Exclui', 'Não exclui']]],
+  agora: ['Comece pela coleta e pela aplicação', 'Agora, o kit', 'Agora, o teste de perto', 'Agora, o registro, no computador'],
+  base: [
+    { swa: ['Perguntar como o swab foi colhido', 1, 'Nas duas narinas, com as voltas que a instrução pede.'], got: ['Perguntar quantas gotas foram aplicadas', 1, 'Quatro gotas, contadas.'], ide: ['Conferir de quem é o cassete', 1, 'Nome e hora escritos no cassete conferem.'] },
+    { ins: ['Ler a instrução de uso do kit', 2, 'Quatro gotas. Ler aos 15 minutos. Mais sensível nos primeiros dias de sintomas.'], kit: ['Ler a caixa: lote, validade e conservação', 1, 'No prazo, guardada na temperatura indicada.'], tam: ['Olhar os lotes do cassete e do tampão', 1, 'O mesmo lote nos dois.'] },
+    { cas: ['Olhar o cassete de perto', 1, 'Linha C nítida. Na posição T, nada.'], tem: ['Ver a hora da aplicação e a da leitura', 1, 'Lido aos 15 minutos.'], ant: ['Ver os testes feitos antes deste', 1, 'Um reagente e dois não reagentes, com a linha C nítida.'] },
+    { sin: ['Perguntar os sintomas e desde quando', 2, 'Febre e tosse há dois dias.'], con: ['Perguntar se houve contato', 2, 'O filho teve o teste reagente anteontem.'], exp: ['Perguntar o que vai ser decidido com o resultado', 2, 'Se pode visitar a mãe, de 84 anos.'] }],
+  causa: {
+    swab: { certo: [1, 0, 0, 1], swa: ['Ele se assustou. O swab entrou só na ponta de uma narina e saiu.', 1], sin: ['Febre e tosse há dois dias.', 1], con: ['O filho teve o teste reagente anteontem.', 1] },
+    ante: { certo: [0, 0, 1, 1], tem: ['Lido aos 5 minutos. O cassete já foi para o descarte.', 1], sin: ['Febre e tosse há dois dias.', 1], con: ['O filho teve o teste reagente anteontem.', 1] },
+    jane: { certo: [0, 0, 0, 1], sin: ['Começou há 11 dias. A febre passou, ficou a tosse.', 1], con: ['O filho teve o teste reagente há duas semanas.', 1] } } },
+kgas: {
+  base: [
+    { col: ['Perguntar como foi a coleta', 2, 'Punção rápida, sem dificuldade.'], hor: ['Comparar as horas da coleta e da medida', 1, 'Medida 6 minutos depois da coleta.'], ser: ['Olhar a seringa', 1, 'Tampada, sem bolha, volume certo.'] },
+    { car: ['Conferir o cartucho: validade e conservação', 2, 'No prazo. Caixa guardada entre 2 e 8 °C.'], ctl: ['Passar o controle agora', 5, 'Dois níveis dentro da faixa.'], lot: ['Ver se algum lote mudou nesta semana', 1, 'Nenhum lote mudou.'] },
+    { ala: ['Ler as mensagens do equipamento', 1, 'Nenhuma. Este equipamento não mede hemólise.'], out: ['Ver os outros resultados do cartucho', 1, '@tela'], viz: ['Ver as medidas anteriores do aparelho', 2, 'Coerentes, de outros pacientes.'], cen: ['Centrifugar o resto da seringa e olhar o plasma', 6, 'Plasma amarelo-claro.'] },
+    { ant: ['Procurar resultados anteriores', 1, 'Ontem, no soro, 4,1 mEq/L.'], pac: ['Perguntar como o paciente está', 2, 'Estável, sem fraqueza. O traçado do coração está normal.'], fun: ['Ver a função dos rins', 1, 'Creatinina de 0,9 mg/dL.'] }],
+  causa: {
+    hemo: { certo: [1, 0, null, 1], col: ['Veia difícil. Puxaram o êmbolo com força, com agulha fina.', 1], cen: ['Plasma vermelho.', 1], ant: ['Ontem, no soro, 4,1 mEq/L.', 1], pac: ['Estável, sem fraqueza. O traçado do coração está normal.', 1] },
+    cart: { certo: [0, 1, 1, 1], car: ['No prazo, mas a caixa passou o fim de semana na bancada, a 31 °C.', 1], ctl: ['Os dois níveis fora da faixa.', 1], viz: ['Os cinco últimos com potássio acima de 6.', 1], ant: ['Ontem, no soro, 4,1 mEq/L.', 1], pac: ['Estável, sem fraqueza. O traçado do coração está normal.', 1] },
+    real: { certo: [0, 0, 0, 0], ant: 'Ontem, no soro, 5,9 mEq/L.', pac: 'Muito fraco. O traçado do coração mudou.', fun: 'Creatinina de 8,2 mg/dL. Faltou à diálise.' } } }
 };
 })();
