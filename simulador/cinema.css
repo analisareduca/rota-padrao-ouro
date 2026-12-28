@@ -15,7 +15,7 @@ body{background:#EFE7DA}
 #ini>div>p:first-child{font:500 13px/1.3 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 #ini>div>p:first-child::after{content:"";display:block;width:56px;height:1px;background:#C4A157;margin:12px 0 14px}
 #ini h1{font-size:clamp(36px,10.4vw,50px);line-height:1.03;text-align:left}#ini #iT{text-align:left}
-@media(min-width:820px){#ini{background:linear-gradient(90deg,#FAF8F4 0,rgba(250,248,244,.94) 24%,rgba(250,248,244,.6) 42%,rgba(250,248,244,0) 62%)!important;place-items:center start!important;align-items:center!important}#ini>div{margin:0 0 0 max(48px,6vw);max-width:430px}#fic{border:1px solid rgba(196,161,87,.4);border-top:1px solid #C4A157;box-shadow:0 30px 70px -24px rgba(74,58,28,.55)}}
+@media (min-width:640px) and (min-aspect-ratio:1/1){#ini{background:linear-gradient(90deg,#FAF8F4 0,rgba(250,248,244,.94) 24%,rgba(250,248,244,.6) 42%,rgba(250,248,244,0) 62%)!important;place-items:center start!important;align-items:center!important}#ini>div{margin:0 0 0 max(48px,6vw);max-width:430px}#fic{border:1px solid rgba(196,161,87,.4);border-top:1px solid #C4A157;box-shadow:0 30px 70px -24px rgba(74,58,28,.55)}}
 /* letreiro entre as cenas */
 .cart{position:fixed;inset:0;z-index:7;display:flex;align-items:flex-end;padding:0 24px calc(15vh + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(250,248,244,.96) 0,rgba(250,248,244,.78) 34%,rgba(250,248,244,0) 62%);color:#0B0B0C;cursor:pointer;transition:opacity .5s}
 .cart.sai{opacity:0;pointer-events:none}
@@ -23,6 +23,22 @@ body{background:#EFE7DA}
 .cart>div{width:100%;max-width:520px;margin:0 auto;animation:cin-t .9s .5s cubic-bezier(.2,.7,.2,1) both}
 .cart p{font:500 13px/1.3 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}.cart u{display:block;width:56px;height:1px;background:#C4A157;margin:12px 0 14px;animation:cin-f .9s .6s ease-out both;transform-origin:0 0}
 .cart h2{font:600 clamp(34px,9.4vw,52px)/1.04 Cg,Georgia,serif;margin:0;text-wrap:balance}.cart span{display:block;margin-top:10px}
-@media(min-width:820px){.cart>div{max-width:none;padding:0 6vw}}
+@media (min-width:640px) and (min-aspect-ratio:1/1){.cart>div{max-width:none;padding:0 6vw}}
 @keyframes cin-a{from{height:50.5vh}}@keyframes cin-b{from{height:50.5vh}}@keyframes cin-t{from{opacity:0;transform:translateY(16px)}}@keyframes cin-f{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.cart,.cart *,#fic{animation:none!important}}
+
+/* proporção em todas as telas (28/dez/2026): a interface cresce junto com o tablet e o monitor; nada cobre nada */
+:root{--z:1}
+@media (min-width:700px) and (max-aspect-ratio:1/1){:root{--z:1.35}}
+@media (min-aspect-ratio:1/1) and (min-width:1200px) and (min-height:700px){:root{--z:1.12}}
+@media (min-aspect-ratio:1/1) and (min-width:1500px) and (min-height:860px){:root{--z:1.3}}
+@media (min-aspect-ratio:1/1) and (min-width:2200px) and (min-height:1250px){:root{--z:1.65}}
+#map,#pro,#mis,#rel,#som,#dica,#acao,#av,#fic,#ini>div,.cart>div,#ocP{zoom:var(--z)}
+.mk{font-size:calc(14px*var(--z));padding:calc(5px*var(--z)) calc(12px*var(--z));min-height:calc(32px*var(--z))}
+#fic{max-height:calc(68dvh/var(--z))}#ini>div>p:first-child{text-wrap:balance}#ini #iT,.cart span,#fic h2{text-wrap:pretty}
+@media not all and (min-width:640px) and (min-aspect-ratio:1/1){#fic{padding-left:max(16px,calc((100vw/var(--z) - 560px)/2));padding-right:max(16px,calc((100vw/var(--z) - 560px)/2))}}
+@media (min-width:640px) and (min-aspect-ratio:1/1){#fic{max-height:calc(100dvh/var(--z) - 40px)}#mis{width:min(360px,calc(50vw/var(--z) - 70px))}}
+/* celular estreito */
+@media (max-width:389px){#ini>div>p:first-child,.cart p{font-size:12px;letter-spacing:.1em}#map{width:78px;height:90px}#rel{left:98px;padding:7px 11px}#rel b{font-size:20px}#pro{padding:8px}#cad{font-size:13px;padding:4px 8px;gap:4px;min-height:34px}#cad i{width:8px;height:8px}#mis{top:calc(112px + var(--st));padding:8px 12px}#mis b{font-size:15px}#som{top:calc(192px + var(--st))}}
+/* celular deitado */
+@media (min-width:640px) and (min-aspect-ratio:1/1) and (max-height:500px){#map{width:74px;height:84px}#mis{left:98px;top:calc(12px + var(--st));width:calc(50vw - 158px);padding:8px 12px}#mis span{font-size:13px}#mis b{font-size:14.5px;display:block;line-height:1.3}#som{top:calc(104px + var(--st))}#acao{bottom:18px}#dica{width:92px;height:92px;bottom:18px;font-size:13px;padding:8px}#fic{right:12px;bottom:12px;width:min(400px,50vw);max-height:calc(100dvh - 24px);padding:14px 16px;gap:8px}#fic h2{font-size:23px}#fic p{line-height:1.35}#fic .op button{padding:8px 14px}#ini h1{font-size:38px}#ini>div{gap:9px;max-width:380px}#ini>div>p:first-child::after{margin:8px 0 8px}}
