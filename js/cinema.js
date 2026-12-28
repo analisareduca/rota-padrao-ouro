@@ -20,18 +20,18 @@ function cria(R, cena, cam, op) {
   const U = { t: { value: null }, fz: { value: new T.Vector4(2.4, 1.2, 5, .55) } }, px = { value: new T.Vector2() };
   /* fundo desfocado: só entram os pontos fora de foco, para o contorno de quem está em foco não vazar */
   const mF = mat(COC + 'uniform sampler2D t;uniform vec2 px;void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i&1)*2.-1.,float(i>>1)*2.-1.);vec4 c=texture2D(t,v+o*px);float k=coc(c.a)+.002;s+=vec4(c.rgb*k,k);}gl_FragColor=s*.25;}', { t: U.t, fz: U.fz, px });
-  const mB = mat('uniform sampler2D t;uniform vec2 px;void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i&1)*2.-1.,float(i>>1)*2.-1.);s+=texture2D(t,v+o*px);}vec3 c=s.rgb*.25;c*=c;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,.98,l),1.);}', { t: U.t, px });
+  const mB = mat('uniform sampler2D t;uniform vec2 px;void main(){vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(float(i&1)*2.-1.,float(i>>1)*2.-1.);s+=texture2D(t,v+o*px);}vec3 c=s.rgb*.25;c*=c;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.72,1.,l),1.);}', { t: U.t, px });
   const G = { t: { value: null }, d: { value: new T.Vector2() } };
   const mG = mat('uniform sampler2D t;uniform vec2 d;void main(){vec4 s=texture2D(t,v)*.1964;s+=(texture2D(t,v+d*1.41)+texture2D(t,v-d*1.41))*.2969;s+=(texture2D(t,v+d*3.29)+texture2D(t,v-d*3.29))*.0945;s+=(texture2D(t,v+d*5.18)+texture2D(t,v-d*5.18))*.0104;gl_FragColor=s;}', G);
-  const C = { t: U.t, fz: U.fz, f: { value: null }, b: { value: null }, as: { value: 1 }, luz: { value: 1 }, vin: { value: 1 } };
+  const C = { t: U.t, fz: U.fz, f: { value: null }, b: { value: null }, as: { value: 1 }, luz: { value: 1.12 }, vin: { value: .62 } };
   const mC = mat(COC + `uniform sampler2D t,f,b;uniform float as,luz,vin;
 void main(){vec4 s=texture2D(t,v);vec4 q=texture2D(f,v);vec3 c=mix(s.rgb,q.rgb/max(q.a,.0005),smoothstep(.02,.5,coc(s.a))*step(.004,q.a));
- vec3 g=texture2D(b,v).rgb;c=1.-(1.-c)*(1.-min(g*vec3(1.,.86,.64)*.62,vec3(1.)));
+ vec3 g=texture2D(b,v).rgb;c=1.-(1.-c)*(1.-min(g*vec3(1.,.90,.74)*.52,vec3(1.)));
  c*=luz;float l=dot(c,vec3(.3,.59,.11));
  c=mix(vec3(l),c,.93);                                   /* cor contida */
  c=mix(c,c*c*(3.-2.*c),.34);                             /* contraste de filme */
  c+=vec3(.034,.026,.014)*(1.-l)*(1.-l);                  /* sombra quente, nunca preta pura */
- c*=mix(vec3(1.),vec3(1.03,1.,.93),l);                   /* luz de fim de tarde */
+ c*=mix(vec3(1.),vec3(1.015,1.,.962),l);                   /* luz de fim de tarde */
  vec2 p=(v-.5)*vec2(min(as,1.25),min(1./as,1.35));float r=smoothstep(.34,.98,length(p)*1.25);c*=1.-.46*vin*r;
  gl_FragColor=vec4(c,1.);}`, C);
   const alvo = (a, b, x) => new T.WebGLRenderTarget(a, b, Object.assign({ minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat, type: T.UnsignedByteType, depthBuffer: false, stencilBuffer: false, generateMipmaps: false }, x || {}));
