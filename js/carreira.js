@@ -27,7 +27,10 @@ function monta() {
   }
   const doExp = i => K.exp[i].map(f => { const vez = K.exp.slice(0, i).flat().filter(x => x === f).length; return ['c', f, o[f][vez % o[f].length]]; });
   if (s.reforco) { const L = []; for (let i = s.f * POR; i < s.f * POR + POR; i++) doExp(i).forEach(x => { const y = v[x[1] + x[2]]; L.push([y ? y.v : 0, x]); }); const out = []; L.sort((a, b) => a[0] - b[0]).forEach(x => { if (out.length < 3) out.push(x[1]); }); return { tipo: 'reforco', ordem: out }; }
-  const L = doExp(s.n); return { tipo: 'normal', ordem: [L[0], L[1], ['ev', s.n % K.ev.length], L[2]] };
+  const L = doExp(s.n), nova = s.n && FS.find(f => !K.exp.some(x => x.includes(f)) && !o[f].some(c => v[f + c]));
+  /* família nova, que não está na lista dos 12 expedientes: entra no próximo expediente da pessoa (a partir do segundo), no lugar do chamado do mesmo setor ou do último. O que sai fica para a carreira completa */
+  if (nova) { const i = L.findIndex(x => C[x[1]].set === C[nova].set); L[i < 0 ? 2 : i] = ['c', nova, o[nova][0]]; }
+  return { tipo: 'normal', ordem: [L[0], L[1], ['ev', s.n % K.ev.length], L[2]] };
 }
 const soma = n => { P.pac += n; $('#nP').textContent = P.pac; $('#tP').textContent = P.pac === 1 ? 'paciente protegido' : 'pacientes protegidos'; };
 /* ---- monitores da sala ---- */
@@ -42,7 +45,7 @@ async function chamado(f, c, k) {
   /* sem marca de achado numa etapa que deveria ter: o dado comum já mostra que o resultado é incompatível */
   const kk = X.base.map((b, i) => { const L = Object.keys(b).map(id => { let [r, m, t] = b[id], x = 0; const o = M.ov[id]; if (o !== undefined) { if (Array.isArray(o)) { t = o[0]; x = o[1]; } else t = o; } return [id, r, m, t, x]; }); if (M.certo[i] === 1 && !L.some(x => x[4])) L.forEach(x => { x[4] = 1; }); return L; });
   const quem = 'Telefone · ' + cli[1], N = INVESTIGA.nova({ k: kk, certo: M.certo, agora: ['Comece pela amostra, no telefone', 'Siga para reagentes e controles, nos materiais', 'Siga para o equipamento do cliente, no computador', 'Siga para os dados clínicos, no telefone'],
-    perg: [f === 'ep' ? ['O item do controle externo foi bem preparado?', ['Adequado', 'Inadequado']] : null, null, ['A leitura do equipamento do cliente é confiável?', ['Confiável', 'Não confiável']], f === 'ep' ? ['Os pacientes estão fora de risco?', ['Estão', 'Não estão']] : ['O resultado é compatível com o quadro clínico?', ['Compatível', 'Incompatível']]],
+    perg: [f === 'ep' ? ['O item do controle externo foi bem preparado?', ['Adequado', 'Inadequado']] : null, null, ['A leitura do equipamento do cliente é confiável?', ['Confiável', 'Não confiável']], f === 'ep' ? ['Os pacientes estão fora de risco?', ['Estão', 'Não estão']] : ['O resultado é compatível com o quadro clínico?', ['Compatível', 'Incompatível']]].map((x, i) => (X.perg && X.perg[i]) || x),
     tit: [[quem + ', sobre a amostra', f === 'ep' ? 'O <em>item</em> do controle externo' : 'A <em>amostra</em>'], ['Materiais e registros', 'Reagentes e <em>controles</em>'], ['Telas enviadas pelo cliente', 'O <em>equipamento</em>'], [quem + ', sobre os pacientes', f === 'ep' ? 'Os <em>pacientes</em>' : 'O <em>paciente</em>']] });
   let ck = 0; P.N = N;
   for (;;) {
