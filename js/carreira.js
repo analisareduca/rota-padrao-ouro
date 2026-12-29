@@ -6,6 +6,8 @@ const S = window.SIM, { F, E, ir, sai, gasta, aviso, LS, SONS, esc, J } = S, $ =
 const um = L => L[Math.floor(Math.random() * L.length)], mist = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const q = t => '<p class="q">' + t + '</p>', h = t => '<h2>' + t + '</h2>', p = t => '<p>' + t + '</p>', pt = t => '<div class="pt"><p>' + t + '</p></div>', min1 = t => t.replace(/^[A-ZÀ-Ú](?![A-Z])/, c => c.toLowerCase());
 const tabela = (L, col) => { const tem = L.some(r => r[2]); return '<table><tr><th>Exame</th><th>Resultado</th>' + (tem ? '<th>' + (col || 'Valor de referência') + '</th>' : '') + '</tr>' + L.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td>' + (tem ? '<td>' + (r[2] || '') + '</td>' : '') + '</tr>').join('') + '</table>'; };
+/* cada causa pode ter o seu próprio começo: título, fala do cliente e números do primeiro contato */
+const comeco = (f, c) => Object.assign({}, C[f], C[f].c[c].ab);
 const EST = () => LS.get('carreira') || {}, grava = o => LS.set('carreira', Object.assign(EST(), o));
 const P = { tipo: '', ordem: [], i: 0, res: [], pac: 0 };
 document.head.insertAdjacentHTML('beforeend', '<style>.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}.fx i{height:6px;border-radius:9px;background:#EFE7DA;overflow:hidden;display:block}.fx i b{display:block;height:100%;background:var(--o)}.fx span{font-size:13px;line-height:1.25}.fx .on{font-weight:500}#ini .fx{margin:12px 0 4px}</style>');
@@ -37,7 +39,7 @@ const soma = n => { P.pac += n; $('#nP').textContent = P.pac; $('#tP').textConte
 function tela(n, t, L) { S.tela(n, (g, w, hh) => { g.fillStyle = '#F7F6F1'; g.fillRect(0, 0, w, hh); g.fillStyle = '#E9DFC9'; g.fillRect(0, 0, w, hh * .12); g.fillStyle = '#1c1a17'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '500 ' + hh * .055 + 'px Jost'; g.fillText(t, w * .03, hh * .063); const a = (hh * .84) / Math.max(4, L.length); L.forEach((r, i) => { const y = hh * .15 + i * a; g.fillStyle = '#fff'; g.fillRect(w * .02, y, w * .96, a * .88); g.fillStyle = '#C4A157'; g.fillRect(w * .02, y, w * .008, a * .88); g.fillStyle = '#1c1a17'; g.font = '500 ' + hh * .05 + 'px Jost'; g.fillText(r[0], w * .05, y + a * .30); g.font = '400 ' + hh * .043 + 'px Jost'; g.fillText(r[1], w * .05, y + a * .64); }); }); }
 /* ================= um chamado ================= */
 async function chamado(f, c, k) {
-  S.zeraCad(); const X = C[f], M = X.c[c], e0 = EST(), Fz = K.fases[situacao(e0).f], cli = Fz.cli[(EST().n || 0) * 3 + k & 3], fab = situacao(e0).f === NF - 1, num = 2000 + ((e0.n || 0) * 7 + k * 3 + 41), ini = J.min, nomes = Object.keys(X.c).filter(x => x !== c);
+  S.zeraCad(); const X = comeco(f, c), M = X.c[c], e0 = EST(), Fz = K.fases[situacao(e0).f], cli = Fz.cli[(EST().n || 0) * 3 + k & 3], fab = situacao(e0).f === NF - 1, num = 2000 + ((e0.n || 0) * 7 + k * 3 + 41), ini = J.min, nomes = Object.keys(X.c).filter(x => x !== c);
   tela('SCR_NB', 'Chamado ' + num + ' · ' + cli[0], X.dados.map(r => [r[0] + ': ' + r[1], r[2] ? (X.col || 'Valor de referência') + ': ' + r[2] : X.set]));
   tela('SCR_RA', Fz.n + ' · carteira', Fz.cli.map(x => [x[0], x[0] === cli[0] ? X.t : 'Sem chamado aberto']));
   SONS.fone(); await ir('fone', cli[0] + ' na linha: atenda o telefone');
@@ -86,7 +88,7 @@ async function fim() {
     P.av = av; grava(g); e = EST(); S.marca('terminou · nota ' + v + ' · expediente ' + g.n + ' · fase ' + (s.f + 1)); SONS.certo();
   }
   J.posto = 'fim'; const st = situacao(e), vistos = Object.values(e.vistos || {}).filter(x => x.ok).length;
-  const volta = cs.map(r => '<div class="cd"><b>' + esc(C[r.f].t) + ' · ' + esc(r.cli) + '</b><p>' + (r.ok ? C[r.f].c[r.c].volta : (r.imp ? r.imp + ' ' : '') + 'A causa era: ' + min1(C[r.f].c[r.c].n) + '.') + '</p>' + detalhe(r) + '</div>').join('');
+  const volta = cs.map(r => '<div class="cd"><b>' + esc(comeco(r.f, r.c).t) + ' · ' + esc(r.cli) + '</b><p>' + (r.ok ? C[r.f].c[r.c].volta : (r.imp ? r.imp + ' ' : '') + 'A causa era: ' + min1(C[r.f].c[r.c].n) + '.') + '</p>' + detalhe(r) + '</div>').join('');
   const bom = rc[0].conta ? (novos ? (novos === 1 ? '1 paciente novo entra' : novos + ' pacientes novos entram') + ' no seu ranking quando você voltar para a Rota.' : 'No ranking vale o seu melhor resultado em cada causa. Desta vez, ele continua o mesmo.') : 'Crie o seu crachá na Rota para guardar este resultado e entrar no ranking.';
   await F(q('Expediente encerrado às ' + S.hora(J.min)) + '<div class="nota"><b>' + v + '</b><span>de 100</span></div>' + h(P.pac + ' ' + (P.pac === 1 ? 'paciente <em>protegido</em>' : 'pacientes <em>protegidos</em>')) + p('O retorno dos clientes de hoje:') + volta, [av ? 'Ir para a avaliação de desempenho' : 'Ver a minha carreira']);
   if (av && !P.avOk) {
@@ -103,7 +105,7 @@ async function voltou() { const v = EST().volta; if (!v || P.i > 0 || v.n >= (ES
 async function roda() {
   soma(0); const s = situacao(EST()), Fz = K.fases[s.f]; if (P.i === 0) await S.cartela(P.tipo === 'reforco' ? 'Expediente de reforço' : P.tipo === 'livre' ? 'Carreira completa' : 'Fase ' + (s.f + 1) + ' · expediente ' + (s.feitos + 1) + ' de ' + POR, Fz.n, Fz.emp);
   await voltou(); const N = P.ordem.filter(x => x[0] === 'c').length;
-  for (; P.i < P.ordem.length; P.i++) { grava({ P: { tipo: P.tipo, ordem: P.ordem, i: P.i, res: P.res, pac: P.pac, min: J.min } }); const x = P.ordem[P.i]; if (x[0] === 'c') { const k = P.ordem.slice(0, P.i + 1).filter(y => y[0] === 'c').length; await S.cartela('Chamado ' + k + ' de ' + N, C[x[1]].t, C[x[1]].set); await chamado(x[1], x[2], k - 1); } else await momento(x[1]); await S.espera(1400); }
+  for (; P.i < P.ordem.length; P.i++) { grava({ P: { tipo: P.tipo, ordem: P.ordem, i: P.i, res: P.res, pac: P.pac, min: J.min } }); const x = P.ordem[P.i]; if (x[0] === 'c') { const k = P.ordem.slice(0, P.i + 1).filter(y => y[0] === 'c').length; await S.cartela('Chamado ' + k + ' de ' + N, comeco(x[1], x[2]).t, C[x[1]].set); await chamado(x[1], x[2], k - 1); } else await momento(x[1]); await S.espera(1400); }
   await fim();
 }
 window.PLANTAO = { P, C, monta, situacao, abre() {
