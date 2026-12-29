@@ -1222,6 +1222,10 @@ body.tranq #cron,body.tranq #hDv,body.tranq .dvp,body.tranq #tTm,body.tranq .fb-
 .tela.vidro{background:linear-gradient(180deg,rgba(250,248,244,.30) 0,rgba(250,248,244,.55) 46%,rgba(239,231,218,.80) 100%),url(/abertura/m-claro.jpg?v=2) 40% 0/cover no-repeat #EFE7DA!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .card,.jg{background:rgba(250,248,244,.93);border:1px solid rgba(255,255,255,.9);outline:1px solid rgba(196,161,87,.38);outline-offset:-1px;-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 34px 70px -34px rgba(74,58,28,.5)}
 #eqC,#eqC>*{min-width:0;max-width:100%}.rk-abas{overflow-x:auto;scrollbar-width:none}.rk-abas button{flex:1 0 auto}
+/* 29/dez/2026 · abertura de capítulo e chegada ao cliente: o claro do texto vai até a faixa, sem um pedaço de perna solto embaixo */
+#cine .cine-txt{bottom:11vh;padding:96px 22px 24px;background:linear-gradient(180deg,rgba(239,231,218,0) 0,rgba(239,231,218,.86) 30%,rgba(239,231,218,.97) 52%,#EFE7DA 100%)}
+/* no celular, a pessoa ao fundo aparece da cintura para cima: nunca só as pernas embaixo do cartão */
+@media(max-aspect-ratio:0.9999){.tela.vidro{background-size:auto,auto 166%!important;background-position:0 0,66% 13%!important}}
 @media(min-aspect-ratio:1/1){#tTitulo{background:linear-gradient(90deg,rgba(250,248,244,.55),rgba(250,248,244,.55)),linear-gradient(180deg,rgba(250,248,244,0) 40%,rgba(250,248,244,.95) 100%),url(/abertura/d-claro.jpg?v=2) 50% 0/cover no-repeat #FAF8F4}.tela.vidro{background-image:linear-gradient(180deg,rgba(250,248,244,.30),rgba(239,231,218,.72)),url(/abertura/d-claro.jpg?v=2)!important}}
 </style>
 <style id="selo-expert">
@@ -1471,7 +1475,7 @@ input[type=checkbox]{width:22px;height:22px;flex:none}
 <script src="/js/three.min.js"></script><script src="/js/cinema.js?v=6"></script>
 <script src="/js/RoomEnvironment.js"></script>
 <script src="/js/RoundedBoxGeometry.js"></script>
-<script src="/js/av.js"></script>
+<script src="/js/av.js?v=2"></script>
 <script src="/js/labreal.js"></script>
 <script src="/js/labportes.js"></script>
 <script src="/js/lab3d.js?v=5"></script>
@@ -2538,7 +2542,7 @@ window.__solta2=function(){joy.id=null;arr.id=null;IN.jx=0;IN.jy=0;JOY.classList
 function entrada(){var x=clamp(IN.kx+IN.jx,-1,1),y=clamp(IN.ky+IN.jy,-1,1);return{x:Math.abs(x)<.08?0:x,y:Math.abs(y)<.08?0:y}}
 
 /* ===== movimento ===== */
-function anda(dt){var e=entrada(),f={x:Math.sin(J.yaw),z:Math.cos(J.yaw)},rt={x:-Math.cos(J.yaw),z:Math.sin(J.yaw)},mx=f.x*e.y+rt.x*e.x,mz=f.z*e.y+rt.z*e.x,h=Math.hypot(mx,mz),mag=Math.min(1,h),au=autoAnda(e,dt),lab=J.mundo.nome==='lab',real=!!J.mundo.real,vel=real?2.4:(lab?5.2:(jogador.userData.av?3.4:6.8)),rad=real?.26:.45;if(au){mx=au.x;mz=au.z;h=1;mag=1}
+function anda(dt){var e=entrada(),f={x:Math.sin(J.yaw),z:Math.cos(J.yaw)},rt={x:-Math.cos(J.yaw),z:Math.sin(J.yaw)},mx=f.x*e.y+rt.x*e.x,mz=f.z*e.y+rt.z*e.x,h=Math.hypot(mx,mz),mag=Math.min(1,h),au=autoAnda(e,dt),lab=J.mundo.nome==='lab',real=!!J.mundo.real,vel=real?2.05:(lab?5.2:(jogador.userData.av?2.3:6.8)),rad=real?.26:.45;if(au){mx=au.x;mz=au.z;h=1;mag=1}
  if(mag>.05){EU.ang=Math.atan2(mx,mz);var nx=EU.x+mx/h*mag*vel*dt,nz=EU.z+mz/h*mag*vel*dt,L=J.mundo.lim;nx=clamp(nx,L[0],L[1]);nz=clamp(nz,L[2],L[3]);if(!colide(nx,EU.z,rad))EU.x=nx;if(!colide(EU.x,nz,rad))EU.z=nz;
   var dd=angDif(EU.ang,J.yaw);if((!lab||real)&&Math.abs(dd)<2.2)J.yaw+=dd*Math.min(1,dt*(real?1.5:1.1)*mag)}
  jogador.position.set(EU.x,0,EU.z);jogador.rotation.y+=angDif(EU.ang,jogador.rotation.y)*Math.min(1,dt*12);anima(jogador,mag*vel,dt);

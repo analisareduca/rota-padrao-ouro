@@ -11,15 +11,53 @@ function monta(o,id){
  o.traverse(function(c){if(c.isBone){B[c.name]=c;var q=new T.Quaternion();c.getWorldQuaternion(q);restM[c.name]=inv.clone().multiply(q);ordem.push(c)}});
  var bip=B.Bip01,bipY=bip.position.y,A={id:id,root:root,B:B,fase:0,amp:0};
  root.userData.av=A;
- A.aplica=function(R){var acc={},fin={};ordem.forEach(function(b){var pa=b.parent&&b.parent.isBone?b.parent.name:null,Rb=R[b.name]||IDQ,Rp=pa?acc[pa]:IDQ;acc[b.name]=Rb.clone().multiply(Rp);fin[b.name]=acc[b.name].clone().multiply(restM[b.name]);b.quaternion.copy(pa?fin[pa].clone().invert().multiply(fin[b.name]):fin[b.name])})};
- A.anda=function(f,amp){amp=amp==null?1:amp;var R={};[['L',0,1],['R',Math.PI,-1]].forEach(function(s){var ph=f+s[1],sn=Math.sin(ph),k=(0.78*Math.pow(Math.max(0,Math.cos(ph+0.2)),1.4))*amp+0.05;
-   R['Bip01_'+s[0]+'_Thigh']=qx((-0.42*sn-0.15)*amp).multiply(qz(-s[2]*0.07*amp));R['Bip01_'+s[0]+'_Calf']=qx(k);R['Bip01_'+s[0]+'_Foot']=qx((-k*0.4+0.1*sn)*amp);
-   R['Bip01_'+s[0]+'_UpperArm']=qx(0.24*sn*amp).multiply(qz(-s[2]*(BRACO-0.07*amp)));R['Bip01_'+s[0]+'_Forearm']=qx(-(0.15+0.09*Math.max(0,-sn)*amp));R['Bip01_'+s[0]+'_Hand']=qy(-s[2]*0.5)});
-  R.Bip01_Spine=qx(0.07*amp).multiply(qy(-0.07*Math.sin(f)*amp));R.Bip01_Head=qx(-0.04*amp);R.Bip01_Pelvis=qy(0.06*Math.sin(f)*amp);A.aplica(R);bip.position.y=bipY+1.1*Math.cos(2*f)*amp};
+ A.aplica=function(R,Ab){var acc={},fin={};ordem.forEach(function(b){var pa=b.parent&&b.parent.isBone?b.parent.name:null,Rb=R[b.name]||IDQ,Rp=pa?acc[pa]:IDQ;acc[b.name]=Ab&&Ab[b.name]?Ab[b.name].clone():Rb.clone().multiply(Rp);fin[b.name]=acc[b.name].clone().multiply(restM[b.name]);b.quaternion.copy(pa?fin[pa].clone().invert().multiply(fin[b.name]):fin[b.name])})};
+ /* pernas (29/dez/2026): em pé, o peso fica numa perna e a outra relaxa; andando, o calcanhar chega primeiro, a sola assenta e a ponta empurra.
+    O pé é posto no chão e o joelho se dobra para alcançá-lo: a sola nunca afunda nem flutua */
+ var PQ={},V=function(x,y,z){return new T.Vector3(x,y,z)},bipX=bip.position.x,bipZ=bip.position.z,MU=/_F/.test(id),sem=0;String(id).slice(4).split('').forEach(function(c){sem=(sem*31+c.charCodeAt(0))%997});
+ function osso(n){return B[n].getWorldPosition(V())}
+ ['L','R'].forEach(function(s){var h=osso('Bip01_'+s+'_Thigh'),k=osso('Bip01_'+s+'_Calf'),a=osso('Bip01_'+s+'_Foot'),d=B['Bip01_'+s+'_Toe0']?osso('Bip01_'+s+'_Toe0'):a.clone().add(V(0,-.1,.13));PQ[s]={h:h,u:k.clone().sub(h),v:a.clone().sub(k),lu:k.distanceTo(h),lv:a.distanceTo(k),g:Math.atan2(d.x-a.x,d.z-a.z),alt:a.y,bola:Math.hypot(d.x-a.x,d.z-a.z)}});
+ var P0=osso('Bip01_Pelvis');
+ function base(u,f){var y=u.clone().normalize().negate(),z=f.clone().addScaledVector(y,-f.dot(y)).normalize(),x=V().crossVectors(y,z);return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
+ /* leva o tornozelo da perna s ao ponto alvo, com o joelho para a frente; g é o giro do pé para fora e fi, a inclinação da sola */
+ function perna(s,pel,Rp,alvo,g,fi,fd,Ab){var q=PQ[s],h=q.h.clone().sub(P0).applyQuaternion(Rp).add(pel),d=alvo.clone().sub(h),L=q.lu+q.lv,m=Math.min(d.length(),L*.9995),fr=V(Math.sin(g*.6),0,Math.cos(g*.6));d.setLength(m);
+  var a=(q.lu*q.lu-q.lv*q.lv+m*m)/(2*m),al=Math.sqrt(Math.max(0,q.lu*q.lu-a*a)),un=d.clone().normalize(),n=fr.clone().addScaledVector(un,-fr.dot(un)).normalize(),k=un.clone().multiplyScalar(a).addScaledVector(n,al),c=d.clone().sub(k),f0=V(Math.sin(q.g*.6),0,Math.cos(q.g*.6));
+  Ab['Bip01_'+s+'_Thigh']=base(k,fr).multiply(base(q.u,f0).invert());Ab['Bip01_'+s+'_Calf']=base(c,fr).multiply(base(q.v,f0).invert());
+  Ab['Bip01_'+s+'_Foot']=qy(g).multiply(qx(-fi)).multiply(qy(-q.g));Ab['Bip01_'+s+'_Toe0']=qy(g).multiply(qx(-fd)).multiply(qy(-q.g));return Math.acos(Math.max(-1,Math.min(1,(q.lu*q.lu+q.lv*q.lv-m*m)/(2*q.lu*q.lv))))}
+ function poeQuadril(p){bip.position.set(bipX+(p.x-P0.x)*100,bipY+(p.y-P0.y)*100,bipZ+(p.z-P0.z)*100)}
+ /* em pé */
+ A.emPe=function(t,vivo){var w=Math.tanh(3.4*Math.sin(t*.19*vivo+1.25+(sem%7)*.9)),lado=sem%2?1:-1,x0=MU?.076:.094,Rp=qy(-.05*w).multiply(qz(.05*w)),pel=V(.026*w+vivo*.003*Math.sin(t*.8),P0.y,-.004+vivo*.004*Math.sin(t*.57+1)),al={};
+  ['L','R'].forEach(function(s){var sg=s==='L'?1:-1,fr=sg===lado;al[s]=V(sg*x0,PQ[s].alt,fr?.012:-.046)});
+  ['L','R'].forEach(function(s){var sg=s==='L'?1:-1,fr=sg===lado;al[s]=[al[s],sg*(fr?.24:.15),0,0]});return {p:pel,w:w,Rp:Rp,al:al}};
+ /* andando: c é a fração da passada (0 = o calcanhar toca o chão) */
+ var ST=.58,KP=(PQ.L.lu+PQ.L.lv)/.826;function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+ function pe(c,a,q){var FR=.482*a*KP,TR=.8065*a*KP,bo=q.bola,al=q.alt,z,y,fi;
+  function noChao(u){var zb=FR-TR*u;if(u<.15){fi=.416*a*(1-ease(u/.15));return [zb-bo-.055+.055*Math.cos(fi)-al*Math.sin(fi),al*Math.cos(fi)+.055*Math.sin(fi),fi,fi]}
+   fi=-.726*a*Math.pow(Math.max(0,(u-.585)/.415),2.6);return [zb-(bo*Math.cos(fi)+al*Math.sin(fi)),al*Math.cos(fi)-bo*Math.sin(fi),fi,0]}
+  if(c<ST)return noChao(c/ST);
+  var v=(c-ST)/(1-ST),A0=noChao(1),A1=noChao(0),vel=-TR/ST*(1-ST)*.35,w=1-v;
+  z=(1+2*v)*w*w*A0[0]+v*w*w*vel+v*v*(3-2*v)*A1[0]-v*v*w*vel;fi=A0[2]*(1-ease(v/.776))+A1[2]*ease((v-.3)/.7*1.05);
+  y=A0[1]+(A1[1]-A0[1])*ease(v)+.0932*KP*(.35+.65*a)*Math.sin(Math.PI*Math.pow(v,.62))*w;
+  return [z,Math.max(y,Math.max(al*Math.cos(fi)-bo*Math.sin(fi),al*Math.cos(fi)+.055*Math.sin(fi))+.014*Math.sin(Math.PI*v)),fi,fi<0?fi*ease(v/.55)*.8:fi]}
+ A.passada=function(f,a,R){var cL=((f/(2*Math.PI))%1+1)%1,cR=(cL+.5)%1,m=Math.cos(2*Math.PI*(cL-.31)),g=Math.cos(2*Math.PI*cL),yaw=-.11*a*g,Rp=qy(yaw).multiply(qz(.045*a*m)),pel=V(.020*a*m,P0.y-.0195*a*KP*(1-Math.cos(4*Math.PI*(cL-.265))),0),x0=(MU?.068:.080),al={};
+  [['L',cL,1],['R',cR,-1]].forEach(function(s){var k=pe(s[1],a,PQ[s[0]]);al[s[0]]=[V(s[2]*x0,k[1],k[0]),s[2]*.10,k[2],k[3]]});
+  /* braços e ombros contra as pernas */
+  R.Bip01_Spine1=qx(.045*a).multiply(qz(-.05*a*m)).multiply(qy(-yaw*1.55));R.Bip01_Head=qx(-.035*a).multiply(qy(yaw*.5));
+  [['L',cL,1],['R',cR,-1]].forEach(function(s){var b=Math.cos(2*Math.PI*(s[1]-.04));R['Bip01_'+s[0]+'_UpperArm']=qx(.24*b*a+.02).multiply(qz(-s[2]*(BRACO-.05*a)));R['Bip01_'+s[0]+'_Forearm']=qx(-(.16+.10*Math.max(0,-b)*a));R['Bip01_'+s[0]+'_Hand']=qy(-s[2]*.5)});return {p:pel,Rp:Rp,al:al}};
+ /* dobra as pernas até os alvos: a sola nunca passa do chão */
+ function sola(q,fi){var c=q.alt*Math.cos(fi),n=Math.sin(fi);return Math.max(c-q.bola*n,c+.055*n)}
+ function poe(E,R){var Ab={};A.jo={};R.Bip01_Pelvis=E.Rp;['L','R'].forEach(function(s){var a=E.al[s],q=PQ[s],h=q.h.clone().sub(P0).applyQuaternion(E.Rp),L=(q.lu+q.lv)*.9985,dx=a[0].x-h.x-E.p.x,dz=a[0].z-h.z-E.p.z;a[0].y=Math.max(a[0].y,sola(q,a[2]));E.p.y=Math.min(E.p.y,a[0].y+Math.sqrt(Math.max(0,L*L-dx*dx-dz*dz))-h.y)});
+  ['L','R'].forEach(function(s){var a=E.al[s];A.jo[s]=perna(s,E.p,E.Rp,a[0],a[1],a[2],a[3],Ab)});poeQuadril(E.p);A.aplica(R,Ab)}
+ A.anda=function(f,amp){var R={};poe(A.passada(f,amp==null?1:amp,R),R)};
  A.pose=function(p,t){p=p||{};t=t||0;var R={},b=Math.sin(t*1.7),vv=p.vivo===0?0:1,ly=vv*(0.07*Math.sin(t*0.31)+0.035*Math.sin(t*0.83+1.1)),ln=vv*0.025*Math.sin(t*0.47+0.4);[['L',1],['R',-1]].forEach(function(s){var ua=(p['ua'+s[0]]||0)+(p.mov===s[0]?0.08*Math.sin(t*2.3):0)+vv*0.02*Math.sin(t*0.9+s[1]);R['Bip01_'+s[0]+'_UpperArm']=qx(ua).multiply(qz(-s[1]*(BRACO+(p['ab'+s[0]]||0))));R['Bip01_'+s[0]+'_Forearm']=qx((p['fa'+s[0]]==null?-0.14:p['fa'+s[0]])+(p.mov===s[0]?0.06*Math.sin(t*2.9+0.5):0));R['Bip01_'+s[0]+'_Hand']=qy(-s[1]*0.5)});
-  R.Bip01_Spine1=qx((p.sp||0)+0.012*b);R.Bip01_Spine=qz(vv*0.012*Math.sin(t*0.4));R.Bip01_Head=qx((p.hd||0)+ln).multiply(qy((p.hy||0)+ly));A.aplica(R);bip.position.y=bipY};
- /* andar contínuo pela velocidade (m/s) */
- A.passo=function(dt,vel){var alvo=Math.min(1,vel/1.6);A.amp+=(alvo-A.amp)*Math.min(1,dt*8);if(A.amp>0.04){A.fase+=dt*Math.max(0.9,vel/1.45)*(2*Math.PI/1.1);A.anda(A.fase,A.amp)}else{A.t=(A.t||0)+dt;A.pose({},A.t)}};
+  var E=A.emPe(t,vv);R.Bip01_Spine1=qx((p.sp||0)+0.012*b).multiply(qz(vv*0.012*Math.sin(t*0.4)-.085*E.w)).multiply(qy(.05*E.w));R.Bip01_Head=qx((p.hd||0)+ln).multiply(qy((p.hy||0)+ly)).multiply(qz(.03*E.w));if(p.so)return {R:R,E:E};poe(E,R)};
+ /* andar contínuo pela velocidade (m/s): a passada cresce com a velocidade, e a troca entre parado e andando é suave */
+ function mistura(X,Y,k){var o={};Object.keys(X).concat(Object.keys(Y)).forEach(function(n){if(!o[n])o[n]=(X[n]||IDQ).clone().slerp(Y[n]||IDQ,k)});return o}
+ A.passo=function(dt,vel){var alvo=Math.min(1,vel/.8);A.amp+=(alvo-A.amp)*Math.min(1,dt*7);A.vs=(A.vs||0)+(vel-(A.vs||0))*Math.min(1,dt*7);A.t=(A.t||0)+dt;
+  if(A.amp<.03){A.cad=0;A.fase=0;A.pose({},A.t);return}
+  var a=Math.max(.35,Math.min(1,.33+.395*A.vs)),k=ease(A.amp);A.cad=Math.max(.55,A.vs/(1.53*KP*a));A.fase+=dt*A.cad*2*Math.PI;
+  var R={},E=A.passada(A.fase,a,R);if(k<.995){var e=A.pose({so:1},A.t),F=e.E,al={};R=mistura(e.R,R,k);
+   ['L','R'].forEach(function(s){var x=F.al[s],y=E.al[s];al[s]=[x[0].clone().lerp(y[0],k),x[1]+(y[1]-x[1])*k,x[2]+(y[2]-x[2])*k,x[3]+(y[3]-x[3])*k]});E={p:F.p.clone().lerp(E.p,k),Rp:F.Rp.clone().slerp(E.Rp,k),al:al}}poe(E,R)};
  /* silhueta escura, sem rosto: os vilões da abertura são sombras do que qualquer pessoa pode virar */
  A.sombra=function(on){root.traverse(function(n){if(!n.isMesh)return;var u=n.userData;
   if(on){if(u.matOrig)return;u.matOrig=n.material;u.visOrig=n.visible;if(u.segunda){n.visible=false;return}
