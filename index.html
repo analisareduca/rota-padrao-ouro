@@ -189,8 +189,8 @@ h1 em{font-style:normal;color:var(--ouro)}
   <h1>Chegou um caso real. <em>Você acertaria?</em></h1>
   <p class="lema">Na Rota Padrão Ouro, cada decisão é a de quem <em>investiga</em>, e não a de quem só aperta um botão.</p>
   <p class="volta" id="volta" hidden></p>
-  <a class="cta" href="/jogar/#comecar">Começar meu primeiro plantão <span aria-hidden="true">→</span></a>
-  <p class="conf">Grátis · celular ou computador · 1 minuto para começar</p>
+  <a class="cta" href="/jogar/#comecar">Resolver este caso agora <span aria-hidden="true">→</span></a>
+  <p class="conf">Grátis · sem cadastro para começar · 1 minuto</p>
   <p class="ja">Já joga? <a href="/jogar/#entrar">Entrar</a></p></div></div>
 </header>
 <main class="lp pq">
@@ -198,7 +198,7 @@ h1 em{font-style:normal;color:var(--ouro)}
  <div class="fio"></div>
  <h2 class="ht"><span class="hfix">Teste seus conhecimentos em situações <em>reais</em> de laboratório.</span><span class="hs" aria-hidden="true">Chega a amostra e, com ela, <em>uma dúvida</em>.</span><span class="hs" aria-hidden="true">Você assume o plantão, <em>dentro do laboratório</em>.</span><span class="hs" aria-hidden="true">A causa pode estar na amostra, no reagente <em>ou no equipamento</em>.</span><span class="hs" aria-hidden="true">Você investiga <em>antes de liberar</em>.</span><span class="hs" aria-hidden="true">Decisão certa: <em>pacientes protegidos</em>.</span><span class="hs" aria-hidden="true">Foi bem? <em>O RH liga</em> com uma vaga na assessoria.</span></h2>
  <a class="demo" href="/jogar/#comecar" aria-label="Veja como o jogo funciona e comece o seu primeiro plantão"><div class="dimg"><img loading="lazy" src="demo/n1.jpg" alt=""><img loading="lazy" src="demo/n2.jpg" alt=""><img loading="lazy" src="demo/n3.jpg" alt=""><img loading="lazy" src="demo/n4.jpg" alt=""><img loading="lazy" src="demo/n5.jpg" alt=""><img loading="lazy" src="demo/n6.jpg" alt=""></div><div class="dcap"><div class="dpt"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></a>
- <a class="cta" href="/jogar/#comecar">Começar meu primeiro plantão <span aria-hidden="true">→</span></a>
+ <a class="cta" href="/jogar/#comecar">Resolver este caso agora <span aria-hidden="true">→</span></a>
 </main>
 <footer class="rod">Analisar Educa · <a href="/privacidade.html">Privacidade</a></footer>
 <script>
@@ -216,11 +216,11 @@ function marca(tipo){var d={acao:'eventos',v:2,ap:ap,tk:'',ev:[[Date.now(),'abri
 if(API.indexOf('script.google.com')>0){marca('lp:pagina');var foi=0;[].forEach.call(document.querySelectorAll('a[href^="/jogar/"]'),function(a){a.addEventListener('click',function(){if(!foi){foi=1;marca('lp:clique')}})})}
 /* 29/nov/2026: quem já esteve aqui e não criou o crachá vê que o plantão está esperando */
 try{var pre=JSON.parse(localStorage.getItem('rpo3.pre')||'null'),vis=+(localStorage.getItem('rpo3.lpv')||0),vv=document.getElementById('volta'),cta=document.querySelector('a.cta');
- if(pre){vv.innerHTML='Que bom que você voltou. <em>Seu plantão está esperando:</em> falta só o seu crachá.';vv.hidden=false;document.body.classList.add('vt');cta.firstChild.nodeValue='Continuar meu plantão '}
+ if(pre){vv.innerHTML='Que bom que você voltou. <em>Seu plantão está esperando:</em> falta só o seu crachá.';vv.hidden=false;document.body.classList.add('vt');cta.firstChild.nodeValue='Continuar meu plantão ';document.querySelector('.conf').textContent='Grátis · celular ou computador'}
  else if(vis>0){vv.innerHTML='Que bom que você voltou. <em>Seu primeiro caso</em> continua sem resposta.';vv.hidden=false;document.body.classList.add('vt')}
  localStorage.setItem('rpo3.lpv',String(vis+1))}catch(e){}
 /* 29/nov/2026: prova social só quando já são 30 ou mais pessoas jogando (número real, do servidor) */
-if(API.indexOf('script.google.com')>0){try{fetch(API+'?acao=contagem',{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var n=+(j&&j.n)||0,c=document.querySelector('.conf');if(n>=30&&c)c.textContent=n+' profissionais já estão jogando · grátis · celular ou computador'}).catch(function(){})}catch(e){}}
+if(API.indexOf('script.google.com')>0){try{fetch(API+'?acao=contagem',{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){var n=+(j&&j.n)||0,c=document.querySelector('.conf');if(n>=30&&c)c.textContent=n+' profissionais já estão jogando · grátis'+(document.querySelector('a.cta').textContent.indexOf('Continuar')===0?'':' · sem cadastro para começar')}).catch(function(){})}catch(e){}}
 /* o botão fica dourado no toque antes de abrir o jogo */
 [].forEach.call(document.querySelectorAll('.op'),function(a){a.addEventListener('touchstart',function(){a.classList.add('toque')},{passive:true})});
 /* enquanto a pessoa lê, o jogo já vai carregando por trás */
