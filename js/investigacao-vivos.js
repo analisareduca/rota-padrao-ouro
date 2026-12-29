@@ -5,6 +5,8 @@
    Regra: o rótulo nunca antecipa a causa; o achado é o dado cru, sem interpretação. */
 (function () {
 const HEMA_L = { ctl: ['Abrir os controles de hoje', 2, 'Três níveis às 7h, todos dentro de 2 desvios padrão.'], rea: ['Conferir diluente e lisante: lote, validade e abertura', 2, 'Mesmo lote há 9 dias, no prazo. Conexões firmes.'], car: ['Ver a carta de controle do mês', 2, 'Pontos distribuídos dos dois lados da média, sem tendência.'], ctr: ['Passar o controle de novo, agora', 6, 'Os três níveis dentro de 2 desvios padrão.'] };
+/* o mesmo controle repetido sai um pouco diferente */
+const menos = k => '+' + (parseFloat(String(k).replace('+', '').replace(',', '.')) - .1).toFixed(1).replace('.', ',');
 const POC_L = { car: ['Conferir o cartucho: validade e conservação', 2, 'No prazo. Saiu da geladeira às 5h, como pede a instrução de uso.'], ctl: ['Abrir o controle do dia', 1, 'Dois níveis às 6h40, dentro da faixa.'], lot: ['Ver se algum lote mudou nesta semana', 1, 'Nenhum lote mudou.'] };
 window.INV_VIVOS = {
 plaq: {
@@ -17,7 +19,7 @@ plaq: {
     agreg: { certo: [null, 0, 1, 1], ala: ['Alarme: “agregados de plaquetas?”.', 1], rep: [k => 'Deu ' + (+k + 6) + ' mil/µL, com o mesmo alarme.', 1], lam: ['Muitas plaquetas em grumos, na cauda da lâmina.', 1], ant: ['Há 6 meses: 224 mil/µL.', 1] },
     coag: { certo: [1, 0, null, 1], inc: ['Algo pequeno e escuro desce pela parede, inteiro.', 1], col: 'Coleta hoje. Anotação: “fluxo lento”.', ala: ['Alarme de aspiração nesta amostra.', 1], rep: [k => 'Deu ' + (+k + 23) + ' mil/µL. Antes, ' + k + '.', 1], lam: 'Poucas plaquetas e fios de fibrina entre as células.', ant: ['Há 3 meses: 231 mil/µL.', 1], ped: 'Check-up.' },
     real: { certo: [0, 0, 0, 0], lam: 'Poucas plaquetas, sem nenhum grumo.', ant: 'Há 4 dias: 46 mil/µL.', ped: 'Serviço de oncologia. Quimioterapia em curso.', lig: 'A gengiva sangrou hoje cedo.' },
-    abert: { certo: [0, 1, 1, null], ctr: ['Plaquetas e hemácias abaixo de −3 desvios padrão, nos três níveis.', 1], viz: ['Nas últimas sete amostras, plaquetas, hemácias e leucócitos estão baixos. As de antes, não.', 1], ala: ['Sem alarme. O tempo de contagem subiu de 9 para 13 segundos.', 1], rep: k => 'Deu ' + (+k - 4) + ' mil/µL.', lam: ['Plaquetas em quantidade normal, bem distribuídas.', 1], ped: 'Sete pedidos de setores diferentes.', lig: 'Ninguém dos sete tem sangramento.' } } },
+    abert: { certo: [0, 1, 1, null], ctr: ['Plaquetas e hemácias abaixo de −3 desvios padrão, nos três níveis.', 1], viz: ['Nas últimas sete amostras, plaquetas, hemácias e leucócitos estão baixos. As de antes, não.', 1], ala: ['Sem alarme. O tempo de contagem subiu de 9 para 13 segundos.', 1], rep: k => 'Deu ' + (+k - 4) + ' mil/µL.', lam: ['Plaquetas em quantidade normal, bem distribuídas.', 1], ped: 'Pedido de rotina. Os outros pacientes com plaquetas baixas hoje são de setores diferentes.', lig: 'Sem sangramento. Os outros pacientes com plaquetas baixas hoje também estão bem.' } } },
 ttpa: {
   base: [
     { vol: ['Conferir o tubo azul: marca de enchimento e etiqueta', 1, 'Sangue até a marca. Nome e código conferem.'], inc: ['Inclinar o tubo, procurando coágulo', 1, 'Nenhum coágulo.'], pla: ['Olhar a coluna depois de centrifugar', 1, 'Plasma límpido, pouco mais da metade da coluna.'], col: ['Ler a ficha da coleta', 2, () => 'Punção no braço, sem observações. Colhido há 40 minutos.'] },
@@ -43,7 +45,7 @@ glic: {
 cont: {
   tit: ['Frasco do controle', 'Lotes, calibração e alvos', 'Analisador de bioquímica', 'O que está esperando'],
   perg: [['O frasco do controle está adequado para uso?', ['Adequado', 'Inadequado']], ['Lote, calibração e valores-alvo estão conformes?', ['Conformes', 'Não conformes']], null, ['A rotina pode ser liberada agora?', ['Pode', 'Não pode']]],
-  agora: ['Comece pelo frasco do controle', 'Agora, lotes, calibração e alvos', 'Agora, o equipamento', 'Agora, o que está esperando, no computador'],
+  agora: ['Comece pelo frasco do controle, na triagem', 'Siga para os lotes, a calibração e os alvos', 'Siga para o equipamento', 'Veja o que está esperando, no computador'],
   base: [
     { pre: ['Ler a etiqueta do frasco', 1, 'Preparado ontem às 7h, 5,0 mL de água reagente, com assinatura.'], vis: ['Olhar o frasco', 1, 'Líquido homogêneo, sem espuma e sem pó no fundo.'], con: ['Ver onde o frasco passou a noite', 1, 'Na geladeira, fechado, dentro da estabilidade depois de preparado.'] },
     { rea: ['Ver o que foi aberto ou trocado hoje', 2, 'Nada mudou desde ontem.'], cal: ['Ver as últimas calibrações', 2, 'Aceitas, com os lotes em uso.'], alv: ['Comparar os alvos do sistema com a bula do lote', 3, 'Lote, médias e desvios conferem.'], car: ['Ver a carta de controle do mês', 2, 'Pontos distribuídos dos dois lados da média até ontem.'] },
@@ -89,7 +91,7 @@ gluc: {
 trap: {
   tit: ['Coleta e aplicação', 'Kit, tampão e conservação', 'O teste', 'Registro e contato'],
   perg: [['Coleta e aplicação seguiram a instrução de uso?', ['Seguiram', 'Não seguiram']], ['O kit está conforme para uso?', ['Conforme', 'Não conforme']], ['A leitura do teste é válida?', ['Válida', 'Inválida']], ['Os dados clínicos do paciente estão completos?', ['Completos', 'Incompletos']]],
-  agora: ['Comece pela coleta e pela aplicação', 'Agora, o kit', 'Agora, o teste de perto', 'Agora, o registro, no computador'],
+  agora: ['Comece pela coleta e pela aplicação, na triagem', 'Siga para o kit', 'Veja o teste de perto', 'Siga para o registro, no computador'],
   base: [
     { swa: ['Perguntar como o swab foi colhido', 1, 'Nas duas narinas, com as voltas que a instrução pede.'], got: ['Perguntar quantas gotas foram aplicadas', 1, 'Quatro gotas, contadas.'], ide: ['Conferir de quem é o cassete', 1, 'Nome e hora escritos no cassete conferem.'] },
     { ins: ['Ler a instrução de uso do kit', 2, 'Quatro gotas. Kit em temperatura ambiente. Ler aos 15 minutos, sem valor depois de 20.'], kit: ['Ler a caixa: lote, validade e conservação', 1, 'No prazo, guardada na temperatura indicada.'], tam: ['Olhar os lotes do cassete e do tampão', 1, 'O mesmo lote nos dois.'], tmp: ['Perguntar de onde o kit saiu', 1, 'Fora da geladeira desde as 6h.'] },
@@ -153,7 +155,7 @@ prou: {
 negt: {
   tit: ['Coleta e aplicação', 'Kit, tampão e conservação', 'O teste', 'Registro e contato'],
   perg: [['Coleta e aplicação seguiram a instrução de uso?', ['Seguiram', 'Não seguiram']], ['O kit está conforme para uso?', ['Conforme', 'Não conforme']], ['A leitura do teste é válida?', ['Válida', 'Inválida']], ['O resultado exclui a infecção neste paciente?', ['Exclui', 'Não exclui']]],
-  agora: ['Comece pela coleta e pela aplicação', 'Agora, o kit', 'Agora, o teste de perto', 'Agora, o registro, no computador'],
+  agora: ['Comece pela coleta e pela aplicação, na triagem', 'Siga para o kit', 'Veja o teste de perto', 'Siga para o registro, no computador'],
   base: [
     { swa: ['Perguntar como o swab foi colhido', 1, 'Nas duas narinas, com as voltas que a instrução pede.'], got: ['Perguntar quantas gotas foram aplicadas', 1, 'Quatro gotas, contadas.'], ide: ['Conferir de quem é o cassete', 1, 'Nome e hora escritos no cassete conferem.'] },
     { ins: ['Ler a instrução de uso do kit', 2, 'Quatro gotas. Ler aos 15 minutos. Mais sensível nos primeiros dias de sintomas.'], kit: ['Ler a caixa: lote, validade e conservação', 1, 'No prazo, guardada na temperatura indicada.'], tam: ['Olhar os lotes do cassete e do tampão', 1, 'O mesmo lote nos dois.'] },
@@ -172,6 +174,21 @@ kgas: {
   causa: {
     hemo: { certo: [1, 0, null, 1], col: ['Veia difícil. Puxaram o êmbolo com força, com agulha fina.', 1], cen: ['Plasma vermelho.', 1], ant: ['Ontem, no soro, 4,1 mEq/L.', 1], pac: ['Estável, sem fraqueza. O traçado do coração está normal.', 1] },
     cart: { certo: [0, 1, 1, 1], car: ['No prazo, mas a caixa passou o fim de semana na bancada, a 31 °C.', 1], ctl: ['Os dois níveis fora da faixa.', 1], viz: ['Os cinco últimos com potássio acima de 6.', 1], ant: ['Ontem, no soro, 4,1 mEq/L.', 1], pac: ['Estável, sem fraqueza. O traçado do coração está normal.', 1] },
-    real: { certo: [0, 0, 0, 0], ant: 'Ontem, no soro, 5,9 mEq/L.', pac: 'Muito fraco. O traçado do coração mudou.', fun: 'Creatinina de 8,2 mg/dL. Faltou à diálise.' } } }
+    real: { certo: [0, 0, 0, 0], ant: 'Ontem, no soro, 5,9 mEq/L.', pac: 'Muito fraco. O traçado do coração mudou.', fun: 'Creatinina de 8,2 mg/dL. Faltou à diálise.' } } },
+/* 29/dez/2026: '@ca2' e '@ca1' desenham a carta de controle da causa sorteada (rotina.js). Os dias do texto são os dias da carta */
+cart: {
+  tit: ['Frasco do controle', 'Carta de controle, lotes e calibração', 'Analisador de bioquímica', 'Pacientes e controle externo'],
+  perg: [['O frasco do controle está adequado para uso?', ['Adequado', 'Inadequado']], ['Lotes, calibração e valores-alvo estão conformes?', ['Conformes', 'Não conformes']], ['O equipamento funciona normalmente?', ['Funciona', 'Não funciona']], ['Os resultados dos pacientes mudaram junto com o controle?', ['Não mudaram', 'Mudaram']]],
+  agora: ['Comece pelo frasco do controle, na triagem', 'Siga para a carta de controle, os lotes e a calibração', 'Siga para o equipamento', 'Veja os pacientes e o controle externo, no computador'],
+  base: [
+    { pre: ['Ler a etiqueta do frasco do nível 2', 1, 'Preparado no dia 18, com pipeta volumétrica. Hoje é dia 20. A instrução de uso permite 5 dias na geladeira.'], vis: ['Olhar o frasco', 1, 'Líquido homogêneo, sem espuma e sem pó no fundo.'], con: ['Ver como ele é guardado entre os usos', 1, 'Na geladeira, com a tampa bem fechada.'] },
+    { ca2: ['Abrir a carta de controle do nível 2', 2, '@ca2'], ca1: ['Abrir a carta de controle do nível 1', 2, '@ca1'], mud: ['Ver o que mudou nesses 20 dias: lotes, frascos e calibração', 2, 'Mesmos lotes de reagente, calibrador e controle. Nenhuma calibração nesses 20 dias; a última está no prazo.'], alv: ['Ver de onde vieram a média e o desvio padrão', 2, 'Calculados aqui, com 20 resultados deste lote de controle.'], lan: ['Passar o controle com outro frasco de reagente', 8, k => 'Frasco fechado, do mesmo lote de reagente: ' + menos(k) + ' DP.'] },
+    { ala: ['Ler os alarmes', 1, 'Nenhum alarme no equipamento.'], out: ['Ver os outros exames do mesmo frasco de controle', 1, '@tela'], man: ['Ver o registro de manutenção e a lâmpada', 2, 'Manutenção em dia. Lâmpada com 900 horas; o limite é 2.000.'], rep: ['Repetir o controle do mesmo frasco', 8, k => 'Deu ' + menos(k) + ' DP.'] },
+    { med: ['Comparar a mediana dos pacientes com a do mês passado', 3, 'Colesterol: 184 mg/dL no mês passado, 183 mg/dL nos últimos dez dias.'], cex: ['Ver a última rodada do controle externo', 2, 'Colesterol aprovado no mês passado, perto da média do grupo.'], fil: ['Ver a fila de hoje', 1, '@fila'] }],
+  causa: {
+    cali: { certo: [0, 1, 0, 1], ca2: ['@ca2', 1], ca1: ['@ca1', 1], mud: ['Dia 11: colesterol calibrado, com calibrador preparado em proveta. Lotes de reagente, calibrador e controle, os mesmos.', 1], med: ['Colesterol: 184 mg/dL no mês passado, 192 mg/dL nos últimos dez dias.', 1], fil: '22 colesteróis esperando.' },
+    lote: { certo: [0, 1, 0, 1], ca2: ['@ca2', 1], ca1: ['@ca1', 1], mud: ['Dia 11: reagente de colesterol de lote novo, calibrado no mesmo dia. Calibrador preparado com pipeta volumétrica. Calibração aceita.', 1], lan: ['Com um frasco do lote anterior, que ainda estava na geladeira: −0,1 DP.', 1], med: ['Colesterol: 184 mg/dL no mês passado, 192 mg/dL nos últimos dez dias.', 1], fil: '26 colesteróis esperando.' },
+    medi: { certo: [0, 1, 0, 0], ca2: ['@ca2', 1], ca1: ['@ca1', 1], mud: ['Dia 1: controle de lote novo. Reagente, calibrador e calibração, os mesmos de antes. O aviso se repete desde o dia 10.', 1], alv: ['Copiados da bula do controle, no dia em que o lote chegou.', 1], fil: '19 colesteróis esperando.' },
+    evap: { certo: [1, 0, 0, 0], pre: ['Preparado no dia 9, com pipeta volumétrica. Hoje é dia 20. A instrução de uso permite 5 dias na geladeira.', 1], vis: ['Líquido homogêneo. Há uma crosta seca na borda do frasco.', 1], con: ['Fica na bancada a manhã inteira, com a tampa só apoiada.', 1], out: ['@tela', 1], fil: '24 colesteróis esperando.' } } }
 };
 })();

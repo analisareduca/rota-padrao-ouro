@@ -41,10 +41,10 @@ async function chamado(f, c, k) {
   await F(q('Telefone · ' + cli[1] + ', ' + cli[0]) + (fab ? p('Ele repassa o que ouviu do laboratório:').replace('Ele', cli[1]) : '') + h('“' + X.fala + '”') + tabela(X.dados, X.col) + p('É tudo o que você tem por enquanto.'), ['Abrir o chamado']); gasta(3); sai();
   /* sem marca de achado numa etapa que deveria ter: o dado comum já mostra que o resultado é incompatível */
   const kk = X.base.map((b, i) => { const L = Object.keys(b).map(id => { let [r, m, t] = b[id], x = 0; const o = M.ov[id]; if (o !== undefined) { if (Array.isArray(o)) { t = o[0]; x = o[1]; } else t = o; } return [id, r, m, t, x]; }); if (M.certo[i] === 1 && !L.some(x => x[4])) L.forEach(x => { x[4] = 1; }); return L; });
-  const quem = 'Telefone · ' + cli[1], N = INVESTIGA.nova({ k: kk, certo: M.certo, agora: ['Comece pela amostra, no telefone', 'Agora, reagentes e controles, nos materiais', 'Agora, o equipamento do cliente, no computador', 'Agora, os dados clínicos do paciente, no telefone'],
+  const quem = 'Telefone · ' + cli[1], N = INVESTIGA.nova({ k: kk, certo: M.certo, agora: ['Comece pela amostra, no telefone', 'Siga para reagentes e controles, nos materiais', 'Siga para o equipamento do cliente, no computador', 'Siga para os dados clínicos, no telefone'],
     perg: [f === 'ep' ? ['O item do controle externo foi bem preparado?', ['Adequado', 'Inadequado']] : null, null, ['A leitura do equipamento do cliente é confiável?', ['Confiável', 'Não confiável']], f === 'ep' ? ['Os pacientes estão fora de risco?', ['Estão', 'Não estão']] : ['O resultado é compatível com o quadro clínico?', ['Compatível', 'Incompatível']]],
     tit: [[quem + ', sobre a amostra', f === 'ep' ? 'O <em>item</em> do controle externo' : 'A <em>amostra</em>'], ['Materiais e registros', 'Reagentes e <em>controles</em>'], ['Telas enviadas pelo cliente', 'O <em>equipamento</em>'], [quem + ', sobre os pacientes', f === 'ep' ? 'Os <em>pacientes</em>' : 'O <em>paciente</em>']] });
-  let ck = 0;
+  let ck = 0; P.N = N;
   for (;;) {
     const onde = await S.livreJa({ fone: 1, mesa: 1, estante: 1, caio: 1 }, N.e < 4 ? N.agora() : 'Passe a orientação técnica, pelo telefone');
     if (onde === 'mesa') { await N.etapa(2); sai(); continue; }
@@ -60,6 +60,7 @@ async function chamado(f, c, k) {
     const c3 = await Q(q(cli[0]) + h('Qual é a <em>orientação técnica?</em>'), [M.cond].concat(ord.map(x => X.c[x].cond)), 'Registrar o atendimento');
     const c4 = await Q(q('Relatório técnico · chamado ' + num) + h('Qual ação <em>corretiva ou preventiva</em> você recomenda?'), [M.dep].concat(nomes.map(x => X.c[x].dep)), 'Encerrar o chamado'); gasta(8); sai();
     const imp = c3 === 0 ? null : M.imp[ord[c3 - 1]], et = N.pontos(), v1 = N.teto((c1 === 0 ? 25 : 0) + (c2 === 0 ? 15 : 0) + (c3 === 0 ? 30 : 0) + (c4 === 0 ? 10 : 0) + et * 5), pac = c3 === 0 ? M.pac : 0;
+    P.N = null; S.marca('chamado ' + (k + 1) + ' de ' + P.ordem.filter(y => y[0] === 'c').length + ' · ' + f + c + ' · nota ' + v1 + ' · etapas ' + [0, 1, 2, 3].map(j => N.ok(j) ? 1 : 0).join('') + ' · causa ' + (c1 ? 0 : 1) + ' · conduta ' + (c3 ? 0 : 1) + ' · ' + (J.min - ini) + ' min');
     P.res.push({ k: f + c, f, c, v: v1, pac, ok: c3 === 0, et: [0, 1, 2, 3].map(j => N.ok(j) ? 1 : 0), c1, c2, c4, imp: imp ? imp[1] : '', t: J.min - ini, cli: cli[0] }); soma(pac);
     const vs = EST().vistos || {}, an = vs[f + c]; vs[f + c] = { ok: (c3 === 0 || (an && an.ok)) ? 1 : 0, v: Math.max(v1, an ? an.v : 0) }; const g = { vistos: vs }; if (imp && imp[0] === 'd') g.volta = { t: imp[1], cli: cli[0], s: X.t, n: EST().n || 0 }; grava(g);
     if (imp && imp[0] === 'h') { await S.espera(1600); SONS.fone(); J.posto = 'fone'; gasta(14); await F(q('Mais tarde, no mesmo expediente') + h('O cliente <em>ligou de novo</em>') + pt(imp[1]) + p('A causa raiz aparece no fechamento do expediente.'), ['Seguir com a agenda']); sai(); }
@@ -79,7 +80,7 @@ async function fim() {
     if (P.tipo === 'normal') nts.push(v); else if (P.tipo === 'reforco') { let m = s.f * POR; for (let i = m; i < m + POR; i++) if (nts[i] < nts[m]) m = i; nts[m] = Math.max(nts[m], v); }
     const g = { n: (e.n || 0) + 1, notas: nts, P: null }, cheio = P.tipo !== 'livre' && nts.length - s.f * POR >= POR;
     if (cheio) { const ref = P.tipo === 'reforco' ? (e.ref || 0) + 1 : 0, md = media(nts, s.f), passa = md >= 60 || ref >= 2; g.ref = passa ? 0 : ref; av = { md, passa, f: s.f, aco: md < 60 }; if (passa) { if (s.f < NF - 1) g.fase = s.f + 1; else g.concluiu = 1; } }
-    P.av = av; grava(g); e = EST(); SONS.certo();
+    P.av = av; grava(g); e = EST(); S.marca('terminou · nota ' + v + ' · expediente ' + g.n + ' · fase ' + (s.f + 1)); SONS.certo();
   }
   J.posto = 'fim'; const st = situacao(e), vistos = Object.values(e.vistos || {}).filter(x => x.ok).length;
   const volta = cs.map(r => '<div class="cd"><b>' + esc(C[r.f].t) + ' · ' + esc(r.cli) + '</b><p>' + (r.ok ? C[r.f].c[r.c].volta : (r.imp ? r.imp + ' ' : '') + 'A causa era: ' + min1(C[r.f].c[r.c].n) + '.') + '</p>' + detalhe(r) + '</div>').join('');
@@ -106,7 +107,8 @@ window.PLANTAO = { P, C, monta, situacao, abre() {
   if (S.EU.id) LS.set('carr', { av: S.EU.id }); const e = EST(), s = situacao(e), Fz = K.fases[s.f], ok = e.P && e.P.ordem && e.P.ordem.every(x => x[0] === 'ev' ? K.ev[x[1]] : C[x[1]] && C[x[1]].c[x[2]]), b = $('#bI'), c = $('#bR');
   $('#ini p').textContent = s.fim ? 'Carreira completa' : 'Fase ' + (s.f + 1) + ' de ' + NF + ' · ' + Fz.emp; $('#ini h1').innerHTML = Fz.n.replace(/(\S+(?: de \S+)?)$/, '<em>$1</em>'); $('#iT').insertAdjacentHTML('afterend', trilho(e));
   $('#iT').textContent = ok ? 'Você parou no meio do expediente. O que já resolveu continua guardado.' : s.fim ? 'Você passou pelas quatro fases. Continue com os chamados que ainda não viu.' : s.reforco ? 'Um expediente de reforço com os chamados que ficaram em aberto. Depois dele, uma nova avaliação.' : Fz.tx + ' Expediente ' + (s.feitos + 1) + ' de ' + POR + ' desta fase.';
-  const vai = nv => { if (nv) { Object.assign(P, monta()); J.min = 480; } else { Object.assign(P, e.P); J.min = e.P.min; } $('#ini').style.opacity = 0; setTimeout(() => { $('#ini').hidden = true; }, 450); $('#hud').hidden = false; J.on = true; S.passo(.016, 0); $('#hr').textContent = S.hora(J.min); roda(); };
+  const ponto = () => { const x = P.ordem[P.i] || [], n = P.ordem.slice(0, P.i + 1).filter(y => y[0] === 'c').length; return P.fim ? '' : 'chamado ' + n + ' de ' + P.ordem.filter(y => y[0] === 'c').length + (P.N ? ' · ' + x.slice(1).join('') + ' · ' + P.N.e + ' etapas fechadas' : ' · na sala'); };
+  const vai = nv => { S.marca(nv ? 'começou · expediente ' + ((e.n || 0) + 1) : 'continuou'); S.ponto(ponto); if (nv) { Object.assign(P, monta()); J.min = 480; } else { Object.assign(P, e.P); J.min = e.P.min; } $('#ini').style.opacity = 0; setTimeout(() => { $('#ini').hidden = true; }, 450); $('#hud').hidden = false; J.on = true; S.passo(.016, 0); $('#hr').textContent = S.hora(J.min); roda(); };
   b.hidden = false; b.textContent = ok ? 'Continuar de onde parei' : 'Começar o expediente'; b.onclick = () => vai(!ok); if (ok) { c.hidden = false; c.textContent = 'Recomeçar este expediente'; c.onclick = () => { P.res = []; P.pac = 0; Object.assign(P, { tipo: e.P.tipo, ordem: e.P.ordem, i: 0 }); grava({ P: null }); J.min = 480; $('#ini').style.opacity = 0; setTimeout(() => { $('#ini').hidden = true; }, 450); $('#hud').hidden = false; J.on = true; S.passo(.016, 0); $('#hr').textContent = S.hora(J.min); roda(); }; }
 } };
 })();
