@@ -85,7 +85,7 @@ for(var lz=-3.8;lz<=2.4;lz+=2.0)[-2.4,0,2.4].forEach(function(lx){var p=new THRE
  /* placa do setor, sobre a porta, do lado do corredor */
  var tp=cv(1024,256,function(g,w,h){g.fillStyle=PQ;g.fillRect(0,0,w,h);g.fillStyle=G;g.fillRect(0,h-7,w,7);g.textAlign='center';g.textBaseline='middle';
   function lin(t,y,fs){g.font='500 '+fs+'px Jost';try{g.letterSpacing='6px'}catch(e){}g.fillStyle=OW;g.fillText(t,w/2,y);try{g.letterSpacing='0px'}catch(e){}}
-  lin('SETOR DE ASSESSORIA CIENTÍFICA',h*.36,52);lin('E ATENDIMENTO AO CLIENTE',h*.68,44)});
+  lin('SETOR DE ASSESSORIA CIENTÍFICA',h*.36,44);lin('E ATENDIMENTO AO CLIENTE',h*.68,38)});
  BX(1.62,.42,.03,preto,-2.8,2.56,Zb+.135);PL(1.6,.4,new THREE.MeshStandardMaterial({map:tp,roughness:.5,emissive:'#ffffff',emissiveMap:tp,emissiveIntensity:.2}),-2.8,2.56,Zb+.152,0).castShadow=false;
  /* nome da empresa na parede em frente à porta */
  var te=cv(1024,300,function(g,w,h){g.fillStyle=PQ;g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';g.fillStyle=OW;g.font='600 96px "Cormorant Garamond"';g.fillText('Aurivia Diagnósticos',w/2,h*.42);
