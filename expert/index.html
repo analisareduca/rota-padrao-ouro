@@ -461,30 +461,16 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 <section id="oferta"><div class="w c">
   <span class="cap">Sua entrada no Expert 360°</span>
   <h2>Seu próximo ano começa <em>hoje.</em></h2>
-  <p style="max-width:560px;margin:0 auto">Um ano de aulas ao vivo, comunidade, suporte, biblioteca e o currículo com prioridade na Elo Científico, por menos de R$ 9 por dia. Menos do que o custo de continuar resolvendo no improviso.</p>
+  <p style="max-width:560px;margin:0 auto">Um ano de aulas ao vivo, comunidade, suporte, biblioteca e o currículo com prioridade na Elo Científico, por menos de R$ 7 por dia. Menos do que o custo de continuar resolvendo no improviso.</p>
   <div class="oferta">
     <p class="pre">Investimento</p>
-    <p class="v">12x <small>de</small> R$ 249,75</p>
-    <p class="ou">no cartão de crédito</p>
-    <p><span class="pix">ou R$ 2.697 à vista no PIX</span></p>
+    <p class="v">12x <small>de</small> R$ 208,08</p>
+    <p class="ou">no Pix parcelado, no boleto ou no cartão recorrente</p>
     <div class="bts">
-      <a class="bt ouro chk" data-k="cartao" href="https://pay.hub.la/4M6usypFJv8jA0FSMiHO"><span class="dup">Quero parcelar no cartão<small>12x de R$ 249,75 no cartão</small></span></a>
-      <a class="bt vid chk" data-k="pix" href="https://pay.hub.la/DvfCyD1fjz6znmX6h7vh"><span class="dup">Quero à vista no PIX<small>R$ 2.697</small></span></a>
+      <a class="bt ouro chk" data-k="matricula" href="https://pay.hub.la/E6TsbfvBb3nm16PcRHgT"><span class="dup">Fazer minha matrícula<small>12x de R$ 208,08</small></span></a>
     </div>
     <div class="ofGar"><div class="selo"><b>7</b><span>dias</span></div><p><strong>Risco zero por 7 dias.</strong> Entrou e sentiu que não é para você? Devolvemos 100% do valor.</p></div>
     <p class="seg">Pagamento seguro · acesso liberado após a confirmação do pagamento</p>
-    <button class="simlk" type="button" id="simAbre">Prefere dar uma entrada no PIX e o restante no cartão? Simule aqui</button>
-    <div class="sim" id="sim">
-      <label for="sE">Quanto você quer dar de entrada no PIX?</label>
-      <input id="sE" inputmode="numeric" placeholder="Ex.: 800" autocomplete="off">
-      <label for="sP">Em quantas vezes no cartão?</label>
-      <select id="sP"></select>
-      <div class="res" id="sRes"></div>
-      <a class="bt ouro" id="sBt" href="#" target="_blank" rel="noopener" style="width:100%">Quero esta condição</a>
-      <p class="aviso">Essa condição é finalizada pelo WhatsApp com a equipe do Expert.</p>
-      <label class="opt"><input type="checkbox" id="sQuer"> Quer receber essa simulação por e-mail?</label>
-      <input id="simMail" type="email" placeholder="Seu e-mail" autocomplete="email">
-    </div>
     <div class="dep ofDep" id="depOf"></div>
   </div>
 </div></section>
@@ -520,7 +506,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 <section><div class="w c">
   <h2>A decisão que muda <em>como você trabalha.</em></h2>
   <span class="fio" style="margin:22px auto"></span>
-  <p>12x de R$ 249,75 no cartão, ou R$ 2.697 à vista no PIX, com 7 dias de garantia.</p>
+  <p>12x de R$ 208,08, com 7 dias de garantia.</p>
   <div class="cta" style="margin:28px auto 0">
     <a class="bt ouro" href="#oferta">Quero entrar no Expert 360°</a>
     <a class="bt vid zap" href="#">Tirar dúvidas pelo WhatsApp</a>
@@ -537,7 +523,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 
 <script>
 (function(){
-var ZAP='5531993632041', BASE=2997;
+var ZAP='5531993632041';
 var q=new URLSearchParams(location.search), m=(q.get('m')||location.hash.slice(1)||'').toLowerCase(), h=q.get('h')||(m==='cego'&&!q.get('m')?'Controle de qualidade':'');
 var HAB={'Interferentes pré-analíticos':4,'Interferências analíticas':6,'Controle de qualidade':4,'Calibração e reagentes':4,'Validação e verificação':5,'Automação e equipamentos':2,'Investigação de falhas':6,'Decisão baseada em evidências':4};
 var M={
@@ -597,41 +583,20 @@ if(GORD){var gw=document.querySelector('.ganhos'),gs=[].slice.call(gw.children);
 $('depAbre').innerHTML=dep(abre);
 $('depOf').innerHTML=dep(DEP[OFD]);
 $('depLista').innerHTML=meus.concat(outros).map(function(d){return '<div class="card dep">'+dep(d)+'</div>'}).join('');
-function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function zap(t){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t)}
 var OI='Olá, Luma! Vim '+X.origem+' e me interessei pelo Expert em Assessoria Científica 360°.';
 document.querySelectorAll('.zap').forEach(function(a){a.href=zap(OI+' Queria tirar uma dúvida antes de entrar.');a.target='_blank';a.rel='noopener'});
 document.querySelectorAll('.chk').forEach(function(a){a.target='_blank';a.rel='noopener';
  /* origem da venda (29/nov/2026): a Hubla recebe de onde a pessoa veio */
  var o=(q.get('o')||'').replace(/[^a-z]/g,'').slice(0,12);a.href+= '?utm_source=rota&utm_medium='+(o||'pagina')+'&utm_campaign='+encodeURIComponent(m||'direto')+'&utm_content='+a.getAttribute('data-k')});
-/* simulador */
-var sE=$('sE'),sP=$('sP'),sRes=$('sRes'),sel='';
-for(var i=1;i<=12;i++){var o=document.createElement('option');o.value=i;o.textContent=i+'x';if(i===10)o.selected=true;sP.appendChild(o)}
-function calc(){
- var e=parseFloat(String(sE.value).replace(/[^\d,]/g,'').replace(',','.'))||0;
- if(e>BASE-100)e=BASE-100;
- var n=+sP.value,r=BASE-e,p=r/n;
- if(!e){sRes.innerHTML='<div class="l"><span>Digite o valor da entrada para ver as parcelas.</span></div>';$('sBt').style.opacity=.5;$('sBt').href='#oferta';return null}
- $('sBt').style.opacity=1;
- $('sBt').href=zap(OI+' Fiz uma simulação na página e quero esta condição: '+brl(e)+' de entrada no PIX e o restante em '+n+'x de '+brl(p)+' no cartão.');
- sRes.innerHTML='<div class="l"><span>Entrada no PIX</span><b>'+brl(e)+'</b></div><div class="l"><span>Restante no cartão</span><b>'+n+'x de '+brl(p)+'</b></div>';
- return {e:e,n:n,p:p};
-}
-sE.addEventListener('input',calc);sP.addEventListener('change',calc);calc();
-$('simAbre').addEventListener('click',function(){$('sim').classList.toggle('on');if($('sim').classList.contains('on'))sE.focus()});
-$('sQuer').addEventListener('change',function(){$('simMail').style.display=this.checked?'block':'none'});
 var API='https://script.google.com/macros/s/AKfycbx_AjubTX_oTmWlU4FnQbWMIc67lS-gXa0B_xMkGQGPyPQYJ13tB1PleR_y2w4GaQrTGA/exec';
 function avisa(o){var b=JSON.stringify(o);try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,keepalive:true,credentials:'omit'}).catch(function(){});return}catch(e){}try{navigator.sendBeacon&&navigator.sendBeacon(API,new Blob([b],{type:'text/plain;charset=utf-8'}))}catch(e){}}
-/* ao tocar em "Quero esta condição", o servidor registra a simulação (aba Simulações) e o e-mail, se a pessoa pediu */
-$('sBt').addEventListener('click',function(){var c=calc();if(!c||PREVIA||API.indexOf('http')!==0)return;var em=$('sQuer').checked?$('simMail').value:'';avisa({acao:'simula',m:m,e:c.e,n:c.n,email:em,i:q.get('i')||'',k:q.get('k')||''})});
-
-
 /* para quem é: destaca o caminho da pessoa */
 var PQ={lab:'lab',cego:'lab',vilao:'lab',assessoria:'migrar',linkedin:'ass',naoaluno:'migrar',quiz:'migrar'}[m];
 if(PQ){var pc=document.querySelector('.pqc[data-p="'+PQ+'"]');pc.classList.add('eu');pc.parentNode.insertBefore(pc,pc.parentNode.firstChild)}
 /* perguntas frequentes conforme o momento */
 var FQ={
- base:[['R$ 2.697 é muito para mim agora. Vale o investimento?','Dá menos de R$ 9 por dia, durante 1 ano de acompanhamento. Agora compare com o custo de continuar como está: repetir até passar, esperar o técnico, abrir chamado sem saber o que pedir, ou ver a vaga ir para quem já pensa como assessoria científica. E você tem 7 dias de garantia para decidir com calma, já dentro do Expert.'],
+ base:[['12x de R$ 208,08 é muito para mim agora. Vale o investimento?','Dá menos de R$ 7 por dia, durante 1 ano de acompanhamento. Agora compare com o custo de continuar como está: repetir até passar, esperar o técnico, abrir chamado sem saber o que pedir, ou ver a vaga ir para quem já pensa como assessoria científica. E você tem 7 dias de garantia para decidir com calma, já dentro do Expert.'],
   ['Sou da farmácia, da biologia ou técnico. Posso entrar?','Pode. O Expert é para biomedicina, farmácia e biologia, e também para técnicos, inclusive técnicos de equipamentos. O raciocínio de assessoria científica vale para todo mundo que trabalha com o resultado laboratorial, da bancada ao chamado.'],
   ['Tenho pouco tempo. Vou conseguir acompanhar?','Consegue. As aulas ao vivo são às 20h, depois do expediente, e ficam gravadas: você assiste quando puder, a qualquer momento. Os módulos ficam disponíveis por 1 ano, para você estudar no seu ritmo. E, se surgir uma dúvida, é só chamar a Luma, que ela tira com você.'],
   ['Como funcionam as aulas?','São 7 módulos gravados e aulas ao vivo durante 1 ano, às terças e quintas, às 20h, uma semana sim, outra não. Nelas você tira dúvidas e discute casos reais. As aulas ao vivo ficam gravadas, então você não perde nada se não puder ir em algum dia.'],
@@ -647,7 +612,7 @@ var FQ={
   ['O Expert garante emprego?','Não, e desconfie de quem garante. O que o Expert faz é colocar você na frente: prepara você tecnicamente, fortalece o seu posicionamento, cadastra o seu currículo na Elo Científico, onde as empresas parceiras dão prioridade aos alunos da Analisar Educa, e envia as vagas do radar para o seu e-mail. A vaga, quem conquista é você.'],
   ['Quanto tempo de acesso eu tenho?','1 ano de acesso às aulas gravadas, às aulas ao vivo, à comunidade com todos os participantes e à Biblioteca do Expert.'],
   ['O que tem na Biblioteca do Expert?','Materiais de consulta, e-books e outros conteúdos de apoio para usar na bancada e nos atendimentos. Ela faz parte do Expert, sem custo a mais.'],
-  ['Quais são as formas de pagamento?','12x de R$ 249,75 no cartão ou R$ 2.697 à vista no PIX. Se preferir dar uma entrada no PIX e o restante no cartão, use o simulador ou fale com a equipe do Expert pelo WhatsApp.'],
+  ['Quais são as formas de pagamento?','12x de R$ 208,08 no Pix parcelado, no boleto ou no cartão recorrente. No cartão recorrente, a cobrança é mês a mês e usa do limite só a parcela do mês.'],
   ['Como recebo o acesso?','Assim que o pagamento é confirmado, o acesso chega no seu e-mail.'],
   ['E se eu não gostar?','Você tem 7 dias de garantia. Pediu dentro do prazo, recebe 100% do valor de volta.'],
   ['Por que entrar agora, e não depois?','Porque cada mês no automático é mais um mês resolvendo no improviso, com os mesmos pontos cegos aparecendo nos resultados. Entrando agora, você já assiste às aulas de protocolo e participa da próxima aula ao vivo. E, com a garantia de 7 dias, começar não tem risco.'],
@@ -687,5 +652,6 @@ function rola(){var y=window.scrollY,r=of.getBoundingClientRect();barra.classLis
 addEventListener('scroll',rola,{passive:true});rola();
 })();
 </script>
+<script src="/js/medir.js?v=1" data-p="expert-antiga" defer></script>
 </body>
 </html>
