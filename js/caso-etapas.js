@@ -3,7 +3,7 @@
 window.CASO_ETAPAS = {
 'Coagulograma alterado em quem está bem': { p: 'Pré-operatório de hérnia, mulher saudável. TTPa de 20 s (valor de referência: 25 a 35) e fibrinogênio de 128 mg/dL (valor de referência: 200 a 400). Já se fala em CIVD.', k: [
   [['Olhar os dois tubos', 'Azul e roxo com volume certo. Nenhum coágulo à vista.'], ['Ler a ficha da coleta', 'Coleta demorada, com seringa. Os dois tubos saíram da mesma punção.']],
-  [['Abrir os controles de hoje', 'Dentro, na coagulação e na hematologia.'], ['Conferir os reagentes', 'Mesmos lotes, no prazo.']],
+  [['Abrir os controles de hoje', 'Dentro da faixa aceitável, na coagulação e na hematologia.'], ['Conferir os reagentes', 'Mesmos lotes, no prazo.']],
   [['Ver o INR da mesma amostra', '1,1 (valor de referência: 0,8 a 1,2).'], ['Abrir o hemograma do tubo roxo', '78.000 plaquetas/µL (valor de referência: 150.000 a 450.000).']],
   [['Perguntar sobre a paciente', 'Bem, sem nenhum sangramento.'], ['Ler o pedido', 'Risco cirúrgico, sem outra informação.']]] },
 'PSA livre baixo só num posto': { t: 'PSA livre baixo em doze homens', p: 'Doze homens vieram com a relação PSA livre/total mais baixa: mediana de 14%, contra 19% no mês passado. Quanto menor a relação, maior a suspeita de câncer. Os laudos estão retidos.', k: [
@@ -11,17 +11,17 @@ window.CASO_ETAPAS = {
   [['Abrir os controles do PSA', 'PSA total e PSA livre dentro.'], ['Conferir o lote do reagente', 'O mesmo do mês passado, no prazo.']],
   [['Ler os alarmes', 'Nenhum.'], ['Comparar com os outros postos', 'Mediana de 19%, no mesmo equipamento.']],
   [['Comparar o PSA total', 'Igual ao do mês passado.'], ['Ver o perfil dos doze', 'Idades variadas, sem mudança no tipo de paciente.']]] },
-'Infecção urinária com cultura negativa': { p: 'Mulher de 26 anos, com ardência ao urinar há 2 dias. A urina tipo 1 veio com 350.000 leucócitos/mL (valor de referência: até 10.000). A urocultura não teve crescimento bacteriano em 48 horas.', k: [
+'Infecção urinária com cultura negativa': { p: 'Mulher de 26 anos, com disúria há 2 dias. A urina rotina veio com 350.000 leucócitos/mL (valor de referência: até 10.000). A urocultura não teve crescimento bacteriano em 48 horas.', k: [
   [['Conferir se é a mesma urina', 'Sim, o mesmo frasco para os dois exames.'], ['Ver quando a urina foi semeada', 'Logo depois da coleta.'], ['Ler a ficha da coleta', 'O campo “medicamentos em uso” está em branco.']],
-  [['Ver o controle do meio de cultura', 'A cepa de controle cresceu no mesmo lote do meio de cultura.'], ['Conferir as tiras de urina', 'No prazo, com os controles dentro.']],
-  [['Ver as outras uroculturas do dia', 'Cresceram normalmente, na mesma estufa.'], ['Ver o resto da urina tipo 1', 'Nitrito positivo.']],
-  [['Perguntar dos sintomas', 'A ardência começou há 2 dias. Hoje está um pouco melhor.'], ['Procurar exames anteriores', 'Nenhuma urocultura no sistema.']]] },
+  [['Ver o controle do meio de cultura', 'A cepa de controle cresceu no mesmo lote do meio de cultura.'], ['Conferir as tiras de urina', 'No prazo, com os controles aprovados.']],
+  [['Ver as outras uroculturas do dia', 'Cresceram normalmente, na mesma estufa.'], ['Ver o resto da urina rotina', 'Nitrito positivo.']],
+  [['Perguntar dos sintomas', 'A disúria começou há 2 dias. Hoje está um pouco melhor.'], ['Procurar exames anteriores', 'Nenhuma urocultura no sistema.']]] },
 'Beta-hCG que não dobrou em 48 horas': { p: 'Gestante de 5 semanas: beta-hCG de 2.060 mUI/mL na quinta e de 2.680 no sábado (não gestante: abaixo de 5). Com esse valor inicial, o aumento mínimo esperado em 48 horas é de 40%. A equipe do pré-natal já considera perda da gestação.', k: [
   [['Conferir as duas amostras', 'Mesmo tipo de tubo, soros límpidos, identificação certa.'], ['Ver se os soros ainda existem', 'Os dois. O laboratório guarda por 7 dias.']],
   [['Abrir os controles de quinta e de sábado', 'Dentro da faixa aceitável, nos dois dias.'], ['Conferir os reagentes', 'Dentro da validade. O kit de quinta e o de sábado são de fabricantes diferentes.']],
   [['Ver em que equipamento cada amostra rodou', 'O laboratório trocou de equipamento na sexta.'], ['Abrir a comparação entre os dois', 'Aprovada, com correlação de 0,99.']],
   [['Perguntar da paciente', 'Sem dor e sem sangramento.'], ['Conferir o intervalo entre as coletas', '48 horas.']]] },
-'Leucócitos altos e oxigênio baixo': { p: 'A gasometria arterial de um paciente internado deu pO2 de 43 mmHg (valor de referência: 80 a 100). Ele está conversando, sem falta de ar.', k: [
+'Leucócitos altos e oxigênio baixo': { p: 'A gasometria arterial de um paciente internado deu pO2 de 43 mmHg (valor de referência: 80 a 100). Ele está lúcido e sem dispneia.', k: [
   [['Olhar a seringa', 'Vedada, sem bolha. O sangue entrou na seringa de forma pulsátil, como esperado na punção arterial.'], ['Ver o tempo e a temperatura', 'Analisada em 9 minutos, em temperatura ambiente, dentro da rotina.']],
   [['Abrir os controles da gasometria', 'Dentro da faixa aceitável, nos três níveis.'], ['Conferir a calibração', 'Automática, aceita há 30 minutos.']],
   [['Ler os alarmes', 'Nenhum.'], ['Ver a gasometria anterior, de outro paciente', 'Coerente com o quadro dele.']],
@@ -35,7 +35,7 @@ window.CASO_ETAPAS = {
   [['Conferir o soro', 'Límpido, inativado, com identificação certa.'], ['Ver se é a mesma amostra', 'Sim, o mesmo tubo nos dois testes.']],
   [['Abrir os controles do VDRL', 'Dentro da faixa aceitável.'], ['Conferir o antígeno', 'No prazo, na temperatura indicada.']],
   [['Conferir o agitador', 'Rotação e tempo conforme a instrução de uso.'], ['Ler a planilha da bancada', 'Um único resultado de VDRL por paciente, sem registro da diluição usada.']],
-  [['Perguntar sobre sinais', 'Manchas nas palmas das mãos.'], ['Perguntar sobre tratamento', 'Nunca tratou sífilis.']]] },
+  [['Perguntar sobre sinais', 'Lesões maculares nas palmas das mãos.'], ['Perguntar sobre tratamento', 'Nunca tratou sífilis.']]] },
 'Infecção urinária com bilirrubina na fita': { p: 'Pronto atendimento: mulher de 34 anos, com ardência ao urinar há 3 dias. A tira reagente de urina marcou bilirrubina 2+ (valor de referência: negativa).', k: [
   [['Olhar a urina', 'Laranja forte.'], ['Ler a ficha da coleta', '“Tomando medicamento para a ardência, comprado sem receita.”']],
   [['Abrir os controles da tira reagente', 'Dentro da faixa aceitável, nos dois níveis.'], ['Conferir o frasco de tiras', 'Fechado e dentro da validade.']],
