@@ -320,7 +320,7 @@ footer p{font-size:12.5px;margin-top:16px;opacity:.75}
 <section class="hero ok" id="pOk" hidden><div class="w c">
   <span class="cap">Grade enviada</span>
   <h1>Confira o seu e-mail, <em><span id="okNome"></span>.</em></h1>
-  <p>A grade completa já está a caminho. Se não aparecer em alguns minutos, olhe a pasta de spam e marque como "Não é spam".</p>
+  <p id="okTxt">A grade completa já está a caminho. Se não aparecer em alguns minutos, olhe a pasta de spam e marque como "Não é spam".</p>
   <span class="fio" style="margin:26px auto"></span>
   <h3>Quer começar <em>agora?</em></h3>
   <p>As matrículas do Expert estão abertas, e as aulas de desenvolvimento de protocolo já estão gravadas: você entra e assiste hoje.</p>
@@ -339,8 +339,11 @@ $('fG').addEventListener('submit',function(ev){ev.preventDefault();var n=$('gNom
  if(z.length<10){er.textContent='Confira o seu WhatsApp, com DDD.';return}
  if(!mo){er.textContent='Escolha onde você está hoje.';return}
  if(!$('gLgpd').checked){er.textContent='Para receber a grade, marque que aceita.';return}
- if(!PREVIA&&API.indexOf('http')===0){try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'grade',nome:n,email:em,whats:z,momento:mo,o:q.get('utm_source')||q.get('o')||''}),keepalive:true})}catch(e){}}
- $('okNome').textContent=n.split(' ')[0];$('pCap').hidden=true;$('pOk').hidden=false;scrollTo(0,0)})})();
+ z=z.replace(/^55(?=\d{10,11}$)/,'');if(!/^[1-9]\d{9,10}$/.test(z)){er.textContent='Confira o seu WhatsApp, com DDD.';return}
+ var bt=ev.target.querySelector('button[type=submit]'),tx=bt.textContent,fim=function(r){$('okNome').textContent=n.split(/\s+/)[0];if(r&&r.enviado===0)$('okTxt').textContent='Recebemos o seu contato, mas o e-mail não saiu agora. Toque em "Tirar dúvidas" e peça a grade pelo WhatsApp.';$('pCap').hidden=true;$('pOk').hidden=false;scrollTo(0,0)};
+ if(PREVIA){fim();return}
+ er.textContent='';bt.disabled=true;bt.textContent='Enviando…';
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'grade',nome:n,email:em,whats:z,momento:mo,o:q.get('utm_source')||q.get('o')||''}),credentials:'omit'}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){fim(r);return}bt.disabled=false;bt.textContent=tx;er.textContent=r&&(r.erro==='email'||r.erro==='dados')?'Confira o seu e-mail e o seu WhatsApp.':'Não deu para enviar agora. Tente de novo em alguns minutos.'}).catch(function(){bt.disabled=false;bt.textContent=tx;er.textContent='Não deu para enviar agora. Confira a sua internet e tente de novo.'})})})();
 
 (function(){var $=function(i){return document.getElementById(i)},API='https://script.google.com/macros/s/AKfycbx_AjubTX_oTmWlU4FnQbWMIc67lS-gXa0B_xMkGQGPyPQYJ13tB1PleR_y2w4GaQrTGA/exec',q=new URLSearchParams(location.search),i=q.get('i'),k=q.get('k');if(!i||!k)return;
  var base={i:i,k:k,m:q.get('m')||'cego',h:q.get('h')||''},post=function(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},base,o)),credentials:'omit'}).then(function(r){return r.json()})};
